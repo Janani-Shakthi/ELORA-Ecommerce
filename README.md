@@ -108,3 +108,15 @@ Never commit real `.env` files, database passwords, JWT secrets or payment keys.
 - [ ] Replace local shopping bag persistence with backend cart API
 - [ ] Add checkout and Razorpay test integration (checkout is intentionally disabled until secure order APIs exist)
 - [ ] Add tests, accessibility checks and deployment configuration
+
+
+### Customer authentication API
+
+The backend now includes the first customer authentication endpoints under `/api/v1/auth`:
+
+- `POST /register` — validates registration input, hashes passwords with bcrypt, creates a customer account, and issues an HttpOnly session cookie.
+- `POST /login` — verifies credentials and issues the session cookie.
+- `GET /me` — returns the current active customer from the signed session.
+- `POST /logout` — clears the session cookie.
+
+The session token is stored in an HttpOnly cookie rather than browser localStorage. Configure `JWT_SECRET` with a random secret of at least 32 characters in the local backend environment. Never commit the real secret. The frontend authentication screens and end-to-end database testing are still pending.
