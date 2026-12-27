@@ -3,6 +3,7 @@ import cors from "cors";
 import helmet from "helmet";
 import rateLimit from "express-rate-limit";
 import healthRoutes from "./routes/health.routes.js";
+import productRoutes from "./routes/products.routes.js";
 
 const app = express();
 
@@ -23,6 +24,7 @@ app.get("/", (_req, res) => {
 });
 
 app.use("/api/v1/health", healthRoutes);
+app.use("/api/v1/products", productRoutes);
 
 app.use((req, res) => {
   res.status(404).json({
