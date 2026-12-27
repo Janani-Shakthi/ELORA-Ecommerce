@@ -1,0 +1,42 @@
+import express from "express";
+import cors from "cors";
+import helmet from "helmet";
+import rateLimit from "express-rate-limit";
+import healthRoutes from "./routes/health.routes.js";
+
+const app = express();
+
+app.use(helmet());
+app.use(cors({
+  origin: process.env.CLIENT_ORIGIN?.split(",") || "http://localhost:5173"
+}));
+app.use(express.json({ limit: "1mb" }));
+app.use(rateLimit({
+  windowMs: 15 * 60 * 1000,
+  limit: 200,
+  standardHeaders: "draft-7",
+  legacyHeaders: false
+}));
+
+app.get("/", (_req, res) => {
+  res.json({ name: "ELORA API", version: "1.0.0" });
+});
+
+app.use("/api/v1/health", healthRoutes);
+
+app.use((req, res) => {
+  res.status(404).json({
+    success: false,
+    message: `Route not found: ${req.method} ${req.originalUrl}`
+  });
+});
+
+app.use((err, _req, res, _next) => {
+  console.error(err);
+  res.status(500).json({
+    success: false,
+    message: "An unexpected server error occurred"
+  });
+});
+
+export default app;
