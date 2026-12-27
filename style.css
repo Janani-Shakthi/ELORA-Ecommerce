@@ -1212,3 +1212,10 @@ body {
   border-radius: 50%;
   flex-shrink: 0;
 }
+
+
+/* ELORA cart page banner */
+#page-header.cart-header{
+  background-image: linear-gradient(rgba(35, 25, 20, 0.08), rgba(35, 25, 20, 0.08)), url(img/banner/cart.png);
+  background-position: center center;
+}
