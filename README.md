@@ -119,4 +119,4 @@ The backend now includes the first customer authentication endpoints under `/api
 - `GET /me` — returns the current active customer from the signed session.
 - `POST /logout` — clears the session cookie.
 
-The session token is stored in an HttpOnly cookie rather than browser localStorage. Configure `JWT_SECRET` with a random secret of at least 32 characters in the local backend environment. Never commit the real secret. The frontend authentication screens and end-to-end database testing are still pending.
+The session token is stored in an HttpOnly cookie rather than browser localStorage. Configure `JWT_SECRET` with a random secret of at least 32 characters in the local backend environment. Never commit the real secret. The React storefront now includes sign-in and registration screens, a customer account view, and session restoration through the `/me` endpoint. The browser sends credentials with API requests so the HttpOnly session cookie is used without exposing the JWT to JavaScript. End-to-end database testing is still pending.
