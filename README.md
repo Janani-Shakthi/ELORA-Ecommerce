@@ -98,9 +98,11 @@ Never commit real `.env` files, database passwords, JWT secrets or payment keys.
 - [x] Add shared React navigation and layout foundation
 - [x] Scaffold Express API and MySQL connection pool
 - [x] Add initial relational database schema
-- [ ] Migrate all storefront pages and product data
+- [x] Build initial React home and collection pages with ELORA product cards
+- [x] Add browser-persisted shopping bag with quantity updates and removal
+- [ ] Migrate remaining editorial and contact page content
 - [ ] Implement authentication and authorization
 - [ ] Implement product, cart, coupon and order APIs
-- [ ] Connect React pages to API
-- [ ] Add checkout and Razorpay test integration
+- [ ] Connect React pages to API and replace local shopping bag persistence
+- [ ] Add checkout and Razorpay test integration (checkout is intentionally disabled until secure order APIs exist)
 - [ ] Add tests, accessibility checks and deployment configuration
