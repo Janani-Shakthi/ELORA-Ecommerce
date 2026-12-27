@@ -389,15 +389,20 @@ body {
 }
 
 #banner3 h2{
-  color: white;
-  font-weight: 900;
-  font-size: 22px;
+  color: #fffaf3;
+  font-weight: 800;
+  font-size: 23px;
+  line-height: 1.25;
+  text-shadow: 0 2px 12px rgba(35, 25, 18, 0.55);
 }
 #banner3 h3{
-  color: #ec544e;
-  font-weight: 600;
-  font-size: 16px;
-  font-family: cursive;
+  color: #4a3428;
+  font-weight: 700;
+  font-size: 15px;
+  line-height: 1.4;
+  letter-spacing: 0.04em;
+  font-family: inherit;
+  text-shadow: 0 1px 8px rgba(255, 250, 243, 0.75);
 }
 
 #newsletter{
