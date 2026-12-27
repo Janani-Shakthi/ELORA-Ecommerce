@@ -63,3 +63,4 @@ jobs:
           node --check src/config/database.js
           node --check src/routes/health.routes.js
           node --check src/routes/products.routes.js
+          node --check src/routes/auth.routes.js
