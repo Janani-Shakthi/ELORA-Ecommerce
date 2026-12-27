@@ -158,7 +158,7 @@ body {
 }
 #hero h4{
   padding-bottom: 15px;
-  color: #503578;
+  color: #70577D;
   font-size: 22px;
 }
 #hero h2{
@@ -167,14 +167,15 @@ body {
 }
 #hero p{
   font-size: 18px;
+  color: #6B5142;
 }
 #hero .hero-cta{
   display: inline-block;
   margin-top: 4px;
   padding: 15px 30px;
-  background: #503578;
+  background: #493354;
   color: #fff;
-  border: 1px solid #503578;
+  border: 1px solid #493354;
   border-radius: 4px;
   text-decoration: none;
   font-size: 15px;
@@ -184,8 +185,8 @@ body {
 }
 #hero .hero-cta:hover{
   background: #F2E9DC;
-  color: #503578;
-  border-color: #503578;
+  color: #493354;
+  border-color: #493354;
 }
 #feature{
   display: flex;
