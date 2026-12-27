@@ -457,56 +457,77 @@ body {
   border-bottom-left-radius: 0;
 }
 
-footer{
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
+.elora-footer{
+  display: grid;
+  grid-template-columns: 1.5fr 1fr 1.15fr 1.1fr;
+  gap: 42px;
+  align-items: start;
+  padding: 64px 80px 24px;
+  background: #F2E9DC;
 }
-footer .col{
+.elora-footer .footer-brand,
+.elora-footer .footer-col{
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  margin-bottom: 20px;
 }
-footer #logo{
-  margin-bottom: 30px;
+.elora-footer .footer-logo{
+  display: block;
+  width: 155px;
+  max-height: 66px;
+  object-fit: contain;
+  margin-bottom: 18px;
 }
-footer h4{
-  font-size: 14px;
-  padding-bottom: 20px;
-}
-footer p{
+.elora-footer .footer-tagline{
+  max-width: 290px;
+  color: #6F5A49;
   font-size: 13px;
-  margin: 0 0 8px 0;
+  line-height: 1.9;
+  margin: 0;
 }
-footer a{
+.elora-footer h4{
+  color: #4A3428;
+  font-size: 14px;
+  letter-spacing: 0.06em;
+  padding-bottom: 20px;
+  text-transform: uppercase;
+}
+.elora-footer a{
+  color: #5C4A3D;
   font-size: 13px;
   text-decoration: none;
-  color: #222;
-  margin-bottom: 10px;
+  margin-bottom: 13px;
+  transition: color 0.2s ease;
 }
-footer .follow{
-  margin-top: 20px;
+.elora-footer a:hover{
+  color: #503578;
 }
-footer .follow i{
-  color: #465b52;
-  padding-right: 4px;
-  cursor: pointer;
+.elora-footer .footer-social p{
+  max-width: 230px;
+  color: #6F5A49;
+  font-size: 13px;
+  line-height: 1.8;
+  margin: 0 0 18px;
 }
-footer .install .row img{
-  border: 1px solid #503578;
-  border-radius: 6px;
+.elora-footer .footer-social-icons{
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  color: #503578;
 }
-footer .install img{
-  margin: 10px 0 15px 0;
+.elora-footer .footer-social-icons span{
+  font-size: 19px;
 }
-footer .follow i:hover,
-footer a:hover{
-  color: #8843f7;
-}
-footer .copyright{
-  width: 100%;
+.elora-footer .footer-bottom{
+  grid-column: 1 / -1;
+  border-top: 1px solid #D8C8B6;
+  padding-top: 20px;
   text-align: center;
+}
+.elora-footer .footer-bottom p{
+  color: #806D5C;
+  font-size: 12px;
+  margin: 0;
 }
 
 /*Shop page*/
