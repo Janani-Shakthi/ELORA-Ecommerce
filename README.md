@@ -31,3 +31,76 @@ Here you will find all the images I'm using to create this responsive ecommerce 
 Get the full source code from [here1](https://www.buymeacoffee.com/tech2etc/e/50932).
 
 Get the full source code from [here2](https://ko-fi.com/s/06e4db9e09).
+
+
+---
+
+# ELORA Full-Stack Migration
+
+The original HTML/CSS/JavaScript storefront is preserved on `main`. Active full-stack development takes place on `feature/react-migration`.
+
+## Planned architecture
+
+- **Frontend:** React, Vite, React Router
+- **Backend:** Node.js, Express
+- **Database:** MySQL 8
+- **Authentication:** bcrypt password hashing and JWT-based sessions
+- **Payments:** Razorpay test mode after order APIs are implemented
+
+## Repository structure
+
+```text
+frontend/       React + Vite application
+backend/        Express REST API
+database/       MySQL schema and seed scripts
+img/            Shared ELORA brand and product assets
+```
+
+## Local setup
+
+Requirements: Node.js 20 or later and MySQL 8.
+
+### 1. Frontend
+
+```bash
+cd frontend
+npm install
+npm run dev
+```
+
+The Vite development server starts at http://localhost:5173.
+
+### 2. Database
+
+Create a local MySQL database and run `database/schema.sql` using a MySQL client. Create a dedicated local database user and grant it access to the `elora` database.
+
+### 3. Backend
+
+```bash
+cd backend
+npm install
+```
+
+Copy `.env.example` to `.env`, update the local database credentials and set a long random JWT secret. Then run:
+
+```bash
+npm run dev
+```
+
+The API starts at http://localhost:5000. Check `GET /api/v1/health` after MySQL is configured.
+
+Never commit real `.env` files, database passwords, JWT secrets or payment keys.
+
+## Migration status
+
+- [x] Create isolated React migration branch
+- [x] Scaffold React + Vite frontend
+- [x] Add shared React navigation and layout foundation
+- [x] Scaffold Express API and MySQL connection pool
+- [x] Add initial relational database schema
+- [ ] Migrate all storefront pages and product data
+- [ ] Implement authentication and authorization
+- [ ] Implement product, cart, coupon and order APIs
+- [ ] Connect React pages to API
+- [ ] Add checkout and Razorpay test integration
+- [ ] Add tests, accessibility checks and deployment configuration
