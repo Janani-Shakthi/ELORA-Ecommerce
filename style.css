@@ -909,6 +909,14 @@ body {
 /*MEDIA QUERIES TABLET DEVICES*/
 /*start media query  for low dimension device*/
 @media (max-width:799px) {
+  .elora-footer{
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 32px;
+    padding: 48px 40px 22px;
+  }
+}
+
+@media (max-width:799px) {
   .section-p1{
     padding: 40px 40px;;
   }
@@ -1001,6 +1009,17 @@ body {
 
 /*MEDIA QUERIES*/
 /*Small Screen Breakpoint iphone SE*/
+
+@media (max-width: 477px) {
+  .elora-footer{
+    grid-template-columns: 1fr;
+    gap: 28px;
+    padding: 42px 24px 20px;
+  }
+  .elora-footer .footer-bottom{
+    text-align: left;
+  }
+}
 
 @media (max-width: 477px) {
   .section-p1 {
