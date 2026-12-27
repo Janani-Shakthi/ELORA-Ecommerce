@@ -697,7 +697,59 @@ body {
 
 /*about page*/
 #page-header.about-header{
-  background-image: url(img/about/banner.png);
+  background-image: linear-gradient(rgba(35, 25, 20, 0.12), rgba(35, 25, 20, 0.12)), url(img/banner/a1.png);
+  background-position: center center;
+  min-height: 480px;
+}
+#page-header.about-header h2,
+#page-header.about-header p{
+  color: #fff;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
+}
+#about-head{
+  gap: 48px;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding-top: 90px;
+  padding-bottom: 90px;
+}
+#about-head img{
+  width: 46%;
+  max-height: 560px;
+  object-fit: cover;
+  border-radius: 4px;
+}
+#about-head div{
+  flex: 1;
+  padding-left: 0;
+}
+#about-head .about-eyebrow{
+  display: inline-block;
+  color: #70577D;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  margin-bottom: 14px;
+}
+#about-head h2{
+  color: #3D2C25;
+  font-size: 36px;
+  line-height: 1.2;
+  margin-bottom: 22px;
+}
+#about-head p{
+  color: #6F5A49;
+  line-height: 1.9;
+  margin-bottom: 16px;
+}
+#about-head blockquote{
+  margin: 24px 0 0;
+  padding-left: 18px;
+  border-left: 3px solid #503578;
+  color: #503578;
+  font-family: Georgia, serif;
+  font-size: 19px;
+  font-style: italic;
 }
 #about-head img{
   width: 50%;
