@@ -72,7 +72,7 @@ The Vite development server starts at http://localhost:5173.
 
 ### 2. Database
 
-Create a local MySQL database and run `database/schema.sql` using a MySQL client. Create a dedicated local database user and grant it access to the `elora` database.
+Create a local MySQL database and run `database/schema.sql` using a MySQL client. Then run `database/seed.sql` to add the three initial ELORA gowns. Create a dedicated local database user and grant it access to the `elora` database.
 
 ### 3. Backend
 
@@ -87,7 +87,7 @@ Copy `.env.example` to `.env`, update the local database credentials and set a l
 npm run dev
 ```
 
-The API starts at http://localhost:5000. Check `GET /api/v1/health` after MySQL is configured.
+The API starts at http://localhost:5000. Check `GET /api/v1/health` after MySQL is configured. The public catalogue is available at `GET /api/v1/products`; a single product can be retrieved at `GET /api/v1/products/:slug`.
 
 Never commit real `.env` files, database passwords, JWT secrets or payment keys.
 
@@ -102,7 +102,9 @@ Never commit real `.env` files, database passwords, JWT secrets or payment keys.
 - [x] Add browser-persisted shopping bag with quantity updates and removal
 - [ ] Migrate remaining editorial and contact page content
 - [ ] Implement authentication and authorization
-- [ ] Implement product, cart, coupon and order APIs
-- [ ] Connect React pages to API and replace local shopping bag persistence
+- [x] Implement public product listing and product-by-slug API
+- [ ] Implement cart, coupon and order APIs
+- [x] Connect React home and collection pages to the product API with preview fallback
+- [ ] Replace local shopping bag persistence with backend cart API
 - [ ] Add checkout and Razorpay test integration (checkout is intentionally disabled until secure order APIs exist)
 - [ ] Add tests, accessibility checks and deployment configuration
