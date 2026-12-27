@@ -634,14 +634,14 @@ body {
 }
 
 #blog{
-  padding: 150px 150px 0 150px;
+  padding: 90px 10% 30px;
 }
 #blog .blog-box{
   display: flex;
   align-items: center;
   width: 100%;
   position: relative;
-  padding-bottom: 90px;
+  padding-bottom: 64px;
 }
 #blog .blog-img{
   width: 50%;
@@ -678,15 +678,7 @@ body {
 #blog .blog-details a:hover::after{
   background-color: #503578;
 }
-#blog .blog-box h1 {
-  position: absolute;
-  top: -40px;
-  left: 0;
-  font-size: 70px;
-  font-weight: 700;
-  color: #c9cbce;
-  z-index: -9;
-}
+
 
 /*about page*/
 #page-header.about-header{
