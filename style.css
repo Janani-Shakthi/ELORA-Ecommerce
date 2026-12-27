@@ -119,14 +119,14 @@ body {
 }
 #navbar li a:hover,
 #navbar li a:active{
-  color: #090949;
+  color: #503578;
 }
 #navbar li a.active::after,
 #navbar li a:hover::after{
   content: "";
   width: 30%;
   height: 2px;
-  background: #090949;
+  background: #503578;
   position: absolute;
   bottom: -4px;
   left: 20px;
@@ -158,7 +158,7 @@ body {
 }
 #hero h4{
   padding-bottom: 15px;
-  color: #090949;
+  color: #503578;
   font-size: 22px;
 }
 #hero h2{
@@ -215,7 +215,7 @@ body {
   padding: 0;
   margin: 0;
   line-height: 1.35;
-  color: #090949;
+  color: #503578;
   background: transparent;
   border-radius: 0;
 }
@@ -271,7 +271,7 @@ body {
   padding-top: 7px;
   font-size: 15px;
   font-weight: 700;
-  color: #090949;
+  color: #503578;
 }
 #product1 .pro .cart {
   width: 40px;
@@ -279,7 +279,7 @@ body {
   line-height: 40px;
   border-radius: 50px;
   background-color: #e8e8f5;
-  color: #090949;
+  color: #503578;
   position: absolute;
   bottom: 20px;
   right: 10px;
@@ -315,7 +315,7 @@ body {
   color: #ef3636;
 }
 #banner button:hover{
-  background: #090949;
+  background: #503578;
   color: white;
 }
 
@@ -362,8 +362,8 @@ body {
   text-shadow: 0 2px 9px rgba(35, 25, 18, 0.72);
 }
 #sm-banner .banner-box:hover button{
-  background-color: #090949;
-  border: 1px solid #090949;
+  background-color: #503578;
+  border: 1px solid #503578;
 }
 #banner3{
   display: flex;
@@ -450,7 +450,7 @@ body {
   outline: none;
 }
 #newsletter button{
-  background-color: #090949;
+  background-color: #503578;
   color: white;
   white-space: nowrap;
   border-top-left-radius: 0;
@@ -494,7 +494,7 @@ footer .follow i{
   cursor: pointer;
 }
 footer .install .row img{
-  border: 1px solid #090949;
+  border: 1px solid #503578;
   border-radius: 6px;
 }
 footer .install img{
@@ -531,7 +531,7 @@ footer .copyright{
 }
 #pagination a{
   text-decoration: none;
-  background-color: #090949;
+  background-color: #503578;
   padding: 15px 20px;
   border-radius: 4px;
   color: white;
@@ -589,7 +589,7 @@ footer .copyright{
   outline: none;
 }
 #prodetails .single-pro-details button{
-  background-color: #090949;
+  background-color: #503578;
   border-radius: 4px;
   color: white;
 }
@@ -643,10 +643,10 @@ footer .copyright{
   right: -60px;
 }
 #blog .blog-details a:hover{
-  color: #090949;
+  color: #503578;
 }
 #blog .blog-details a:hover::after{
-  background-color: #090949;
+  background-color: #503578;
 }
 #blog .blog-box h1 {
   position: absolute;
@@ -752,7 +752,7 @@ footer .copyright{
   border-radius: 5px;
 }
 #form-details form button {
-  background-color: #090949;
+  background-color: #503578;
   color: white;
 }
 /*people*/
@@ -852,7 +852,7 @@ footer .copyright{
 }
 #coupon button,
 #subtotal button{
-  background-color: #090949;
+  background-color: #503578;
   color: white;
   padding: 12px 20px;
 }
