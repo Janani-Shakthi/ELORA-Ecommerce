@@ -107,7 +107,63 @@ function EditorialPage({ title, eyebrow, children }) {
   return <main className="content-page editorial-page"><div className="page-heading"><span className="eyebrow">{eyebrow}</span><h1>{title}</h1>{children}</div></main>;
 }
 
-function AuthPage({ mode, onAuthenticated }) {\n  const navigate = useNavigate();\n  const isRegister = mode === "register";\n  const [fullName, setFullName] = useState("");\n  const [email, setEmail] = useState("");\n  const [phone, setPhone] = useState("");\n  const [password, setPassword] = useState("");\n  const [message, setMessage] = useState("");\n  const [busy, setBusy] = useState(false);\n\n  async function submit(event) {\n    event.preventDefault();\n    setMessage("");\n    setBusy(true);\n    try {\n      const response = await fetch(`${API_BASE_URL}/auth/${isRegister ? "register" : "login"}`, {\n        method: "POST",\n        credentials: "include",\n        headers: { "Content-Type": "application/json" },\n        body: JSON.stringify(isRegister ? { fullName, email, phone, password } : { email, password })\n      });\n      const result = await response.json();\n      if (!response.ok || !result.success) throw new Error(result.message || "Unable to complete your request.");\n      onAuthenticated(result.data.user);\n      navigate("/account");\n    } catch (error) {\n      setMessage(error.message || "Something went wrong. Please try again.");\n    } finally {\n      setBusy(false);\n    }\n  }\n\n  return (\n    <main className="content-page auth-page">\n      <section className="auth-card">\n        <span className="eyebrow">{isRegister ? "JOIN THE HOUSE OF ELORA" : "WELCOME BACK"}</span>\n        <h1>{isRegister ? "Create your account" : "Sign in to ELORA"}</h1>\n        <p>{isRegister ? "Create an account to keep your ELORA experience close." : "Sign in to continue your ELORA experience."}</p>\n        <form onSubmit={submit}>\n          {isRegister && <label>Full name<input autoComplete="name" value={fullName} onChange={(event) => setFullName(event.target.value)} minLength={2} maxLength={120} required /></label>}\n          <label>Email address<input type="email" autoComplete="email" value={email} onChange={(event) => setEmail(event.target.value)} maxLength={190} required /></label>\n          {isRegister && <label>Phone number <span>(optional)</span><input type="tel" autoComplete="tel" value={phone} onChange={(event) => setPhone(event.target.value)} maxLength={30} /></label>}\n          <label>Password<input type="password" autoComplete={isRegister ? "new-password" : "current-password"} value={password} onChange={(event) => setPassword(event.target.value)} minLength={isRegister ? 8 : 1} maxLength={72} required /></label>\n          {message && <p className="form-message" role="alert">{message}</p>}\n          <button className="primary-button auth-submit" type="submit" disabled={busy}>{busy ? "Please wait…" : isRegister ? "Create account" : "Sign in"}</button>\n        </form>\n        <p className="auth-switch">{isRegister ? "Already have an account?" : "New to ELORA?"} <Link to={isRegister ? "/login" : "/register"}>{isRegister ? "Sign in" : "Create an account"}</Link></p>\n      </section>\n    </main>\n  );\n}\n\nfunction AccountPage({ user, onLogout }) {\n  return <main className="content-page auth-page"><section className="auth-card account-card"><span className="eyebrow">YOUR ELORA ACCOUNT</span><h1>Welcome, {user.fullName}</h1><p>Your account details are shown below.</p><dl><div><dt>Name</dt><dd>{user.fullName}</dd></div><div><dt>Email</dt><dd>{user.email}</dd></div><div><dt>Phone</dt><dd>{user.phone || "Not provided"}</dd></div></dl><button className="outline-button" onClick={onLogout}>Sign out</button></section></main>;\n}\n\nfunction Footer() {
+function AuthPage({ mode, onAuthenticated }) {
+  const navigate = useNavigate();
+  const isRegister = mode === "register";
+  const [fullName, setFullName] = useState("");
+  const [email, setEmail] = useState("");
+  const [phone, setPhone] = useState("");
+  const [password, setPassword] = useState("");
+  const [message, setMessage] = useState("");
+  const [busy, setBusy] = useState(false);
+
+  async function submit(event) {
+    event.preventDefault();
+    setMessage("");
+    setBusy(true);
+    try {
+      const response = await fetch(`${API_BASE_URL}/auth/${isRegister ? "register" : "login"}`, {
+        method: "POST",
+        credentials: "include",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(isRegister ? { fullName, email, phone, password } : { email, password })
+      });
+      const result = await response.json();
+      if (!response.ok || !result.success) throw new Error(result.message || "Unable to complete your request.");
+      onAuthenticated(result.data.user);
+      navigate("/account");
+    } catch (error) {
+      setMessage(error.message || "Something went wrong. Please try again.");
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  return (
+    <main className="content-page auth-page">
+      <section className="auth-card">
+        <span className="eyebrow">{isRegister ? "JOIN THE HOUSE OF ELORA" : "WELCOME BACK"}</span>
+        <h1>{isRegister ? "Create your account" : "Sign in to ELORA"}</h1>
+        <p>{isRegister ? "Create an account to keep your ELORA experience close." : "Sign in to continue your ELORA experience."}</p>
+        <form onSubmit={submit}>
+          {isRegister && <label>Full name<input autoComplete="name" value={fullName} onChange={(event) => setFullName(event.target.value)} minLength={2} maxLength={120} required /></label>}
+          <label>Email address<input type="email" autoComplete="email" value={email} onChange={(event) => setEmail(event.target.value)} maxLength={190} required /></label>
+          {isRegister && <label>Phone number <span>(optional)</span><input type="tel" autoComplete="tel" value={phone} onChange={(event) => setPhone(event.target.value)} maxLength={30} /></label>}
+          <label>Password<input type="password" autoComplete={isRegister ? "new-password" : "current-password"} value={password} onChange={(event) => setPassword(event.target.value)} minLength={isRegister ? 8 : 1} maxLength={72} required /></label>
+          {message && <p className="form-message" role="alert">{message}</p>}
+          <button className="primary-button auth-submit" type="submit" disabled={busy}>{busy ? "Please wait…" : isRegister ? "Create account" : "Sign in"}</button>
+        </form>
+        <p className="auth-switch">{isRegister ? "Already have an account?" : "New to ELORA?"} <Link to={isRegister ? "/login" : "/register"}>{isRegister ? "Sign in" : "Create an account"}</Link></p>
+      </section>
+    </main>
+  );
+}
+
+function AccountPage({ user, onLogout }) {
+  return <main className="content-page auth-page"><section className="auth-card account-card"><span className="eyebrow">YOUR ELORA ACCOUNT</span><h1>Welcome, {user.fullName}</h1><p>Your account details are shown below.</p><dl><div><dt>Name</dt><dd>{user.fullName}</dd></div><div><dt>Email</dt><dd>{user.email}</dd></div><div><dt>Phone</dt><dd>{user.phone || "Not provided"}</dd></div></dl><button className="outline-button" onClick={onLogout}>Sign out</button></section></main>;
+}
+
+function Footer() {
   return (
     <footer className="site-footer">
       <div className="footer-brand"><img src="/mylogo.png" alt="ELORA" /><p>Elegance, thoughtfully chosen for your most unforgettable moments.</p></div>
@@ -124,7 +180,8 @@ const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || "http://localhost:5000
 export default function App() {
   const [catalogProducts, setCatalogProducts] = useState(fallbackProducts);
   const [catalogStatus, setCatalogStatus] = useState("fallback");
-  const [cart, setCart] = useState(readCart);\n  const [user, setUser] = useState(null);
+  const [cart, setCart] = useState(readCart);
+  const [user, setUser] = useState(null);
 
   useEffect(() => {
     const controller = new AbortController();
@@ -151,16 +208,105 @@ export default function App() {
     loadProducts();
     return () => controller.abort();
   }, []);
-  useEffect(() => { localStorage.setItem("elora-cart", JSON.stringify(cart)); }, [cart]);\n  useEffect(() => {\n    const controller = new AbortController();\n    fetch(`${API_BASE_URL}/auth/me`, { credentials: "include", signal: controller.signal })\n      .then(async (response) => {\n        if (!response.ok) return null;\n        const result = await response.json();\n        return result.success ? result.data.user : null;\n      })\n      .then((currentUser) => { if (!controller.signal.aborted) setUser(currentUser); })\n      .catch(() => {});\n    return () => controller.abort();\n  }, []);
+  useEffect(() => { if (!user) localStorage.setItem("elora-cart", JSON.stringify(cart)); }, [cart, user]);
+  useEffect(() => {
+    const controller = new AbortController();
+    fetch(`${API_BASE_URL}/auth/me`, { credentials: "include", signal: controller.signal })
+      .then(async (response) => {
+        if (!response.ok) return null;
+        const result = await response.json();
+        return result.success ? result.data.user : null;
+      })
+      .then((currentUser) => { if (!controller.signal.aborted) setUser(currentUser); })
+      .catch(() => {});
+    return () => controller.abort();
+  }, []);
+  useEffect(() => {
+    if (!user) return;
+    let active = true;
+    fetch(`${API_BASE_URL}/cart`, { credentials: "include" })
+      .then(async (response) => {
+        const result = await response.json();
+        if (!response.ok || !result.success) throw new Error(result.message || "Unable to load your shopping bag.");
+        return result.data;
+      })
+      .then((data) => {
+        if (active) setCart(data.items.map((item) => ({
+          id: item.slug, productId: item.productId, name: item.name,
+          price: Number(item.price), image: item.image, quantity: item.quantity
+        })));
+      })
+      .catch((error) => { if (active) console.error(error); });
+    return () => { active = false; };
+  }, [user]);
   const count = useMemo(() => cart.reduce((sum, item) => sum + item.quantity, 0), [cart]);
-  function addToCart(product) {
+  async function addToCart(product) {
+    if (user) {
+      try {
+        const response = await fetch(`${API_BASE_URL}/cart/items`, {
+          method: "POST", credentials: "include",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ productSlug: product.id, quantity: 1 })
+        });
+        const result = await response.json();
+        if (!response.ok || !result.success) throw new Error(result.message || "Unable to add this gown.");
+        setCart(result.data.items.map((item) => ({
+          id: item.slug, productId: item.productId, name: item.name,
+          price: Number(item.price), image: item.image, quantity: item.quantity
+        })));
+      } catch (error) { window.alert(error.message); }
+      return;
+    }
     setCart((current) => {
       const found = current.find((item) => item.id === product.id);
       return found ? current.map((item) => item.id === product.id ? { ...item, quantity: item.quantity + 1 } : item) : [...current, { ...product, quantity: 1 }];
     });
   }
-  async function logout() {\n    try {\n      await fetch(`${API_BASE_URL}/auth/logout`, { method: "POST", credentials: "include" });\n    } finally {\n      setUser(null);\n    }\n  }\n  function changeQuantity(id, quantity) {
+  async function logout() {
+    try {
+      await fetch(`${API_BASE_URL}/auth/logout`, { method: "POST", credentials: "include" });
+    } finally {
+      setCart(readCart());
+      setUser(null);
+    }
+  }
+  async function changeQuantity(id, quantity) {
+    if (user) {
+      const item = cart.find((entry) => entry.id === id);
+      if (!item?.productId) return;
+      try {
+        const response = await fetch(`${API_BASE_URL}/cart/items/${item.productId}`, {
+          method: "PATCH", credentials: "include",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ quantity: Math.max(0, quantity) })
+        });
+        const result = await response.json();
+        if (!response.ok || !result.success) throw new Error(result.message || "Unable to update your shopping bag.");
+        setCart(result.data.items.map((entry) => ({
+          id: entry.slug, productId: entry.productId, name: entry.name,
+          price: Number(entry.price), image: entry.image, quantity: entry.quantity
+        })));
+      } catch (error) { window.alert(error.message); }
+      return;
+    }
     setCart((current) => quantity < 1 ? current.filter((item) => item.id !== id) : current.map((item) => item.id === id ? { ...item, quantity } : item));
+  }
+  async function removeFromCart(id) {
+    if (user) {
+      const item = cart.find((entry) => entry.id === id);
+      if (!item?.productId) return;
+      try {
+        const response = await fetch(`${API_BASE_URL}/cart/items/${item.productId}`, { method: "DELETE", credentials: "include" });
+        const result = await response.json();
+        if (!response.ok || !result.success) throw new Error(result.message || "Unable to remove this item.");
+        setCart(result.data.items.map((entry) => ({
+          id: entry.slug, productId: entry.productId, name: entry.name,
+          price: Number(entry.price), image: entry.image, quantity: entry.quantity
+        })));
+      } catch (error) { window.alert(error.message); }
+      return;
+    }
+    setCart((current) => current.filter((item) => item.id !== id));
   }
   return <>
     <Header count={count} user={user} onLogout={logout} />
@@ -170,7 +316,10 @@ export default function App() {
       <Route path="/journal" element={<EditorialPage eyebrow="NOTES FROM ELORA" title="The Journal"><p>Style notes, celebration inspiration and stories behind the details.</p></EditorialPage>} />
       <Route path="/our-story" element={<EditorialPage eyebrow="THE HOUSE OF ELORA" title="Our Story"><p>Created around the belief that every meaningful occasion deserves a beautiful expression.</p></EditorialPage>} />
       <Route path="/contact" element={<EditorialPage eyebrow="WE ARE HERE TO HELP" title="Let's Connect"><p>For collection enquiries and customer care, our contact experience is coming soon.</p></EditorialPage>} />
-      <Route path="/cart" element={<Cart cart={cart} onQuantity={changeQuantity} onRemove={(id) => setCart((current) => current.filter((item) => item.id !== id))} />} />\n      <Route path="/login" element={<AuthPage mode="login" onAuthenticated={setUser} />} />\n      <Route path="/register" element={<AuthPage mode="register" onAuthenticated={setUser} />} />\n      <Route path="/account" element={user ? <AccountPage user={user} onLogout={logout} /> : <AuthPage mode="login" onAuthenticated={setUser} />} />
+      <Route path="/cart" element={<Cart cart={cart} onQuantity={changeQuantity} onRemove={removeFromCart} />} />
+      <Route path="/login" element={<AuthPage mode="login" onAuthenticated={setUser} />} />
+      <Route path="/register" element={<AuthPage mode="register" onAuthenticated={setUser} />} />
+      <Route path="/account" element={user ? <AccountPage user={user} onLogout={logout} /> : <AuthPage mode="login" onAuthenticated={setUser} />} />
       <Route path="*" element={<EditorialPage eyebrow="ELORA" title="Page not found"><Link className="primary-button" to="/">Return home</Link></EditorialPage>} />
     </Routes>
     <Footer />
