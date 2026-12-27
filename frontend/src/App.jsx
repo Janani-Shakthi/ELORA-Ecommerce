@@ -12,7 +12,7 @@ function Header() {
   return (
     <header className="site-header">
       <Link className="brand" to="/" aria-label="ELORA home">
-        <img src="/img/mylogo.png" alt="ELORA" />
+        <img src="/mylogo.png" alt="ELORA" />
       </Link>
       <nav aria-label="Main navigation">
         {navigation.map((item) => (
@@ -61,7 +61,7 @@ function Footer() {
   return (
     <footer className="site-footer">
       <div className="footer-brand">
-        <img src="/img/mylogo.png" alt="ELORA" />
+        <img src="/mylogo.png" alt="ELORA" />
         <p>Elegance, thoughtfully crafted for your most unforgettable moments.</p>
       </div>
       <div><h3>Explore</h3><Link to="/our-story">Our Story</Link><Link to="/shop">Shop Collections</Link><Link to="/journal">The Journal</Link></div>
