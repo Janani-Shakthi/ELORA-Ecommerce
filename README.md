@@ -103,9 +103,11 @@ Never commit real `.env` files, database passwords, JWT secrets or payment keys.
 - [ ] Migrate remaining editorial and contact page content
 - [ ] Implement authentication and authorization
 - [x] Implement public product listing and product-by-slug API
-- [ ] Implement cart, coupon and order APIs
+- [ ] Implement coupon and order APIs
+- [x] Implement authenticated database-backed customer cart API
 - [x] Connect React home and collection pages to the product API with preview fallback
-- [ ] Replace local shopping bag persistence with backend cart API
+- [x] Connect signed-in customer shopping bags to the backend cart API
+- [ ] Add guest-to-account cart merge
 - [ ] Add checkout and Razorpay test integration (checkout is intentionally disabled until secure order APIs exist)
 - [ ] Add tests, accessibility checks and deployment configuration
 
@@ -120,3 +122,15 @@ The backend now includes the first customer authentication endpoints under `/api
 - `POST /logout` — clears the session cookie.
 
 The session token is stored in an HttpOnly cookie rather than browser localStorage. Configure `JWT_SECRET` with a random secret of at least 32 characters in the local backend environment. Never commit the real secret. The React storefront now includes sign-in and registration screens, a customer account view, and session restoration through the `/me` endpoint. The browser sends credentials with API requests so the HttpOnly session cookie is used without exposing the JWT to JavaScript. End-to-end database testing is still pending.
+
+
+### Customer shopping bag API
+
+Signed-in customers use a database-backed shopping bag at `/api/v1/cart`. The API requires the HttpOnly customer session cookie:
+
+- `GET /cart` — returns the signed-in customer's items and subtotal.
+- `POST /cart/items` — adds a product by `productSlug` and quantity.
+- `PATCH /cart/items/:productId` — sets a quantity; use zero to remove the item.
+- `DELETE /cart/items/:productId` — removes an item.
+
+Product prices and available stock are read from MySQL. The API validates quantities and prevents adding more items than the current stock. Guest shopping bags remain browser-local for now; guest-to-account merging is a separate follow-up task.
