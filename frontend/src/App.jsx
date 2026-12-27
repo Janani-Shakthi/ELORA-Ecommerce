@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { Link, NavLink, Route, Routes } from "react-router-dom";
 
-const products = [
+const fallbackProducts = [
   { id: "sky-blue-embroidered-gown", name: "Sky Blue Embroidered Evening Gown", price: 36999, image: "/products/f1.jpg", detail: "Delicate embroidery with a graceful evening silhouette." },
   { id: "wine-red-velvet-gown", name: "Wine Red Velvet Evening Gown", price: 42999, image: "/products/f3.jpg", detail: "Rich velvet texture for unforgettable celebrations." },
   { id: "lavender-ombre-tulle-gown", name: "Lavender Ombre Tulle Princess Gown", price: 39999, image: "/products/f4.jpg", detail: "Dreamlike layers of tulle with a soft ombré finish." }
@@ -50,7 +50,7 @@ function ProductCard({ product, onAdd }) {
   );
 }
 
-function Home({ onAdd }) {
+function Home({ products, onAdd }) {
   return (
     <main>
       <section className="hero">
@@ -71,10 +71,11 @@ function Home({ onAdd }) {
   );
 }
 
-function Shop({ onAdd }) {
+function Shop({ products, onAdd, catalogStatus }) {
   return (
     <main className="content-page">
       <div className="page-heading"><span className="eyebrow">THE ELORA EDIT</span><h1>The Collection</h1><p>Find the gown that makes your moment unforgettable.</p></div>
+      <div className="catalog-note" role="status">{catalogStatus === "fallback" ? "Preview collection · Live catalogue will appear when the API is connected." : "Explore the ELORA collection."}</div>
       <div className="product-grid">{products.map((product) => <ProductCard key={product.id} product={product} onAdd={onAdd} />)}</div>
     </main>
   );
@@ -117,8 +118,38 @@ function Footer() {
   );
 }
 
+const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || "http://localhost:5000/api/v1";
+
 export default function App() {
+  const [catalogProducts, setCatalogProducts] = useState(fallbackProducts);
+  const [catalogStatus, setCatalogStatus] = useState("fallback");
   const [cart, setCart] = useState(readCart);
+
+  useEffect(() => {
+    const controller = new AbortController();
+    async function loadProducts() {
+      try {
+        const response = await fetch(API_BASE_URL + "/products", { signal: controller.signal });
+        if (!response.ok) throw new Error("Product request failed");
+        const result = await response.json();
+        if (!result.success || !Array.isArray(result.data)) throw new Error("Unexpected product response");
+        const liveProducts = result.data.map((product) => ({
+          ...product,
+          id: product.slug,
+          price: Number(product.price),
+          image: product.image?.startsWith("/") ? product.image : "/" + (product.image || "")
+        }));
+        if (liveProducts.length > 0) {
+          setCatalogProducts(liveProducts);
+          setCatalogStatus("live");
+        }
+      } catch (error) {
+        if (error.name !== "AbortError") setCatalogStatus("fallback");
+      }
+    }
+    loadProducts();
+    return () => controller.abort();
+  }, []);
   useEffect(() => { localStorage.setItem("elora-cart", JSON.stringify(cart)); }, [cart]);
   const count = useMemo(() => cart.reduce((sum, item) => sum + item.quantity, 0), [cart]);
   function addToCart(product) {
@@ -133,8 +164,8 @@ export default function App() {
   return <>
     <Header count={count} />
     <Routes>
-      <Route path="/" element={<Home onAdd={addToCart} />} />
-      <Route path="/shop" element={<Shop onAdd={addToCart} />} />
+      <Route path="/" element={<Home products={catalogProducts} onAdd={addToCart} />} />
+      <Route path="/shop" element={<Shop products={catalogProducts} onAdd={addToCart} catalogStatus={catalogStatus} />} />
       <Route path="/journal" element={<EditorialPage eyebrow="NOTES FROM ELORA" title="The Journal"><p>Style notes, celebration inspiration and stories behind the details.</p></EditorialPage>} />
       <Route path="/our-story" element={<EditorialPage eyebrow="THE HOUSE OF ELORA" title="Our Story"><p>Created around the belief that every meaningful occasion deserves a beautiful expression.</p></EditorialPage>} />
       <Route path="/contact" element={<EditorialPage eyebrow="WE ARE HERE TO HELP" title="Let's Connect"><p>For collection enquiries and customer care, our contact experience is coming soon.</p></EditorialPage>} />
