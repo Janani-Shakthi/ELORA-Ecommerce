@@ -130,7 +130,32 @@ function AuthPage({ mode, onAuthenticated }) {
       });
       const result = await response.json();
       if (!response.ok || !result.success) throw new Error(result.message || "Unable to complete your request.");
+
+      const guestItems = readCart();
+      let mergeWarning = "";
+      if (guestItems.length > 0) {
+        try {
+          const mergeResponse = await fetch(`${API_BASE_URL}/cart/merge`, {
+            method: "POST",
+            credentials: "include",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              items: guestItems.map((item) => ({ productSlug: item.id, quantity: item.quantity }))
+            })
+          });
+          const mergeResult = await mergeResponse.json();
+          if (!mergeResponse.ok || !mergeResult.success) {
+            mergeWarning = mergeResult.message || "Your guest bag could not be merged. It has been kept on this device.";
+          } else {
+            localStorage.removeItem("elora-cart");
+          }
+        } catch {
+          mergeWarning = "Your guest bag could not be merged. It has been kept on this device.";
+        }
+      }
+
       onAuthenticated(result.data.user);
+      if (mergeWarning) window.alert(mergeWarning);
       navigate("/account");
     } catch (error) {
       setMessage(error.message || "Something went wrong. Please try again.");
