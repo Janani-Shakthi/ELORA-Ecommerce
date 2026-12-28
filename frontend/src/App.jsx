@@ -58,8 +58,9 @@ function ProductCard({ product, onAdd }) {
 }
 
 function Home({ products, onAdd }) {
-  const signature = products.filter((product) => product.featured).slice(0, 12);
-  const arrivals = products.filter((product) => !product.featured).slice(0, 8);
+  const byOriginalCatalogueOrder = (left, right) => String(left.sku || "").localeCompare(String(right.sku || ""));
+  const signature = products.filter((product) => product.featured).sort(byOriginalCatalogueOrder).slice(0, 12);
+  const arrivals = products.filter((product) => !product.featured).sort(byOriginalCatalogueOrder).slice(0, 8);
   return (
     <main className="home-page">
       <section className="home-hero">
