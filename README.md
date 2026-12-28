@@ -110,7 +110,8 @@ Never commit real `.env` files, database passwords, JWT secrets or payment keys.
 - [x] Connect React home and collection pages to the product API with preview fallback
 - [x] Connect signed-in customer shopping bags to the backend cart API
 - [x] Add guest-to-account cart merge
-- [x] Add cash-on-delivery checkout using server-validated orders\n- [ ] Add Razorpay test integration and payment verification
+- [x] Add cash-on-delivery checkout using server-validated orders\n- [x] Add Razorpay test-mode order creation and signature verification
+- [x] Add raw-body signature-verified Razorpay webhook handling with duplicate-event protection
 - [ ] Add tests, accessibility checks and deployment configuration
 
 
@@ -163,3 +164,18 @@ The authenticated order API is available under `/api/v1/orders`:
 - `GET /orders/:orderNumber` — returns one of the signed-in customer's orders and its item snapshot.
 
 Order creation runs in a MySQL transaction: it locks and validates the address, cart and products, records an immutable shipping-address snapshot and item prices, decrements stock, creates a COD payment record, and clears the cart. If any step fails, the transaction rolls back. Cash on delivery is the only checkout method enabled at this stage. Razorpay is not enabled until its order creation, signature verification and webhook flow are implemented.
+
+### Razorpay test-mode payments
+
+The React checkout now offers both cash on delivery and Razorpay test checkout. The backend creates Razorpay Orders server-side, reserves the selected cart items in a database transaction, and stores the provider order ID against the ELORA order. The browser receives only the public Razorpay Key ID.
+
+After checkout, the backend verifies the HMAC-SHA256 payment signature against the provider order ID stored in MySQL and fetches the payment from Razorpay before updating the payment record. A payment is marked paid only when the provider reports it as captured. The webhook endpoint verifies the signature against the original raw request body and records event IDs in `razorpay_webhook_events` to make webhook delivery idempotent.
+
+Before testing locally:
+
+1. Run `database/razorpay_webhook_migration.sql` against the `elora` database.
+2. Add Razorpay **test-mode** Key ID and Key Secret to `backend/.env` using the names in `backend/.env.example`. Never commit this file or share the secret in chat.
+3. Configure a Razorpay test webhook pointing to `/api/v1/payments/razorpay/webhook`, subscribe to `payment.captured` and `payment.failed`, and set the same webhook secret in `RAZORPAY_WEBHOOK_SECRET`.
+4. Start the backend and frontend, then complete a test payment. Confirm the payment is captured in the Razorpay test dashboard and that ELORA shows the order as paid.
+
+The integration is not production-ready yet. It still needs full local MySQL end-to-end testing, payment-failure recovery/stock-release handling, automated payment tests, and production webhook/deployment configuration. Do not use live Razorpay credentials or accept real customer payments at this stage.
