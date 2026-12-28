@@ -1,8 +1,0 @@
-CREATE TABLE IF NOT EXISTS razorpay_webhook_events (
-  id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
-  event_id VARCHAR(120) NOT NULL,
-  event_type VARCHAR(100) NOT NULL,
-  received_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
-  PRIMARY KEY (id),
-  UNIQUE KEY uq_razorpay_event_id (event_id)
-) ENGINE=InnoDB;
