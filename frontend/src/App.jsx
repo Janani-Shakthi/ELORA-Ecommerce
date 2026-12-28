@@ -190,18 +190,10 @@ function CheckoutPage({ cart, onOrderPlaced }) {
   const navigate = useNavigate();
   const [addresses, setAddresses] = useState([]);
   const [addressId, setAddressId] = useState("");
-  const [paymentMethod, setPaymentMethod] = useState("COD");
+  const [paymentMethod, setPaymentMethod] = useState("UPI");
   const [message, setMessage] = useState("");
   const [busy, setBusy] = useState(false);
   const subtotal = cart.reduce((sum, item) => sum + Number(item.price) * item.quantity, 0);
-
-  useEffect(() => {
-    const script = document.createElement("script");
-    script.src = "https://checkout.razorpay.com/v1/checkout.js";
-    script.async = true;
-    document.body.appendChild(script);
-    return () => { if (script.parentNode) script.parentNode.removeChild(script); };
-  }, []);
 
   useEffect(() => {
     fetch(API_BASE_URL + "/addresses", { credentials: "include" })
@@ -236,48 +228,21 @@ function CheckoutPage({ cart, onOrderPlaced }) {
         return;
       }
 
-      if (!window.Razorpay) throw new Error("Secure checkout is still loading. Please try again in a moment.");
-      const response = await fetch(API_BASE_URL + "/payments/razorpay/order", {
+      const response = await fetch(API_BASE_URL + "/payments/simulate", {
         method: "POST", credentials: "include",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ addressId: Number(addressId) })
+        body: JSON.stringify({ addressId: Number(addressId), method: paymentMethod })
       });
       const result = await response.json();
-      if (!response.ok || !result.success) throw new Error(result.message || "Unable to start online payment.");
-      const paymentOrder = result.data;
-      const checkout = new window.Razorpay({
-        key: paymentOrder.keyId,
-        amount: paymentOrder.amount,
-        currency: paymentOrder.currency,
-        name: "ELORA",
-        description: "Bridal & Evening Gowns",
-        order_id: paymentOrder.razorpayOrderId,
-        prefill: paymentOrder.customer,
-        theme: { color: "#503578" },
-        handler: async (paymentResponse) => {
-          try {
-            const verifyResponse = await fetch(API_BASE_URL + "/payments/razorpay/verify", {
-              method: "POST", credentials: "include",
-              headers: { "Content-Type": "application/json" },
-              body: JSON.stringify({ orderNumber: paymentOrder.orderNumber, ...paymentResponse })
-            });
-            const verified = await verifyResponse.json();
-            if (!verifyResponse.ok || !verified.success) throw new Error(verified.message || "Payment verification failed.");
-            onOrderPlaced();
-            navigate("/orders/" + encodeURIComponent(paymentOrder.orderNumber));
-          } catch (error) {
-            setMessage(error.message + " Your order is saved; contact support before attempting another payment.");
-            setBusy(false);
-          }
-        },
-        modal: { ondismiss: () => setBusy(false) }
-      });
-      checkout.on("payment.failed", (failure) => {
-        setMessage((failure.error?.description || "Payment was not completed.") + " Your ELORA order is pending and stock is reserved. Please do not place a duplicate order; contact support for help.");
-        setBusy(false);
-      });
-      checkout.open();
-    } catch (error) { setMessage(error.message); setBusy(false); }
+      if (!response.ok || !result.success) throw new Error(result.message || "Unable to complete the demo payment.");
+      onOrderPlaced();
+      navigate("/orders/" + encodeURIComponent(result.data.orderNumber));
+    } catch (error) { setMessage(error.message); }
+    finally { setBusy(false); }
+  }
+
+  function simulateFailure() {
+    setMessage("Demo payment failed. No order was placed and your shopping bag is unchanged. You can try again.");
   }
 
   return <main className="content-page checkout-page">
@@ -294,18 +259,28 @@ function CheckoutPage({ cart, onOrderPlaced }) {
         </div>}
         <div className="checkout-section-heading payment-heading"><span className="eyebrow">STEP 02</span><h2>Payment method</h2></div>
         <div className="payment-method-options">
+          <label className={paymentMethod === "UPI" ? "payment-choice selected" : "payment-choice"}>
+            <input type="radio" name="paymentMethod" value="UPI" checked={paymentMethod === "UPI"} onChange={() => setPaymentMethod("UPI")} />
+            <span><strong>UPI</strong><small>Demo payment experience</small></span><span className="payment-tag">DEMO</span>
+          </label>
+          <label className={paymentMethod === "CARD" ? "payment-choice selected" : "payment-choice"}>
+            <input type="radio" name="paymentMethod" value="CARD" checked={paymentMethod === "CARD"} onChange={() => setPaymentMethod("CARD")} />
+            <span><strong>Credit / Debit card</strong><small>Demo payment experience</small></span><span className="payment-tag">DEMO</span>
+          </label>
+          <label className={paymentMethod === "NETBANKING" ? "payment-choice selected" : "payment-choice"}>
+            <input type="radio" name="paymentMethod" value="NETBANKING" checked={paymentMethod === "NETBANKING"} onChange={() => setPaymentMethod("NETBANKING")} />
+            <span><strong>Net banking</strong><small>Demo payment experience</small></span><span className="payment-tag">DEMO</span>
+          </label>
           <label className={paymentMethod === "COD" ? "payment-choice selected" : "payment-choice"}>
             <input type="radio" name="paymentMethod" value="COD" checked={paymentMethod === "COD"} onChange={() => setPaymentMethod("COD")} />
             <span><strong>Cash on delivery</strong><small>Pay when your order arrives.</small></span><span className="payment-tag">AVAILABLE</span>
           </label>
-          <label className={paymentMethod === "RAZORPAY" ? "payment-choice selected" : "payment-choice"}>
-            <input type="radio" name="paymentMethod" value="RAZORPAY" checked={paymentMethod === "RAZORPAY"} onChange={() => setPaymentMethod("RAZORPAY")} />
-            <span><strong>Pay online</strong><small>Cards, UPI and other methods via Razorpay test mode.</small></span><span className="payment-tag">TEST MODE</span>
-          </label>
         </div>
+        {paymentMethod !== "COD" && <p className="demo-payment-note">Portfolio demonstration only — no payment gateway is connected and no money will be charged.</p>}
         {message && <p className="address-message" role="alert">{message}</p>}
-        <button className="primary-button checkout-submit" type="submit" disabled={busy || !addresses.length}>{busy ? "Preparing secure checkout…" : paymentMethod === "COD" ? "Place order" : "Continue to secure payment"}</button>
-        <p className="checkout-disclaimer">Online payments are in test mode. No live payments should be accepted until production credentials, webhook configuration and go-live checks are completed.</p>
+        <button className="primary-button checkout-submit" type="submit" disabled={busy || !addresses.length}>{busy ? "Processing…" : paymentMethod === "COD" ? "Place order" : "Simulate successful payment"}</button>
+        {paymentMethod !== "COD" && <button className="demo-failure-button" type="button" disabled={busy} onClick={simulateFailure}>Simulate failed payment</button>}
+        <p className="checkout-disclaimer">This is a portfolio demo. Online payment success and failure are simulated locally; no real transactions take place.</p>
       </form>
       <aside className="order-summary checkout-summary"><h2>Your order</h2>{cart.map((item) => <div className="checkout-line" key={item.id}><span>{item.name} × {item.quantity}</span><strong>{money(Number(item.price) * item.quantity)}</strong></div>)}<div><span>Subtotal</span><strong>{money(subtotal)}</strong></div><div><span>Shipping</span><strong>Free</strong></div><div className="summary-total"><span>Total</span><strong>{money(subtotal)}</strong></div></aside>
     </div>}
