@@ -58,35 +58,57 @@ function ProductCard({ product, onAdd }) {
 }
 
 function Home({ products, onAdd }) {
+  const signature = products.filter((product) => product.featured).slice(0, 12);
+  const arrivals = products.filter((product) => !product.featured).slice(0, 8);
   return (
-    <main>
-      <section className="hero">
-        <div className="hero-copy">
-          <span className="eyebrow">THE ELORA COLLECTION</span>
-          <h1>For moments<br />that become memories.</h1>
-          <p>Discover thoughtfully curated bridal and evening gowns, made to make every celebration feel extraordinary.</p>
-          <Link className="primary-button" to="/shop">Explore the collection</Link>
+    <main className="home-page">
+      <section className="home-hero">
+        <div className="home-hero-copy">
+          <span>THE BRIDAL COLLECTION</span>
+          <h1>Find Your Dream Dress</h1>
+          <p>Elegance made for your special moments</p>
+          <Link className="home-hero-cta" to="/shop">Explore Collection</Link>
         </div>
       </section>
-      <section className="feature-strip" aria-label="ELORA shopping benefits">
-        <div className="feature-tile"><img src="/features/f2.png" alt="" /><strong>Complimentary Shipping</strong></div>
-        <div className="feature-tile"><img src="/features/f4.png" alt="" /><strong>Personal Assistance</strong></div>
-        <div className="feature-tile"><img src="/features/f6.png" alt="" /><strong>Exclusive Offers</strong></div>
-        <div className="feature-tile"><img src="/features/f1.png" alt="" /><strong>Special Collections</strong></div>
-        <div className="feature-tile"><img src="/features/f3.png" alt="" /><strong>Easy Online Shopping</strong></div>
-        <div className="feature-tile"><img src="/features/f5.png" alt="" /><strong>Customer Happiness</strong></div>
+
+      <section className="home-benefits" aria-label="ELORA shopping benefits">
+        <div className="home-benefit"><img src="/features/f2.png" alt="" /><strong>Complimentary Shipping</strong></div>
+        <div className="home-benefit"><img src="/features/f4.png" alt="" /><strong>Personal Assistance</strong></div>
+        <div className="home-benefit"><img src="/features/f6.png" alt="" /><strong>Exclusive Offers</strong></div>
+        <div className="home-benefit"><img src="/features/f1.png" alt="" /><strong>Special Collection Offers</strong></div>
+        <div className="home-benefit"><img src="/features/f3.png" alt="" /><strong>Easy Online Shopping</strong></div>
+        <div className="home-benefit"><img src="/features/f5.png" alt="" /><strong>Customer Happiness</strong></div>
       </section>
-      <section className="featured-section">
-        <div className="section-heading"><span className="eyebrow">CURATED FOR YOU</span><h2>Pieces to remember</h2><p>Statement silhouettes for celebrations that deserve something special.</p></div>
-        <div className="product-grid">{products.map((product) => <ProductCard key={product.id} product={product} onAdd={onAdd} />)}</div>
-        <div className="center-action"><Link className="outline-button" to="/shop">View all pieces</Link></div>
+
+      <section className="home-product-section">
+        <div className="home-section-heading"><h2>Our Signature Collection</h2><p>Discover gowns made to captivate</p></div>
+        <div className="home-product-grid">{signature.map((product) => <ProductCard key={product.id} product={product} onAdd={onAdd} />)}</div>
+        <div className="home-view-all"><Link to="/shop">View all collections</Link></div>
       </section>
-      <section className="wide-campaign"><span className="eyebrow">THE ELORA EXPERIENCE</span><h2>Made for the moments<br />that matter most.</h2><p>Discover considered silhouettes and details worth remembering.</p><Link className="outline-button" to="/shop">Discover the collection</Link></section>
-      <section className="dual-campaign">
-        <article className="campaign-panel campaign-panel-one"><span>THE BRIDAL EDIT</span><h2>For your once-in-a-lifetime moment.</h2><Link to="/shop">Explore bridal</Link></article>
-        <article className="campaign-panel campaign-panel-two"><span>EVENING COLLECTION</span><h2>Make every entrance unforgettable.</h2><Link to="/shop">Explore eveningwear</Link></article>
+
+      <section className="home-service-banner">
+        <div><span>REPAIR SERVICE</span><h2>A Little More <em>Glamour</em> - A Lot More Elegance</h2><Link to="/contact">Explore More</Link></div>
       </section>
-      <section className="brand-note"><span className="eyebrow">A WORLD OF ELORA</span><h2>Effortless elegance.<br />Every special moment.</h2><p>Thoughtfully chosen gowns for the moments you will treasure forever.</p></section>
+
+      <section className="home-product-section home-arrivals">
+        <div className="home-section-heading"><h2>New Arrivals</h2></div>
+        <div className="home-product-grid">{arrivals.map((product) => <ProductCard key={product.id} product={product} onAdd={onAdd} />)}</div>
+      </section>
+
+      <section className="home-promo-two">
+        <Link className="home-promo-card home-promo-bridal" to="/shop"><span>CRAZY DEALS</span><h2>Discover Your Dream Gown</h2><small>The best classic dress for your special day</small><b>Learn More</b></Link>
+        <Link className="home-promo-card home-promo-evening" to="/shop"><span>SPRING / SUMMER</span><h2>The Bridal Edit</h2><small>Timeless looks for unforgettable celebrations</small><b>Collections</b></Link>
+      </section>
+      <section className="home-promo-three">
+        <Link className="home-promo-small home-promo-party" to="/shop"><h3>Party Wear Collection</h3><p>Winter Collection · 50% OFF</p></Link>
+        <Link className="home-promo-small home-promo-timeless" to="/shop"><h3>Timeless Bridal Elegance</h3><p>Autumn / Winter · 2026</p></Link>
+        <Link className="home-promo-small home-promo-princess" to="/shop"><h3>Princess Gowns</h3><p>New Trendy Wear</p></Link>
+      </section>
+
+      <section className="home-newsletter">
+        <div><h2>A Little ELORA in Your Inbox</h2><p>Be the first to discover new collections, styling inspiration and <strong>exclusive offers.</strong></p></div>
+        <form onSubmit={(event) => event.preventDefault()}><input type="email" placeholder="Your email address" aria-label="Your email address" required /><button type="submit">Sign Up</button></form>
+      </section>
     </main>
   );
 }
