@@ -184,8 +184,93 @@ function AuthPage({ mode, onAuthenticated }) {
   );
 }
 
+
+function AddressesPage() {
+  const blank = { recipientName: "", phone: "", addressLine1: "", addressLine2: "", city: "", state: "", postalCode: "", country: "India", isDefault: false };
+  const [addresses, setAddresses] = useState([]);
+  const [form, setForm] = useState(blank);
+  const [editingId, setEditingId] = useState(null);
+  const [message, setMessage] = useState("");
+  const [busy, setBusy] = useState(false);
+
+  async function load() {
+    const response = await fetch(API_BASE_URL + "/addresses", { credentials: "include" });
+    const result = await response.json();
+    if (!response.ok || !result.success) throw new Error(result.message || "Unable to load addresses.");
+    setAddresses(result.data);
+  }
+  useEffect(() => { load().catch((error) => setMessage(error.message)); }, []);
+  function change(event) {
+    const { name, value, checked, type } = event.target;
+    setForm((current) => ({ ...current, [name]: type === "checkbox" ? checked : value }));
+  }
+  function edit(address) {
+    setEditingId(address.id);
+    setForm({ ...address, isDefault: Boolean(address.isDefault) });
+    setMessage("");
+  }
+  function reset() { setEditingId(null); setForm(blank); }
+  async function save(event) {
+    event.preventDefault(); setBusy(true); setMessage("");
+    try {
+      const response = await fetch(API_BASE_URL + "/addresses" + (editingId ? "/" + editingId : ""), {
+        method: editingId ? "PATCH" : "POST", credentials: "include",
+        headers: { "Content-Type": "application/json" }, body: JSON.stringify(form)
+      });
+      const result = await response.json();
+      if (!response.ok || !result.success) throw new Error(result.message || "Unable to save address.");
+      await load(); reset(); setMessage("Address saved successfully.");
+    } catch (error) { setMessage(error.message); }
+    finally { setBusy(false); }
+  }
+  async function setDefault(id) {
+    try {
+      const response = await fetch(API_BASE_URL + "/addresses/" + id + "/default", { method: "POST", credentials: "include" });
+      const result = await response.json();
+      if (!response.ok || !result.success) throw new Error(result.message || "Unable to update default address.");
+      setAddresses(result.data); setMessage("Default address updated.");
+    } catch (error) { setMessage(error.message); }
+  }
+  async function remove(id) {
+    if (!window.confirm("Delete this saved delivery address?")) return;
+    try {
+      const response = await fetch(API_BASE_URL + "/addresses/" + id, { method: "DELETE", credentials: "include" });
+      const result = await response.json();
+      if (!response.ok || !result.success) throw new Error(result.message || "Unable to delete address.");
+      setAddresses(result.data); if (editingId === id) reset(); setMessage("Address deleted.");
+    } catch (error) { setMessage(error.message); }
+  }
+  return <main className="content-page address-page">
+    <div className="page-heading"><span className="eyebrow">YOUR ELORA ACCOUNT</span><h1>Delivery Addresses</h1><p>Keep your preferred delivery details close at hand.</p></div>
+    <div className="address-layout">
+      <section className="address-form-card"><span className="eyebrow">{editingId ? "EDIT DETAILS" : "NEW DELIVERY ADDRESS"}</span><h2>{editingId ? "Update your address" : "Add an address"}</h2>
+        <form onSubmit={save}>
+          <label>Recipient name<input name="recipientName" autoComplete="name" value={form.recipientName} onChange={change} required minLength={2} maxLength={120} /></label>
+          <label>Phone number<input name="phone" type="tel" autoComplete="tel" value={form.phone} onChange={change} required minLength={7} maxLength={30} /></label>
+          <label>Address line 1<input name="addressLine1" autoComplete="address-line1" value={form.addressLine1} onChange={change} required minLength={4} maxLength={200} /></label>
+          <label>Address line 2 (optional)<input name="addressLine2" autoComplete="address-line2" value={form.addressLine2 || ""} onChange={change} maxLength={200} /></label>
+          <div className="address-form-row"><label>City<input name="city" value={form.city} onChange={change} required minLength={2} maxLength={100} /></label><label>State<input name="state" value={form.state} onChange={change} required minLength={2} maxLength={100} /></label></div>
+          <div className="address-form-row"><label>PIN / Postal code<input name="postalCode" autoComplete="postal-code" value={form.postalCode} onChange={change} required minLength={3} maxLength={20} /></label><label>Country<input name="country" autoComplete="country-name" value={form.country} onChange={change} required minLength={2} maxLength={100} /></label></div>
+          <label className="default-checkbox"><input type="checkbox" name="isDefault" checked={Boolean(form.isDefault)} onChange={change} /> Set as default delivery address</label>
+          {message && <p className="address-message" role="status">{message}</p>}
+          <button className="primary-button auth-submit" type="submit" disabled={busy}>{busy ? "Saving…" : editingId ? "Save changes" : "Save address"}</button>
+          {editingId && <button className="outline-button address-cancel" type="button" onClick={reset}>Cancel editing</button>}
+        </form>
+      </section>
+      <section className="saved-addresses"><div className="address-list-heading"><span className="eyebrow">SAVED DETAILS</span><h2>Your addresses ({addresses.length})</h2></div>
+        {addresses.length === 0 ? <p className="address-empty">No saved addresses yet. Add your first delivery address.</p> : addresses.map((address) => <article className="saved-address-card" key={address.id}>
+          <div className="saved-address-top"><strong>{address.recipientName}</strong>{address.isDefault && <span className="default-label">DEFAULT</span>}</div>
+          <p>{address.addressLine1}{address.addressLine2 ? ", " + address.addressLine2 : ""}<br />{address.city}, {address.state} {address.postalCode}<br />{address.country}</p>
+          <p className="saved-address-phone">{address.phone}</p>
+          <div className="address-actions"><button className="text-button" onClick={() => edit(address)}>Edit</button>{!address.isDefault && <button className="text-button" onClick={() => setDefault(address.id)}>Set as default</button>}<button className="remove-button" onClick={() => remove(address.id)}>Delete</button></div>
+        </article>)}
+      </section>
+    </div>
+  </main>;
+}
+
 function AccountPage({ user, onLogout }) {
-  return <main className="content-page auth-page"><section className="auth-card account-card"><span className="eyebrow">YOUR ELORA ACCOUNT</span><h1>Welcome, {user.fullName}</h1><p>Your account details are shown below.</p><dl><div><dt>Name</dt><dd>{user.fullName}</dd></div><div><dt>Email</dt><dd>{user.email}</dd></div><div><dt>Phone</dt><dd>{user.phone || "Not provided"}</dd></div></dl><button className="outline-button" onClick={onLogout}>Sign out</button></section></main>;
+  return <main className="content-page auth-page"><section className="auth-card account-card"><span className="eyebrow">YOUR ELORA ACCOUNT</span><h1>Welcome, {user.fullName}</h1><p>Your account details are shown below.</p><dl><div><dt>Name</dt><dd>{user.fullName}</dd></div><div><dt>Email</dt><dd>{user.email}</dd></div><div><dt>Phone</dt><dd>{user.phone || "Not provided"}</dd></div></dl><Link className="outline-button" to="/account/addresses">Manage delivery addresses</Link><button className="outline-button" onClick={onLogout}>Sign out</button></section></main>;
 }
 
 function Footer() {
@@ -345,6 +430,7 @@ export default function App() {
       <Route path="/login" element={<AuthPage mode="login" onAuthenticated={setUser} />} />
       <Route path="/register" element={<AuthPage mode="register" onAuthenticated={setUser} />} />
       <Route path="/account" element={user ? <AccountPage user={user} onLogout={logout} /> : <AuthPage mode="login" onAuthenticated={setUser} />} />
+      <Route path="/account/addresses" element={user ? <AddressesPage /> : <AuthPage mode="login" onAuthenticated={setUser} />} />
       <Route path="*" element={<EditorialPage eyebrow="ELORA" title="Page not found"><Link className="primary-button" to="/">Return home</Link></EditorialPage>} />
     </Routes>
     <Footer />
