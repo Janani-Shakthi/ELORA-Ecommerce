@@ -1,4 +1,4 @@
-import { Router } from "express";
+import express, { Router } from "express";
 import { createHmac, randomBytes, timingSafeEqual } from "node:crypto";
 import { z } from "zod";
 import { pool } from "../config/database.js";
@@ -198,6 +198,74 @@ router.post("/verify", requireCustomer, async (req, res, next) => {
   } catch (error) {
     await connection.rollback();
     next(error);
+  } finally {
+    connection.release();
+  }
+});
+
+
+router.post("/webhook", async (req, res) => {
+  if (!Buffer.isBuffer(req.body) || !process.env.RAZORPAY_WEBHOOK_SECRET) {
+    return res.status(503).json({ success: false, message: "Webhook endpoint is not configured." });
+  }
+  const received = req.get("x-razorpay-signature") || "";
+  const eventId = req.get("x-razorpay-event-id") || "";
+  if (!eventId || !/^[a-f0-9]{64}$/i.test(received)) {
+    return res.status(400).json({ success: false, message: "Invalid webhook headers." });
+  }
+  const expected = createHmac("sha256", process.env.RAZORPAY_WEBHOOK_SECRET).update(req.body).digest("hex");
+  if (!signatureMatches(expected, received)) {
+    return res.status(400).json({ success: false, message: "Webhook signature verification failed." });
+  }
+
+  let payload;
+  try { payload = JSON.parse(req.body.toString("utf8")); }
+  catch { return res.status(400).json({ success: false, message: "Invalid webhook payload." }); }
+
+  const connection = await pool.getConnection();
+  try {
+    await connection.beginTransaction();
+    try {
+      await connection.execute(
+        "INSERT INTO razorpay_webhook_events (event_id, event_type) VALUES (?, ?)",
+        [eventId, String(payload.event || "unknown").slice(0, 100)]
+      );
+    } catch (error) {
+      if (error.code === "ER_DUP_ENTRY") {
+        await connection.rollback();
+        return res.status(200).json({ success: true, duplicate: true });
+      }
+      throw error;
+    }
+
+    const entity = payload.payload?.payment?.entity;
+    if (entity?.order_id && entity?.id && payload.event === "payment.captured") {
+      const [payments] = await connection.execute(
+        "SELECT id, order_id AS orderId FROM payments WHERE provider = 'RAZORPAY' AND provider_order_id = ? LIMIT 1 FOR UPDATE",
+        [entity.order_id]
+      );
+      if (payments[0]) {
+        await connection.execute(
+          "UPDATE payments SET provider_payment_id = ?, status = 'CAPTURED' WHERE id = ?",
+          [entity.id, payments[0].id]
+        );
+        await connection.execute(
+          "UPDATE orders SET payment_status = 'PAID', status = 'CONFIRMED' WHERE id = ? AND payment_status <> 'PAID'",
+          [payments[0].orderId]
+        );
+      }
+    } else if (entity?.order_id && entity?.id && payload.event === "payment.failed") {
+      await connection.execute(
+        "UPDATE payments SET provider_payment_id = ?, status = 'FAILED' WHERE provider = 'RAZORPAY' AND provider_order_id = ? AND status <> 'CAPTURED'",
+        [entity.id, entity.order_id]
+      );
+    }
+    await connection.commit();
+    return res.status(200).json({ success: true });
+  } catch (error) {
+    await connection.rollback();
+    console.error("Razorpay webhook processing failed:", error);
+    return res.status(500).json({ success: false, message: "Webhook processing failed." });
   } finally {
     connection.release();
   }
