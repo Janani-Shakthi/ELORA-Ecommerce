@@ -1,4 +1,4 @@
-import express, { Router } from "express";
+import { Router } from "express";
 import { createHmac, randomBytes, timingSafeEqual } from "node:crypto";
 import { z } from "zod";
 import { pool } from "../config/database.js";
@@ -127,7 +127,7 @@ router.post("/order", requireCustomer, async (req, res, next) => {
         amount: gatewayOrder.amount,
         currency: gatewayOrder.currency,
         keyId: process.env.RAZORPAY_KEY_ID,
-        customer: { name: req.user.fullName, email: req.user.email, phone: req.user.phone || "" }
+        customer: {}
       }
     });
   } catch (error) {
