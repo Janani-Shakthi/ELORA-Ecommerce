@@ -381,3 +381,47 @@ h1,h2{font-family:"Playfair Display",Georgia,serif;font-weight:500}
   .home-promo-card{min-height:205px}
   .home-promo-small{min-height:140px}
 }
+
+
+/* Second size increase requested for ELORA homepage */
+.home-hero{
+  height:clamp(440px,52vw,660px);
+  min-height:440px;
+  background-position:center 40%;
+}
+.home-benefits{
+  padding-top:44px;
+  padding-bottom:40px;
+  gap:24px;
+}
+.home-benefit{
+  min-height:184px;
+  padding:20px 14px;
+}
+.home-benefit img{
+  width:108px;
+  height:108px;
+  margin-bottom:12px;
+}
+.home-benefit strong{font-size:12px}
+.home-promo-two{gap:28px;padding-top:18px;padding-bottom:30px}
+.home-promo-card{min-height:330px;padding:38px 42px}
+.home-promo-card h2{font-size:clamp(26px,3vw,38px)}
+.home-promo-three{gap:24px;padding-bottom:42px}
+.home-promo-small{min-height:230px;padding:28px}
+.home-promo-small h3{font-size:25px}
+.home-promo-small p{font-size:13px}
+@media(max-width:900px){
+ .home-hero{height:clamp(390px,58vw,520px);min-height:390px;background-position:60% center}
+ .home-benefit{min-height:164px}
+ .home-benefit img{width:94px;height:94px}
+ .home-promo-card{min-height:275px}
+ .home-promo-small{min-height:190px}
+}
+@media(max-width:620px){
+ .home-hero{height:390px;min-height:390px;background-position:64% center}
+ .home-benefit{min-height:148px}
+ .home-benefit img{width:82px;height:82px}
+ .home-promo-card{min-height:235px}
+ .home-promo-small{min-height:165px}
+}
