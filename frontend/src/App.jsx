@@ -68,6 +68,14 @@ function Home({ products, onAdd }) {
           <Link className="primary-button" to="/shop">Explore the collection</Link>
         </div>
       </section>
+      <section className="feature-strip" aria-label="ELORA shopping benefits">
+        <div className="feature-tile"><img src="/features/f2.png" alt="" /><strong>Complimentary Shipping</strong></div>
+        <div className="feature-tile"><img src="/features/f4.png" alt="" /><strong>Personal Assistance</strong></div>
+        <div className="feature-tile"><img src="/features/f6.png" alt="" /><strong>Exclusive Offers</strong></div>
+        <div className="feature-tile"><img src="/features/f1.png" alt="" /><strong>Special Collections</strong></div>
+        <div className="feature-tile"><img src="/features/f3.png" alt="" /><strong>Easy Online Shopping</strong></div>
+        <div className="feature-tile"><img src="/features/f5.png" alt="" /><strong>Customer Happiness</strong></div>
+      </section>
       <section className="featured-section">
         <div className="section-heading"><span className="eyebrow">CURATED FOR YOU</span><h2>Pieces to remember</h2><p>Statement silhouettes for celebrations that deserve something special.</p></div>
         <div className="product-grid">{products.map((product) => <ProductCard key={product.id} product={product} onAdd={onAdd} />)}</div>
@@ -80,7 +88,8 @@ function Home({ products, onAdd }) {
 
 function Shop({ products, onAdd, catalogStatus }) {
   return (
-    <main className="content-page">
+    <main className="content-page shop-page">
+      <section className="shop-banner" aria-label="ELORA collection banner"><h1>The ELORA Collection</h1></section>
       <div className="page-heading"><span className="eyebrow">THE ELORA EDIT</span><h1>The Collection</h1><p>Find the gown that makes your moment unforgettable.</p></div>
       <div className="catalog-note" role="status">{catalogStatus === "fallback" ? "Preview collection · Live catalogue will appear when the API is connected." : "Explore the ELORA collection."}</div>
       <div className="product-grid">{products.map((product) => <ProductCard key={product.id} product={product} onAdd={onAdd} />)}</div>
