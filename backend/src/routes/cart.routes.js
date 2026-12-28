@@ -42,6 +42,77 @@ async function readCart(userId) {
 
 router.use(requireCustomer);
 
+const mergeSchema = z.object({
+  items: z.array(z.object({
+    productSlug: z.string().trim().min(1).max(200),
+    quantity: z.number().int().min(1).max(20)
+  })).max(50)
+});
+
+router.post("/merge", async (req, res, next) => {
+  const parsed = mergeSchema.safeParse(req.body);
+  if (!parsed.success) {
+    return res.status(400).json({ success: false, message: "Your guest shopping bag contains invalid items." });
+  }
+
+  const quantities = new Map();
+  for (const item of parsed.data.items) {
+    quantities.set(item.productSlug, (quantities.get(item.productSlug) || 0) + item.quantity);
+  }
+  if ([...quantities.values()].some((quantity) => quantity > 20)) {
+    return res.status(400).json({ success: false, message: "A gown quantity cannot exceed 20." });
+  }
+
+  const connection = await pool.getConnection();
+  try {
+    await connection.beginTransaction();
+    const cartId = await getOrCreateCart(req.user.id, connection);
+
+    for (const [slug, guestQuantity] of quantities) {
+      const [products] = await connection.execute(
+        "SELECT id, name, stock_quantity AS stockQuantity FROM products WHERE slug = ? AND is_active = TRUE LIMIT 1 FOR UPDATE",
+        [slug]
+      );
+      const product = products[0];
+      if (!product) {
+        await connection.rollback();
+        return res.status(409).json({
+          success: false,
+          message: "One of the gowns in your guest bag is no longer available. Your guest bag has been kept."
+        });
+      }
+
+      const [existingRows] = await connection.execute(
+        "SELECT quantity FROM cart_items WHERE cart_id = ? AND product_id = ? LIMIT 1 FOR UPDATE",
+        [cartId, product.id]
+      );
+      const nextQuantity = (existingRows[0]?.quantity || 0) + guestQuantity;
+      if (nextQuantity > product.stockQuantity) {
+        await connection.rollback();
+        return res.status(409).json({
+          success: false,
+          message: `${product.name}: only ${product.stockQuantity} item(s) are available. Your guest bag has been kept.`
+        });
+      }
+
+      await connection.execute(
+        `INSERT INTO cart_items (cart_id, product_id, quantity) VALUES (?, ?, ?)
+         ON DUPLICATE KEY UPDATE quantity = VALUES(quantity)`,
+        [cartId, product.id, nextQuantity]
+      );
+    }
+
+    await connection.commit();
+    const cart = await readCart(req.user.id);
+    return res.json({ success: true, data: cart });
+  } catch (error) {
+    await connection.rollback();
+    next(error);
+  } finally {
+    connection.release();
+  }
+});
+
 router.get("/", async (req, res, next) => {
   try {
     const cart = await readCart(req.user.id);
