@@ -465,11 +465,11 @@ function AccountPage({ user, onLogout }) {
 
 function Footer() {
   return (
-    <footer className="site-footer">
-      <div className="footer-brand"><img src="/mylogo.png" alt="ELORA" /><p>Elegance, thoughtfully chosen for your most unforgettable moments.</p></div>
-      <div><h3>Explore</h3><Link to="/our-story">Our Story</Link><Link to="/shop">Shop Collections</Link><Link to="/journal">The Journal</Link></div>
-      <div><h3>Customer Care</h3><Link to="/contact">Contact Us</Link><Link to="/cart">Shopping Bag</Link></div>
-      <div><h3>Follow ELORA</h3><p>Discover our latest collections and style inspiration.</p></div>
+    <footer className="site-footer elora-original-footer">
+      <div className="footer-brand"><Link to="/" aria-label="ELORA home"><img src="/mylogo.png" alt="ELORA" /></Link><p>Elegance, thoughtfully crafted for your most unforgettable moments.</p></div>
+      <div className="footer-col"><h3>Explore</h3><Link to="/our-story">Our Story</Link><Link to="/shop">Shop Collections</Link><Link to="/journal">The Journal</Link><Link to="/shop">The Bridal Edit</Link></div>
+      <div className="footer-col"><h3>Customer Care</h3><Link to="/contact">Contact Us</Link><Link to="/contact">Shipping &amp; Delivery</Link><Link to="/contact">Returns &amp; Exchanges</Link><Link to="/contact">FAQs &amp; Support</Link><Link to="/orders">Order &amp; Cart</Link></div>
+      <div className="footer-col footer-social"><h3>Follow ELORA</h3><p>Discover our latest collections and style inspiration.</p><div className="footer-social-icons"><a href="https://www.instagram.com/" aria-label="Instagram">◎</a><a href="https://www.pinterest.com/" aria-label="Pinterest">℘</a><a href="https://www.facebook.com/" aria-label="Facebook">f</a></div></div>
       <small>© 2026 ELORA. All Rights Reserved.</small>
     </footer>
   );
