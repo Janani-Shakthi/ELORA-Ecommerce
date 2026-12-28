@@ -107,7 +107,7 @@ Never commit real `.env` files, database passwords, JWT secrets or payment keys.
 - [x] Implement authenticated database-backed customer cart API
 - [x] Connect React home and collection pages to the product API with preview fallback
 - [x] Connect signed-in customer shopping bags to the backend cart API
-- [ ] Add guest-to-account cart merge
+- [x] Add guest-to-account cart merge
 - [ ] Add checkout and Razorpay test integration (checkout is intentionally disabled until secure order APIs exist)
 - [ ] Add tests, accessibility checks and deployment configuration
 
@@ -133,4 +133,7 @@ Signed-in customers use a database-backed shopping bag at `/api/v1/cart`. The AP
 - `PATCH /cart/items/:productId` — sets a quantity; use zero to remove the item.
 - `DELETE /cart/items/:productId` — removes an item.
 
-Product prices and available stock are read from MySQL. The API validates quantities and prevents adding more items than the current stock. Guest shopping bags remain browser-local for now; guest-to-account merging is a separate follow-up task.
+Product prices and available stock are read from MySQL. The API validates quantities and prevents adding more items than the current stock. Guest shopping bags remain browser-local. After registration or sign-in, the storefront submits guest item slugs and quantities to `POST /cart/merge`. The server validates every product and stock level inside a transaction; if any item cannot be merged, the entire merge is rolled back and the guest bag is preserved on the device.
+
+
+- `POST /cart/merge` — merges a guest bag into the authenticated customer's database bag. The merge is transactional: products and stock are validated before changes are committed. If a product is unavailable or stock is insufficient, the merge is rolled back and the guest bag is retained in browser storage.
