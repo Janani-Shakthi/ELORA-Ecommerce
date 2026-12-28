@@ -170,3 +170,45 @@ h1,h2{font-family:"Playfair Display",Georgia,serif;font-weight:500}
 .demo-payment-note{margin:14px 0 0;padding:13px 15px;background:#f7f2fa;border-left:3px solid var(--plum);color:var(--plum);font-size:11px;line-height:1.7}
 .demo-failure-button{width:100%;margin-top:10px;min-height:44px;border:1px solid var(--line);background:white;color:var(--espresso);font:inherit;font-size:11px;letter-spacing:.04em;cursor:pointer}
 .demo-failure-button:hover{border-color:var(--plum);color:var(--plum)}
+
+
+/* ELORA original storefront visual restoration */
+.site-header{min-height:76px;padding:14px clamp(24px,6vw,80px);box-shadow:0 5px 15px rgba(16,19,15,.12);position:sticky;top:0;left:0}
+.brand img{width:155px;max-height:62px}
+.site-header nav{gap:clamp(12px,1.7vw,28px)}
+.site-header nav a{font-size:13px;font-weight:600}
+.hero{min-height: min(680px,78vh);padding:70px clamp(28px,6.2vw,90px);background-image:linear-gradient(90deg,rgba(35,27,22,.42),rgba(35,27,22,.04)),url("/banner/bg.png");background-position:center 15%}
+.hero h1{font-size:clamp(48px,5.5vw,72px);line-height:1.12}
+.primary-button{background:#493354;border-color:#493354;border-radius:4px;letter-spacing:.02em}
+.primary-button:hover{background:#f2e9dc;color:#493354}
+.feature-strip{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:18px;padding:42px clamp(22px,6vw,80px);background:#fff}
+.feature-tile{min-height:132px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px 12px;border:1px solid #e4d8c8;border-radius:5px;box-shadow:8px 10px 24px rgba(0,0,0,.06);background:#fff}
+.feature-tile img{width:48px;height:48px;object-fit:contain;margin-bottom:12px}
+.feature-tile strong{font-size:11px;line-height:1.5;color:#503578}
+.featured-section{padding-top:68px}
+.product-grid{gap:24px}
+.product-card{padding:10px 12px 12px;border:1px solid #e4d8c8;border-radius:18px;box-shadow:8px 10px 20px rgba(0,0,0,.09);transition:box-shadow .2s ease,transform .2s ease}
+.product-card:hover{box-shadow:10px 12px 24px rgba(0,0,0,.14);transform:translateY(-2px)}
+.product-image{border-radius:13px;aspect-ratio: .82;background:#f5eee4}
+.product-image img{object-fit:cover}
+.product-info{padding:14px 2px 4px;align-items:center}
+.product-info h3{font-size:12px}
+.product-info p{font-size:13px;color:#806f61}
+.add-to-bag-button{padding:8px 10px;border:1px solid #503578;border-radius:3px;transition:background .2s,color .2s}
+.add-to-bag-button:hover{background:#503578;color:#fff}
+.add-to-bag-button:disabled{opacity:.55;cursor:wait}
+.shop-page{padding-top:0}
+.shop-page .shop-banner{min-height:300px;height:42vh;max-height:470px;background:linear-gradient(rgba(35,25,20,.28),rgba(35,25,20,.28)),url("/banner/b1.jpg") center 28%/cover no-repeat;display:flex;align-items:center;justify-content:center;text-align:center}
+.shop-page .shop-banner h1{color:white;font-size:clamp(42px,5vw,62px);text-shadow:0 2px 12px rgba(0,0,0,.3)}
+.shop-page .page-heading{padding:56px 20px 0;margin-bottom:34px}
+.catalog-note{margin:-12px 0 28px}
+.brand-note{background:#f2e9dc}
+.editorial-banner{display:grid;grid-template-columns:1fr 1fr;gap:0;background:#f2e9dc;margin:40px 0}
+.editorial-banner>div{padding:50px;display:flex;flex-direction:column;justify-content:center}
+.editorial-banner img{width:100%;height:100%;min-height:280px;object-fit:cover}
+.cart-toast{position:fixed;z-index:20;top:90px;right:28px;max-width:min(420px,calc(100vw - 32px));display:flex;align-items:center;gap:16px;padding:15px 18px;background:#fff;border:1px solid #d8c8b6;box-shadow:0 10px 30px rgba(40,29,21,.16);font-size:12px;color:#49352b}
+.cart-toast span{flex:1;line-height:1.5}
+.cart-toast a{color:#503578;font-weight:700;white-space:nowrap}
+.cart-toast button{border:0;background:none;font-size:20px;cursor:pointer;color:#806f61}
+@media(max-width:900px){.feature-strip{grid-template-columns:repeat(3,minmax(0,1fr))}.product-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.feature-strip{grid-template-columns:repeat(2,minmax(0,1fr));padding:28px 18px}.shop-page .shop-banner{min-height:240px}.product-grid{grid-template-columns:1fr}.cart-toast{top:82px;right:12px}}
