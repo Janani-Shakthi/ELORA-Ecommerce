@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
-import { Link, NavLink, Route, Routes, useNavigate } from "react-router-dom";
+import { Link, NavLink, Route, Routes, useNavigate, useParams } from "react-router-dom";
 
 const fallbackProducts = [
   { id: "sky-blue-embroidered-gown", name: "Sky Blue Embroidered Evening Gown", price: 36999, image: "/products/f1.jpg", detail: "Delicate embroidery with a graceful evening silhouette." },
@@ -82,7 +82,7 @@ function Shop({ products, onAdd, catalogStatus }) {
   );
 }
 
-function Cart({ cart, onQuantity, onRemove }) {
+function Cart({ cart, onQuantity, onRemove, user }) {
   const subtotal = cart.reduce((sum, item) => sum + item.price * item.quantity, 0);
   return (
     <main className="content-page cart-page">
@@ -96,7 +96,7 @@ function Cart({ cart, onQuantity, onRemove }) {
               <div className="cart-item-end"><strong>{money(item.price * item.quantity)}</strong><button className="remove-button" onClick={() => onRemove(item.id)}>Remove</button></div>
             </article>
           ))}</div>
-          <aside className="order-summary"><h2>Order summary</h2><div><span>Subtotal</span><strong>{money(subtotal)}</strong></div><div><span>Shipping</span><strong>Calculated at checkout</strong></div><div className="summary-total"><span>Total</span><strong>{money(subtotal)}</strong></div><button className="primary-button checkout-button" disabled>Checkout coming soon</button><p>Secure checkout will be available when the order and payment services are connected.</p></aside>
+          <aside className="order-summary"><h2>Order summary</h2><div><span>Subtotal</span><strong>{money(subtotal)}</strong></div><div><span>Shipping</span><strong>Calculated at checkout</strong></div><div className="summary-total"><span>Total</span><strong>{money(subtotal)}</strong></div><Link className="primary-button checkout-button" to={user ? "/checkout" : "/login"}>{user ? "Continue to checkout" : "Sign in to checkout"}</Link><p>Cash on delivery is currently available. Online payments will be added after payment verification is implemented.</p></aside>
         </div>
       )}
     </main>
@@ -185,6 +185,117 @@ function AuthPage({ mode, onAuthenticated }) {
 }
 
 
+
+function CheckoutPage({ cart, onOrderPlaced }) {
+  const navigate = useNavigate();
+  const [addresses, setAddresses] = useState([]);
+  const [addressId, setAddressId] = useState("");
+  const [message, setMessage] = useState("");
+  const [busy, setBusy] = useState(false);
+  const subtotal = cart.reduce((sum, item) => sum + Number(item.price) * item.quantity, 0);
+
+  useEffect(() => {
+    fetch(API_BASE_URL + "/addresses", { credentials: "include" })
+      .then(async (response) => {
+        const result = await response.json();
+        if (!response.ok || !result.success) throw new Error(result.message || "Unable to load delivery addresses.");
+        return result.data;
+      })
+      .then((items) => {
+        setAddresses(items);
+        const preferred = items.find((item) => item.isDefault) || items[0];
+        if (preferred) setAddressId(String(preferred.id));
+      })
+      .catch((error) => setMessage(error.message));
+  }, []);
+
+  async function placeOrder(event) {
+    event.preventDefault();
+    if (!addressId) { setMessage("Please add and select a delivery address."); return; }
+    setBusy(true); setMessage("");
+    try {
+      const response = await fetch(API_BASE_URL + "/orders", {
+        method: "POST", credentials: "include",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ addressId: Number(addressId) })
+      });
+      const result = await response.json();
+      if (!response.ok || !result.success) throw new Error(result.message || "Unable to place your order.");
+      onOrderPlaced();
+      navigate("/orders/" + encodeURIComponent(result.data.orderNumber));
+    } catch (error) { setMessage(error.message); }
+    finally { setBusy(false); }
+  }
+
+  return <main className="content-page checkout-page">
+    <div className="page-heading"><span className="eyebrow">THE FINAL DETAILS</span><h1>Checkout</h1><p>Review your delivery details before placing your ELORA order.</p></div>
+    {cart.length === 0 ? <div className="empty-cart"><p>Your shopping bag is empty.</p><Link className="primary-button" to="/shop">Explore the collection</Link></div> : <div className="checkout-layout">
+      <form className="checkout-address-card" onSubmit={placeOrder}>
+        <div className="checkout-section-heading"><span className="eyebrow">STEP 01</span><h2>Delivery address</h2></div>
+        {addresses.length === 0 ? <div className="address-empty"><p>You haven't saved a delivery address yet.</p><Link className="text-button" to="/account/addresses">Add a delivery address</Link></div> : <div className="checkout-address-options">
+          {addresses.map((address) => <label className={String(address.id) === addressId ? "checkout-address-option selected" : "checkout-address-option"} key={address.id}>
+            <input type="radio" name="addressId" value={address.id} checked={String(address.id) === addressId} onChange={(event) => setAddressId(event.target.value)} />
+            <span><strong>{address.recipientName}</strong>{address.isDefault && <small>DEFAULT</small>}<span>{address.addressLine1}{address.addressLine2 ? ", " + address.addressLine2 : ""}</span><span>{address.city}, {address.state} {address.postalCode}, {address.country}</span><span>{address.phone}</span></span>
+          </label>)}
+          <Link className="text-button" to="/account/addresses">Manage saved addresses</Link>
+        </div>}
+        <div className="checkout-section-heading payment-heading"><span className="eyebrow">STEP 02</span><h2>Payment method</h2></div>
+        <div className="payment-choice"><span className="payment-radio">✓</span><span><strong>Cash on delivery</strong><small>Pay when your order arrives.</small></span><span className="payment-tag">AVAILABLE</span></div>
+        {message && <p className="address-message" role="alert">{message}</p>}
+        <button className="primary-button checkout-submit" type="submit" disabled={busy || !addresses.length}>{busy ? "Placing your order…" : "Place order"}</button>
+        <p className="checkout-disclaimer">By placing this order, you confirm that your delivery details are correct. Online payment options are not enabled yet.</p>
+      </form>
+      <aside className="order-summary checkout-summary"><h2>Your order</h2>{cart.map((item) => <div className="checkout-line" key={item.id}><span>{item.name} × {item.quantity}</span><strong>{money(Number(item.price) * item.quantity)}</strong></div>)}<div><span>Subtotal</span><strong>{money(subtotal)}</strong></div><div><span>Shipping</span><strong>Free</strong></div><div className="summary-total"><span>Total</span><strong>{money(subtotal)}</strong></div></aside>
+    </div>}
+  </main>;
+}
+
+function OrderDetailsPage() {
+  const { orderNumber } = useParams();
+  const [order, setOrder] = useState(null);
+  const [message, setMessage] = useState("");
+  useEffect(() => {
+    const controller = new AbortController();
+    fetch(API_BASE_URL + "/orders/" + encodeURIComponent(orderNumber), { credentials: "include", signal: controller.signal })
+      .then(async (response) => {
+        const result = await response.json();
+        if (!response.ok || !result.success) throw new Error(result.message || "Unable to find this order.");
+        return result.data;
+      })
+      .then(setOrder)
+      .catch((error) => { if (error.name !== "AbortError") setMessage(error.message); });
+    return () => controller.abort();
+  }, [orderNumber]);
+  if (!order) return <main className="content-page"><div className="page-heading"><span className="eyebrow">ELORA ORDERS</span><h1>{message || "Loading your order…"}</h1><Link className="outline-button" to="/shop">Continue shopping</Link></div></main>;
+  const address = order.shippingAddress || {};
+  return <main className="content-page order-confirmation">
+    <section className="confirmation-heading"><span className="confirmation-check">✓</span><span className="eyebrow">ORDER RECEIVED</span><h1>Thank you for choosing ELORA.</h1><p>Your order has been placed successfully.</p><strong>Order {order.orderNumber}</strong></section>
+    <div className="confirmation-layout">
+      <section className="confirmation-card"><h2>Order details</h2>{order.items.map((item) => <div className="confirmation-item" key={item.sku}><span>{item.productName} × {item.quantity}</span><strong>{money(Number(item.lineTotal))}</strong></div>)}<div className="confirmation-total"><span>Total</span><strong>{money(Number(order.grandTotal))}</strong></div><p className="order-status">Order status: {order.status} · Payment: Cash on delivery</p></section>
+      <section className="confirmation-card"><h2>Delivering to</h2><strong>{address.recipientName}</strong><p>{address.addressLine1}{address.addressLine2 ? ", " + address.addressLine2 : ""}<br />{address.city}, {address.state} {address.postalCode}<br />{address.country}</p><p>{address.phone}</p></section>
+    </div>
+    <div className="center-action"><Link className="primary-button" to="/shop">Continue shopping</Link></div>
+  </main>;
+}
+
+function OrdersPage() {
+  const [orders, setOrders] = useState([]);
+  const [message, setMessage] = useState("");
+  useEffect(() => {
+    fetch(API_BASE_URL + "/orders", { credentials: "include" })
+      .then(async (response) => {
+        const result = await response.json();
+        if (!response.ok || !result.success) throw new Error(result.message || "Unable to load orders.");
+        return result.data;
+      })
+      .then(setOrders)
+      .catch((error) => setMessage(error.message));
+  }, []);
+  return <main className="content-page orders-page"><div className="page-heading"><span className="eyebrow">YOUR ELORA ACCOUNT</span><h1>Order history</h1><p>Every special piece, all in one place.</p></div>
+    <section className="orders-list">{message && <p className="address-message">{message}</p>}{orders.length === 0 && !message ? <p className="address-empty">You haven't placed an order yet.</p> : orders.map((order) => <article className="order-history-card" key={order.orderNumber}><div><strong>{order.orderNumber}</strong><span>{new Date(order.createdAt).toLocaleDateString("en-IN")}</span></div><div><strong>{money(Number(order.grandTotal))}</strong><span>{order.status} · {order.paymentStatus}</span></div><Link className="text-button" to={"/orders/" + encodeURIComponent(order.orderNumber)}>View order</Link></article>)}</section>
+  </main>;
+}
+
 function AddressesPage() {
   const blank = { recipientName: "", phone: "", addressLine1: "", addressLine2: "", city: "", state: "", postalCode: "", country: "India", isDefault: false };
   const [addresses, setAddresses] = useState([]);
@@ -270,7 +381,7 @@ function AddressesPage() {
 }
 
 function AccountPage({ user, onLogout }) {
-  return <main className="content-page auth-page"><section className="auth-card account-card"><span className="eyebrow">YOUR ELORA ACCOUNT</span><h1>Welcome, {user.fullName}</h1><p>Your account details are shown below.</p><dl><div><dt>Name</dt><dd>{user.fullName}</dd></div><div><dt>Email</dt><dd>{user.email}</dd></div><div><dt>Phone</dt><dd>{user.phone || "Not provided"}</dd></div></dl><Link className="outline-button" to="/account/addresses">Manage delivery addresses</Link><button className="outline-button" onClick={onLogout}>Sign out</button></section></main>;
+  return <main className="content-page auth-page"><section className="auth-card account-card"><span className="eyebrow">YOUR ELORA ACCOUNT</span><h1>Welcome, {user.fullName}</h1><p>Your account details are shown below.</p><dl><div><dt>Name</dt><dd>{user.fullName}</dd></div><div><dt>Email</dt><dd>{user.email}</dd></div><div><dt>Phone</dt><dd>{user.phone || "Not provided"}</dd></div></dl><Link className="outline-button" to="/account/addresses">Manage delivery addresses</Link><Link className="outline-button" to="/orders">View order history</Link><button className="outline-button" onClick={onLogout}>Sign out</button></section></main>;
 }
 
 function Footer() {
@@ -426,7 +537,10 @@ export default function App() {
       <Route path="/journal" element={<EditorialPage eyebrow="NOTES FROM ELORA" title="The Journal"><p>Style notes, celebration inspiration and stories behind the details.</p></EditorialPage>} />
       <Route path="/our-story" element={<EditorialPage eyebrow="THE HOUSE OF ELORA" title="Our Story"><p>Created around the belief that every meaningful occasion deserves a beautiful expression.</p></EditorialPage>} />
       <Route path="/contact" element={<EditorialPage eyebrow="WE ARE HERE TO HELP" title="Let's Connect"><p>For collection enquiries and customer care, our contact experience is coming soon.</p></EditorialPage>} />
-      <Route path="/cart" element={<Cart cart={cart} onQuantity={changeQuantity} onRemove={removeFromCart} />} />
+      <Route path="/cart" element={<Cart cart={cart} onQuantity={changeQuantity} onRemove={removeFromCart} user={user} />} />
+      <Route path="/checkout" element={user ? <CheckoutPage cart={cart} onOrderPlaced={() => setCart([])} /> : <AuthPage mode="login" onAuthenticated={setUser} />} />
+      <Route path="/orders" element={user ? <OrdersPage /> : <AuthPage mode="login" onAuthenticated={setUser} />} />
+      <Route path="/orders/:orderNumber" element={user ? <OrderDetailsPage /> : <AuthPage mode="login" onAuthenticated={setUser} />} />
       <Route path="/login" element={<AuthPage mode="login" onAuthenticated={setUser} />} />
       <Route path="/register" element={<AuthPage mode="register" onAuthenticated={setUser} />} />
       <Route path="/account" element={user ? <AccountPage user={user} onLogout={logout} /> : <AuthPage mode="login" onAuthenticated={setUser} />} />
