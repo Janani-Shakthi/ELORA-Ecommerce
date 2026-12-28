@@ -6,6 +6,7 @@ import healthRoutes from "./routes/health.routes.js";
 import productRoutes from "./routes/products.routes.js";
 import authRoutes from "./routes/auth.routes.js";
 import cartRoutes from "./routes/cart.routes.js";
+import addressRoutes from "./routes/address.routes.js";
 import cookieParser from "cookie-parser";
 
 const app = express();
@@ -32,6 +33,7 @@ app.use("/api/v1/health", healthRoutes);
 app.use("/api/v1/products", productRoutes);
 app.use("/api/v1/auth", authRoutes);
 app.use("/api/v1/cart", cartRoutes);
+app.use("/api/v1/addresses", addressRoutes);
 
 app.use((req, res) => {
   res.status(404).json({
