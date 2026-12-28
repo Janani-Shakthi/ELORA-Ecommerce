@@ -81,6 +81,11 @@ function Home({ products, onAdd }) {
         <div className="product-grid">{products.map((product) => <ProductCard key={product.id} product={product} onAdd={onAdd} />)}</div>
         <div className="center-action"><Link className="outline-button" to="/shop">View all pieces</Link></div>
       </section>
+      <section className="wide-campaign"><span className="eyebrow">THE ELORA EXPERIENCE</span><h2>Made for the moments<br />that matter most.</h2><p>Discover considered silhouettes and details worth remembering.</p><Link className="outline-button" to="/shop">Discover the collection</Link></section>
+      <section className="dual-campaign">
+        <article className="campaign-panel campaign-panel-one"><span>THE BRIDAL EDIT</span><h2>For your once-in-a-lifetime moment.</h2><Link to="/shop">Explore bridal</Link></article>
+        <article className="campaign-panel campaign-panel-two"><span>EVENING COLLECTION</span><h2>Make every entrance unforgettable.</h2><Link to="/shop">Explore eveningwear</Link></article>
+      </section>
       <section className="brand-note"><span className="eyebrow">A WORLD OF ELORA</span><h2>Effortless elegance.<br />Every special moment.</h2><p>Thoughtfully chosen gowns for the moments you will treasure forever.</p></section>
     </main>
   );
