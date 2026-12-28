@@ -31,7 +31,7 @@ function Header({ count, user, onLogout }) {
         <NavLink to="/our-story">Our Story</NavLink>
         <NavLink to="/contact">Contact</NavLink>
         <NavLink to={user ? "/account" : "/login"}>{user ? "My Account" : "Sign in"}</NavLink>
-        <NavLink className="cart-link" to="/cart" aria-label={`Shopping bag, ${count} items`}>Bag ({count})</NavLink>
+        <NavLink className="cart-link" to="/cart" aria-label={`Shopping bag, ${count} items`}><svg className="nav-bag-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1 13H6L5 8Z" /><path d="M9 9V6a3 3 0 0 1 6 0v3" /></svg><span>Bag</span><span className="cart-count">{count}</span></NavLink>
       </nav>
     </header>
   );
@@ -51,7 +51,7 @@ function ProductCard({ product, onAdd }) {
       </Link>
       <div className="product-info">
         <div><h3>{product.name}</h3><p>{money(product.price)}</p></div>
-        <button className="text-button add-to-bag-button" onClick={handleAdd} disabled={adding}>{adding ? "Adding…" : "Add to bag"}</button>
+        <button className="text-button add-to-bag-button" onClick={handleAdd} disabled={adding}>{adding ? "Adding…" : <><svg className="product-bag-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1 13H6L5 8Z" /><path d="M9 9V6a3 3 0 0 1 6 0v3" /></svg><span>Add to bag</span></>}</button>
       </div>
     </article>
   );
