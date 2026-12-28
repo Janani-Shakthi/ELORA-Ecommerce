@@ -122,8 +122,12 @@ function Home({ products, onAdd }) {
 function Shop({ products, onAdd, catalogStatus }) {
   const [page, setPage] = useState(1);
   const pageSize = 12;
-  const pageCount = Math.max(1, Math.ceil(products.length / pageSize));
-  const shopProducts = [...products].sort((a, b) => String(a.sku || "").localeCompare(String(b.sku || ""), undefined, { numeric: true }));
+  // The original Shop page begins with the 12 gowns shown in shop.html (b1-b4, c1-c8).
+  // Keep the remaining catalogue available on page 2.
+  const shopProducts = [...products]
+    .filter((product) => /^EL-HOME-(0(0[1-9]|1[0-2]))$/.test(product.sku || ""))
+    .sort((a, b) => String(a.sku).localeCompare(String(b.sku), undefined, { numeric: true }));
+  const pageCount = Math.max(1, Math.ceil(shopProducts.length / pageSize));
   const visibleProducts = shopProducts.slice((page - 1) * pageSize, page * pageSize);
   useEffect(() => { if (page > pageCount) setPage(pageCount); }, [page, pageCount]);
   return (
