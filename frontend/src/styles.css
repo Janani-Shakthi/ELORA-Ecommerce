@@ -328,3 +328,56 @@ h1,h2{font-family:"Playfair Display",Georgia,serif;font-weight:500}
 .home-promo-princess{background-image:linear-gradient(0deg,rgba(30,22,18,.45),transparent),url("/banner/b18.jpg")}
 @media(max-width:900px){.home-hero{height:clamp(250px,42vw,360px)}.home-hero-copy{width:62%}.home-hero-copy h1{white-space:normal}}
 @media(max-width:620px){.home-hero{height:300px;min-height:0;background-position:58% center}.home-hero-copy{width:64%}.home-hero-copy h1{font-size:clamp(24px,6vw,32px);white-space:normal}}
+
+
+/* Homepage visual feedback: taller hero, larger service cards and stronger footer campaigns */
+.home-hero{
+  height:clamp(360px,45vw,560px);
+  min-height:360px;
+  background-position:center 42%;
+}
+.home-hero-copy{width:56%}
+.home-benefits{
+  max-width:1380px;
+  padding:34px clamp(22px,4.5vw,70px) 30px;
+  gap:20px;
+}
+.home-benefit{
+  min-height:154px;
+  padding:16px 12px;
+}
+.home-benefit img{
+  width:86px;
+  height:86px;
+  margin-bottom:10px;
+}
+.home-benefit strong{font-size:11px}
+.home-promo-two{
+  max-width:1380px;
+  padding:14px clamp(22px,4.5vw,70px) 24px;
+  gap:24px;
+}
+.home-promo-card{min-height:270px;padding:32px 36px}
+.home-promo-three{
+  max-width:1380px;
+  padding:0 clamp(22px,4.5vw,70px) 34px;
+  gap:20px;
+}
+.home-promo-small{min-height:190px;padding:24px}
+.home-promo-small h3{font-size:22px}
+.home-promo-small p{font-size:12px}
+@media(max-width:900px){
+  .home-hero{height:clamp(340px,52vw,460px);min-height:340px;background-position:58% center}
+  .home-benefit{min-height:140px}
+  .home-benefit img{width:76px;height:76px}
+  .home-promo-card{min-height:230px}
+  .home-promo-small{min-height:155px}
+}
+@media(max-width:620px){
+  .home-hero{height:360px;min-height:360px;background-position:62% center}
+  .home-hero-copy{width:66%}
+  .home-benefit{min-height:132px}
+  .home-benefit img{width:70px;height:70px}
+  .home-promo-card{min-height:205px}
+  .home-promo-small{min-height:140px}
+}
