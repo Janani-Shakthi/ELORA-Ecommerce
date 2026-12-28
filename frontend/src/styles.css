@@ -606,9 +606,9 @@ h1,h2{font-family:"Playfair Display",Georgia,serif;font-weight:500}
 .shop-page{padding:0!important;min-height:0}
 .shop-page .shop-banner{
   width:100%;
-  height:clamp(220px,25vw,320px);
-  min-height:220px;
-  max-height:320px;
+  height:clamp(340px,38vw,440px);
+  min-height:340px;
+  max-height:440px;
   background-image:linear-gradient(rgba(35,25,20,.28),rgba(35,25,20,.28)),url("/banner/b1.jpg");
   background-position:center 28%;
   background-size:cover;
@@ -715,7 +715,7 @@ h1,h2{font-family:"Playfair Display",Georgia,serif;font-weight:500}
  .shop-newsletter form{width:100%;max-width:520px}
 }
 @media(max-width:600px){
- .shop-page .shop-banner{height:220px;min-height:220px}
+ .shop-page .shop-banner{height:280px;min-height:280px;max-height:280px}
  .shop-catalog{padding:26px 14px 36px}
  .shop-page .shop-product-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
  .shop-page .shop-product-card{padding:5px 5px 8px;border-radius:12px}
