@@ -481,3 +481,76 @@ h1,h2{font-family:"Playfair Display",Georgia,serif;font-weight:500}
  .home-newsletter p{font-size:13px}
  .home-newsletter input,.home-newsletter button{font-size:13px}
 }
+
+
+/* ELORA bag and cart icon styling */
+.site-header nav .cart-link{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  min-height:42px;
+  padding:8px 13px;
+  border:1px solid #cdbba8;
+  color:#503578;
+  font-size:14px;
+  font-weight:700;
+  transition:background .2s ease,color .2s ease,border-color .2s ease;
+}
+.site-header nav .cart-link:hover{background:#503578;color:#fff;border-color:#503578}
+.nav-bag-icon{
+  width:22px;
+  height:22px;
+  fill:none;
+  stroke:currentColor;
+  stroke-width:1.7;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+  flex:none;
+}
+.cart-count{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  min-width:22px;
+  height:22px;
+  padding:0 5px;
+  border-radius:50%;
+  background:#503578;
+  color:#fff;
+  font-size:12px;
+  line-height:1;
+}
+.site-header nav .cart-link:hover .cart-count{background:#fff;color:#503578}
+.home-page .add-to-bag-button,.add-to-bag-button{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:7px;
+  min-height:36px;
+  padding:8px 12px;
+  color:#503578;
+  background:#fff;
+  border:1px solid #cbb9d8;
+  border-radius:20px;
+  font-size:13px;
+  font-weight:700;
+}
+.product-bag-icon{
+  width:19px;
+  height:19px;
+  fill:none;
+  stroke:currentColor;
+  stroke-width:1.8;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+  flex:none;
+}
+.home-page .add-to-bag-button:hover,.add-to-bag-button:hover{background:#503578;color:#fff;border-color:#503578}
+@media(max-width:620px){
+ .site-header nav .cart-link{min-height:36px;padding:6px 9px;gap:5px;font-size:12px}
+ .nav-bag-icon{width:19px;height:19px}
+ .cart-count{min-width:19px;height:19px;font-size:11px}
+ .home-page .add-to-bag-button,.add-to-bag-button{min-height:32px;padding:6px 9px;font-size:11px}
+ .product-bag-icon{width:16px;height:16px}
+}
