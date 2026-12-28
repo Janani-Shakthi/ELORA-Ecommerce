@@ -190,9 +190,18 @@ function CheckoutPage({ cart, onOrderPlaced }) {
   const navigate = useNavigate();
   const [addresses, setAddresses] = useState([]);
   const [addressId, setAddressId] = useState("");
+  const [paymentMethod, setPaymentMethod] = useState("COD");
   const [message, setMessage] = useState("");
   const [busy, setBusy] = useState(false);
   const subtotal = cart.reduce((sum, item) => sum + Number(item.price) * item.quantity, 0);
+
+  useEffect(() => {
+    const script = document.createElement("script");
+    script.src = "https://checkout.razorpay.com/v1/checkout.js";
+    script.async = true;
+    document.body.appendChild(script);
+    return () => { if (script.parentNode) script.parentNode.removeChild(script); };
+  }, []);
 
   useEffect(() => {
     fetch(API_BASE_URL + "/addresses", { credentials: "include" })
@@ -214,17 +223,61 @@ function CheckoutPage({ cart, onOrderPlaced }) {
     if (!addressId) { setMessage("Please add and select a delivery address."); return; }
     setBusy(true); setMessage("");
     try {
-      const response = await fetch(API_BASE_URL + "/orders", {
+      if (paymentMethod === "COD") {
+        const response = await fetch(API_BASE_URL + "/orders", {
+          method: "POST", credentials: "include",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ addressId: Number(addressId) })
+        });
+        const result = await response.json();
+        if (!response.ok || !result.success) throw new Error(result.message || "Unable to place your order.");
+        onOrderPlaced();
+        navigate("/orders/" + encodeURIComponent(result.data.orderNumber));
+        return;
+      }
+
+      if (!window.Razorpay) throw new Error("Secure checkout is still loading. Please try again in a moment.");
+      const response = await fetch(API_BASE_URL + "/payments/razorpay/order", {
         method: "POST", credentials: "include",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ addressId: Number(addressId) })
       });
       const result = await response.json();
-      if (!response.ok || !result.success) throw new Error(result.message || "Unable to place your order.");
-      onOrderPlaced();
-      navigate("/orders/" + encodeURIComponent(result.data.orderNumber));
-    } catch (error) { setMessage(error.message); }
-    finally { setBusy(false); }
+      if (!response.ok || !result.success) throw new Error(result.message || "Unable to start online payment.");
+      const paymentOrder = result.data;
+      const checkout = new window.Razorpay({
+        key: paymentOrder.keyId,
+        amount: paymentOrder.amount,
+        currency: paymentOrder.currency,
+        name: "ELORA",
+        description: "Bridal & Evening Gowns",
+        order_id: paymentOrder.razorpayOrderId,
+        prefill: paymentOrder.customer,
+        theme: { color: "#503578" },
+        handler: async (paymentResponse) => {
+          try {
+            const verifyResponse = await fetch(API_BASE_URL + "/payments/razorpay/verify", {
+              method: "POST", credentials: "include",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({ orderNumber: paymentOrder.orderNumber, ...paymentResponse })
+            });
+            const verified = await verifyResponse.json();
+            if (!verifyResponse.ok || !verified.success) throw new Error(verified.message || "Payment verification failed.");
+            onOrderPlaced();
+            navigate("/orders/" + encodeURIComponent(paymentOrder.orderNumber));
+          } catch (error) {
+            setMessage(error.message + " Your order is saved; contact support before attempting another payment.");
+            setBusy(false);
+          }
+        },
+        modal: { ondismiss: () => setBusy(false) }
+      });
+      checkout.on("payment.failed", (failure) => {
+        setMessage(failure.error?.description || "Payment was not completed. You can retry from checkout.");
+        setBusy(false);
+      });
+      checkout.open();
+    } catch (error) { setMessage(error.message); setBusy(false); }
   }
 
   return <main className="content-page checkout-page">
@@ -240,10 +293,19 @@ function CheckoutPage({ cart, onOrderPlaced }) {
           <Link className="text-button" to="/account/addresses">Manage saved addresses</Link>
         </div>}
         <div className="checkout-section-heading payment-heading"><span className="eyebrow">STEP 02</span><h2>Payment method</h2></div>
-        <div className="payment-choice"><span className="payment-radio">✓</span><span><strong>Cash on delivery</strong><small>Pay when your order arrives.</small></span><span className="payment-tag">AVAILABLE</span></div>
+        <div className="payment-method-options">
+          <label className={paymentMethod === "COD" ? "payment-choice selected" : "payment-choice"}>
+            <input type="radio" name="paymentMethod" value="COD" checked={paymentMethod === "COD"} onChange={() => setPaymentMethod("COD")} />
+            <span><strong>Cash on delivery</strong><small>Pay when your order arrives.</small></span><span className="payment-tag">AVAILABLE</span>
+          </label>
+          <label className={paymentMethod === "RAZORPAY" ? "payment-choice selected" : "payment-choice"}>
+            <input type="radio" name="paymentMethod" value="RAZORPAY" checked={paymentMethod === "RAZORPAY"} onChange={() => setPaymentMethod("RAZORPAY")} />
+            <span><strong>Pay online</strong><small>Cards, UPI and other methods via Razorpay test mode.</small></span><span className="payment-tag">TEST MODE</span>
+          </label>
+        </div>
         {message && <p className="address-message" role="alert">{message}</p>}
-        <button className="primary-button checkout-submit" type="submit" disabled={busy || !addresses.length}>{busy ? "Placing your order…" : "Place order"}</button>
-        <p className="checkout-disclaimer">By placing this order, you confirm that your delivery details are correct. Online payment options are not enabled yet.</p>
+        <button className="primary-button checkout-submit" type="submit" disabled={busy || !addresses.length}>{busy ? "Preparing secure checkout…" : paymentMethod === "COD" ? "Place order" : "Continue to secure payment"}</button>
+        <p className="checkout-disclaimer">Online payments are in test mode. No live payments should be accepted until production credentials, webhook configuration and go-live checks are completed.</p>
       </form>
       <aside className="order-summary checkout-summary"><h2>Your order</h2>{cart.map((item) => <div className="checkout-line" key={item.id}><span>{item.name} × {item.quantity}</span><strong>{money(Number(item.price) * item.quantity)}</strong></div>)}<div><span>Subtotal</span><strong>{money(subtotal)}</strong></div><div><span>Shipping</span><strong>Free</strong></div><div className="summary-total"><span>Total</span><strong>{money(subtotal)}</strong></div></aside>
     </div>}
