@@ -69,7 +69,7 @@ router.post("/", async (req, res, next) => {
 });
 
 router.patch("/:id", async (req, res, next) => {
-  if (!/^\\d+$/.test(req.params.id)) return res.status(400).json({ success: false, message: "Invalid address." });
+  if (!/^\d+$/.test(req.params.id)) return res.status(400).json({ success: false, message: "Invalid address." });
   const parsed = addressSchema.partial().safeParse(req.body);
   if (!parsed.success || Object.keys(parsed.data || {}).length === 0) {
     return res.status(400).json({ success: false, message: "Please provide valid address details." });
@@ -108,7 +108,7 @@ router.patch("/:id", async (req, res, next) => {
 });
 
 router.post("/:id/default", async (req, res, next) => {
-  if (!/^\\d+$/.test(req.params.id)) return res.status(400).json({ success: false, message: "Invalid address." });
+  if (!/^\d+$/.test(req.params.id)) return res.status(400).json({ success: false, message: "Invalid address." });
   const connection = await pool.getConnection();
   try {
     await connection.beginTransaction();
@@ -130,7 +130,7 @@ router.post("/:id/default", async (req, res, next) => {
 });
 
 router.delete("/:id", async (req, res, next) => {
-  if (!/^\\d+$/.test(req.params.id)) return res.status(400).json({ success: false, message: "Invalid address." });
+  if (!/^\d+$/.test(req.params.id)) return res.status(400).json({ success: false, message: "Invalid address." });
   const connection = await pool.getConnection();
   try {
     await connection.beginTransaction();
