@@ -89,3 +89,30 @@ h1,h2{font-family:"Playfair Display",Georgia,serif;font-weight:500}
 .account-card dd{margin:0;text-align:right;font-weight:600;overflow-wrap:anywhere}
 .account-card .outline-button{margin-top:8px;min-width:140px}
 @media(max-width:520px){.auth-page{padding:42px 18px 65px}.auth-card{padding:26px 21px}}
+
+
+/* Customer delivery addresses */
+.address-layout{display:grid;grid-template-columns:minmax(300px,.9fr) minmax(0,1.1fr);gap:34px;max-width:1180px;margin:0 auto;align-items:start}
+.address-form-card{background:#faf7f2;border:1px solid var(--line);padding:clamp(22px,3vw,34px)}
+.address-form-card h2,.address-list-heading h2{font-family:"Playfair Display",Georgia,serif;font-size:27px;font-weight:500;margin:12px 0 24px}
+.address-form-card form{display:grid;gap:15px}
+.address-form-card label{display:grid;gap:7px;font-size:12px;font-weight:600;color:var(--espresso)}
+.address-form-card input:not([type=checkbox]){width:100%;min-height:43px;padding:10px 12px;border:1px solid var(--line);background:white;color:var(--espresso);font:inherit;font-size:13px;outline:none}
+.address-form-card input:focus{border-color:var(--plum);box-shadow:0 0 0 3px rgba(80,53,120,.08)}
+.address-form-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.address-form-card .default-checkbox{display:flex;align-items:center;gap:9px;font-weight:500}
+.default-checkbox input{accent-color:var(--plum);width:16px;height:16px}
+.address-message{margin:0;color:var(--plum);font-size:12px;line-height:1.5}
+.address-cancel{margin-top:0}
+.address-list-heading h2{margin-bottom:12px}
+.address-empty{padding:24px;background:#faf7f2;color:var(--muted);font-size:13px;line-height:1.7}
+.saved-address-card{padding:22px 0;border-bottom:1px solid var(--line)}
+.saved-address-top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.saved-address-top strong{font-size:14px}
+.default-label{font-size:9px;letter-spacing:.12em;font-weight:700;color:var(--plum);background:#f1ebf7;padding:6px 8px}
+.saved-address-card p{font-size:12px;line-height:1.8;color:var(--muted);margin:12px 0}
+.saved-address-card .saved-address-phone{margin-top:4px;color:var(--espresso)}
+.address-actions{display:flex;gap:20px;flex-wrap:wrap;margin-top:14px}
+.address-actions button{font-size:11px}
+@media(max-width:850px){.address-layout{grid-template-columns:1fr}}
+@media(max-width:520px){.address-form-row{grid-template-columns:1fr}}
