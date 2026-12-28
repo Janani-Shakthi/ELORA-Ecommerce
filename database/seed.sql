@@ -36,3 +36,38 @@ ON DUPLICATE KEY UPDATE
   image_url = VALUES(image_url),
   is_featured = VALUES(is_featured),
   is_active = VALUES(is_active);
+
+
+-- Original ELORA homepage catalogue: 12 signature gowns and 8 new arrivals.
+-- Existing starter products remain available in the catalogue but are not used in these homepage collections.
+UPDATE products SET is_featured = FALSE
+WHERE sku IN ('EL-GOWN-001', 'EL-GOWN-002', 'EL-GOWN-003');
+
+INSERT INTO products
+  (category_id, name, slug, description, price, sku, stock_quantity, image_url, is_featured, is_active)
+VALUES
+  (@elora_category_id, 'Ivory Embroidered Ball Gown', 'ivory-embroidered-ball-gown', 'Elegant ivory embroidered ball gown for bridal celebrations.', 64999.00, 'EL-HOME-001', 8, '/products/a1.png', TRUE, TRUE),
+  (@elora_category_id, 'Blush Rose Princess Gown', 'blush-rose-princess-gown', 'Romantic blush rose princess gown.', 42999.00, 'EL-HOME-002', 8, '/products/a2.png', TRUE, TRUE),
+  (@elora_category_id, 'Champagne Sequin Evening Gown', 'champagne-sequin-evening-gown', 'Champagne sequin evening gown with refined shimmer.', 34999.00, 'EL-HOME-003', 8, '/products/a3.png', TRUE, TRUE),
+  (@elora_category_id, 'Pearl White Bridal Gown', 'pearl-white-bridal-gown', 'Pearl white bridal gown with timeless detailing.', 109999.00, 'EL-HOME-004', 8, '/products/a4.png', TRUE, TRUE),
+  (@elora_category_id, 'Midnight Blue Party Gown', 'midnight-blue-party-gown', 'Midnight blue gown for evening celebrations.', 29999.00, 'EL-HOME-005', 8, '/products/m1.png', TRUE, TRUE),
+  (@elora_category_id, 'Burgundy Satin Evening Dress', 'burgundy-satin-evening-dress', 'Burgundy satin evening dress with a graceful finish.', 27999.00, 'EL-HOME-006', 8, '/products/m2.png', TRUE, TRUE),
+  (@elora_category_id, 'Lavender Tulle Princess Gown', 'lavender-tulle-princess-gown', 'Lavender tulle princess gown with romantic volume.', 39999.00, 'EL-HOME-007', 8, '/products/m3.png', TRUE, TRUE),
+  (@elora_category_id, 'Emerald Green Glamour Gown', 'emerald-green-glamour-gown', 'Emerald green glamour gown for special occasions.', 34999.00, 'EL-HOME-008', 8, '/products/m4.png', TRUE, TRUE),
+  (@elora_category_id, 'Rose Gold Embellished Gown', 'rose-gold-embellished-gown', 'Rose gold embellished gown with intricate sparkle.', 44999.00, 'EL-HOME-009', 8, '/products/m5.png', TRUE, TRUE),
+  (@elora_category_id, 'Classic Black Evening Gown', 'classic-black-evening-gown', 'Classic black evening gown with a refined silhouette.', 26999.00, 'EL-HOME-010', 8, '/products/m6.png', TRUE, TRUE),
+  (@elora_category_id, 'Dusty Pink Floral Gown', 'dusty-pink-floral-gown', 'Dusty pink floral gown with delicate details.', 29999.00, 'EL-HOME-011', 8, '/products/m7.png', TRUE, TRUE),
+  (@elora_category_id, 'Golden Shimmer Party Gown', 'golden-shimmer-party-gown', 'Golden shimmer party gown for a statement entrance.', 39999.00, 'EL-HOME-012', 8, '/products/m8.png', TRUE, TRUE),
+  (@elora_category_id, 'Ivory Lace Reception Gown', 'ivory-lace-reception-gown', 'Ivory lace reception gown for a memorable celebration.', 69999.00, 'EL-HOME-013', 8, '/products/m9.png', FALSE, TRUE),
+  (@elora_category_id, 'Soft Peach A-Line Gown', 'soft-peach-a-line-gown', 'Soft peach A-line gown with an elegant drape.', 27999.00, 'EL-HOME-014', 8, '/products/m10.png', FALSE, TRUE),
+  (@elora_category_id, 'Royal Blue Embroidered Gown', 'royal-blue-embroidered-gown', 'Royal blue embroidered gown with statement detailing.', 49999.00, 'EL-HOME-015', 8, '/products/m11.png', FALSE, TRUE),
+  (@elora_category_id, 'Champagne Off-Shoulder Gown', 'champagne-off-shoulder-gown', 'Champagne off-shoulder gown for evening occasions.', 54999.00, 'EL-HOME-016', 8, '/products/m12.png', FALSE, TRUE),
+  (@elora_category_id, 'Wine Red Velvet Evening Gown', 'wine-red-velvet-evening-gown-original', 'Wine red velvet evening gown with rich texture.', 42999.00, 'EL-HOME-017', 8, '/products/m13.png', FALSE, TRUE),
+  (@elora_category_id, 'Blush Tulle Celebration Dress', 'blush-tulle-celebration-dress', 'Blush tulle celebration dress with soft layers.', 28999.00, 'EL-HOME-018', 8, '/products/m14.png', FALSE, TRUE),
+  (@elora_category_id, 'Silver Sequin Party Gown', 'silver-sequin-party-gown', 'Silver sequin party gown with luminous detail.', 36999.00, 'EL-HOME-019', 8, '/products/m15.png', FALSE, TRUE),
+  (@elora_category_id, 'Elegant Mauve Draped Gown', 'elegant-mauve-draped-gown', 'Elegant mauve draped gown for special occasions.', 32999.00, 'EL-HOME-020', 8, '/products/m16.png', FALSE, TRUE)
+ON DUPLICATE KEY UPDATE
+  category_id = VALUES(category_id), name = VALUES(name),
+  description = VALUES(description), price = VALUES(price),
+  image_url = VALUES(image_url), is_featured = VALUES(is_featured),
+  is_active = VALUES(is_active);
