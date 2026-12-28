@@ -554,3 +554,49 @@ h1,h2{font-family:"Playfair Display",Georgia,serif;font-weight:500}
  .home-page .add-to-bag-button,.add-to-bag-button{min-height:32px;padding:6px 9px;font-size:11px}
  .product-bag-icon{width:16px;height:16px}
 }
+
+
+/* Requested readability refinements: larger benefit illustrations and navigation labels */
+.home-benefit img{
+  width:132px;
+  height:132px;
+  margin-bottom:12px;
+}
+.home-benefit{
+  min-height:205px;
+  padding:20px 14px;
+}
+.home-benefit strong{
+  font-size:15px;
+  line-height:1.5;
+}
+.site-header nav{
+  gap:clamp(14px,2vw,30px);
+}
+.site-header nav a{
+  font-size:16px;
+  font-weight:600;
+  letter-spacing:.01em;
+}
+.site-header nav .cart-link{
+  font-size:16px;
+  min-height:46px;
+  padding:9px 15px;
+}
+.nav-bag-icon{width:24px;height:24px}
+.cart-count{min-width:24px;height:24px;font-size:13px}
+@media(max-width:900px){
+  .home-benefit{min-height:180px}
+  .home-benefit img{width:112px;height:112px}
+  .site-header nav a{font-size:14px}
+  .site-header nav .cart-link{font-size:14px}
+}
+@media(max-width:620px){
+  .home-benefit{min-height:155px}
+  .home-benefit img{width:92px;height:92px}
+  .home-benefit strong{font-size:12px}
+  .site-header nav{gap:10px}
+  .site-header nav a{font-size:12px}
+  .site-header nav .cart-link{font-size:12px;min-height:36px}
+  .nav-bag-icon{width:19px;height:19px}
+}
