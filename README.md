@@ -103,6 +103,7 @@ Never commit real `.env` files, database passwords, JWT secrets or payment keys.
 - [ ] Migrate remaining editorial and contact page content
 - [ ] Implement authentication and authorization
 - [x] Implement public product listing and product-by-slug API
+- [x] Implement authenticated customer address management API
 - [ ] Implement coupon and order APIs
 - [x] Implement authenticated database-backed customer cart API
 - [x] Connect React home and collection pages to the product API with preview fallback
@@ -137,3 +138,16 @@ Product prices and available stock are read from MySQL. The API validates quanti
 
 
 - `POST /cart/merge` — merges a guest bag into the authenticated customer's database bag. The merge is transactional: products and stock are validated before changes are committed. If a product is unavailable or stock is insufficient, the merge is rolled back and the guest bag is retained in browser storage.
+
+
+### Customer delivery addresses
+
+Authenticated customers can manage their own saved delivery addresses under `/api/v1/addresses`:
+
+- `GET /addresses` — list the signed-in customer's addresses.
+- `POST /addresses` — add an address; the first address is automatically made default.
+- `PATCH /addresses/:id` — update an address owned by the signed-in customer.
+- `POST /addresses/:id/default` — set the customer's default delivery address.
+- `DELETE /addresses/:id` — delete an address; if the default is deleted, the newest remaining address becomes default.
+
+Address ownership is always derived from the authenticated session, never from a client-supplied user ID. Default-address changes are performed in a transaction.
