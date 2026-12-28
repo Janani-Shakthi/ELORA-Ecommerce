@@ -227,3 +227,63 @@ h1,h2{font-family:"Playfair Display",Georgia,serif;font-weight:500}
 .campaign-panel h2{font-size:clamp(24px,3vw,36px);line-height:1.2}
 .campaign-panel a{margin-top:14px;color:#fff;border-bottom:1px solid #fff;padding-bottom:5px;font-size:12px;font-weight:700}
 @media(max-width:650px){.dual-campaign{grid-template-columns:1fr}.campaign-panel{min-height:230px}}
+
+
+/* HOME PAGE — faithful recreation of the original ELORA storefront */
+.home-page{background:#fff;color:#241d19}
+.home-hero{min-height:clamp(390px,43vw,590px);display:flex;align-items:center;padding:50px clamp(28px,5.2vw,78px);background-image:url("/bg.png");background-size:cover;background-position:center 48%;background-repeat:no-repeat}
+.home-hero-copy{max-width:560px}
+.home-hero-copy>span{display:block;color:#503578;font-size:13px;letter-spacing:.09em;font-weight:700;margin-bottom:16px}
+.home-hero-copy h1{font-family:"DM Sans",sans-serif;font-size:clamp(36px,4vw,56px);font-weight:700;line-height:1.12;color:#29221e;margin:0 0 14px}
+.home-hero-copy p{font-size:15px;color:#74675d;margin:0 0 25px}
+.home-hero-cta{display:inline-flex;align-items:center;justify-content:center;background:#503578;color:#fff;padding:13px 25px;font-size:12px;font-weight:700;border-radius:2px}
+.home-benefits{max-width:1320px;margin:0 auto;padding:32px clamp(20px,5vw,64px) 26px;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:18px}
+.home-benefit{min-height:126px;border:1px solid #e7dfd5;box-shadow:0 9px 17px rgba(35,26,20,.12);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:12px 9px;background:#fff}
+.home-benefit img{width:68px;height:68px;object-fit:contain;margin-bottom:7px}
+.home-benefit strong{font-family:"Playfair Display",Georgia,serif;font-size:10px;line-height:1.35;font-weight:500;color:#49352b}
+.home-product-section{max-width:1320px;margin:0 auto;padding:30px clamp(20px,5vw,64px) 62px}
+.home-section-heading{text-align:center;margin:0 0 27px}
+.home-section-heading h2{font-family:"DM Sans",sans-serif;font-size:clamp(25px,3vw,34px);font-weight:700;color:#29221e;margin:0 0 7px}
+.home-section-heading p{font-size:12px;color:#a09183;margin:0}
+.home-product-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px 18px}
+.home-page .product-card{position:relative;min-width:0;padding:7px 7px 10px;border:1px solid #e8e2dc;border-radius:13px;background:#fff;box-shadow:0 4px 12px rgba(31,25,20,.10);overflow:hidden}
+.home-page .product-image{display:block;aspect-ratio:1/1.03;border-radius:9px;overflow:hidden;background:#f5eee5}
+.home-page .product-image img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .35s ease}
+.home-page .product-card:hover .product-image img{transform:scale(1.035)}
+.home-page .product-info{display:flex;flex-direction:column;align-items:stretch;gap:5px;padding:8px 3px 0}
+.home-page .product-info h3{font-size:11px;line-height:1.35;font-weight:600;color:#27211d;margin:0;min-height:29px}
+.home-page .product-info p{font-size:11px;color:#503578;font-weight:700;margin:0}
+.home-page .product-info .text-button{align-self:flex-end;font-size:10px;padding:5px 8px;border:1px solid #ddd2e8;border-radius:20px;white-space:nowrap}
+.home-page .product-info .text-button:hover{background:#503578;color:#fff}
+.home-view-all{text-align:center;margin-top:24px}
+.home-view-all a{display:inline-block;padding:10px 22px;border:1px solid #cfc3b7;color:#49352b;font-size:11px}
+.home-service-banner{min-height:240px;margin:0 0 25px;background:linear-gradient(90deg,rgba(35,27,22,.35),rgba(35,27,22,.08)),url("/banner/banner.png") center 43%/cover no-repeat;display:flex;align-items:center;justify-content:center;text-align:center;padding:28px}
+.home-service-banner>div{color:#fff;text-shadow:0 2px 9px rgba(0,0,0,.35)}
+.home-service-banner span{font-size:11px;letter-spacing:.16em}
+.home-service-banner h2{font-family:"DM Sans",sans-serif;font-size:clamp(20px,2.5vw,30px);font-weight:700;margin:10px 0 16px;color:#fff}
+.home-service-banner h2 em{font-style:normal;color:#d6b6bd}
+.home-service-banner a{display:inline-block;background:#fff;color:#49352b;padding:10px 20px;font-size:10px;font-weight:700;text-shadow:none}
+.home-arrivals{padding-top:26px;padding-bottom:58px}
+.home-promo-two{max-width:1320px;margin:0 auto;padding:10px clamp(20px,5vw,64px) 22px;display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.home-promo-card{min-height:220px;padding:26px 30px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;background-position:center;background-size:cover;color:#fff;text-shadow:0 2px 8px rgba(0,0,0,.45)}
+.home-promo-bridal{background-image:linear-gradient(90deg,rgba(35,27,22,.22),rgba(35,27,22,.02)),url("/banner/b1.png")}
+.home-promo-evening{background-image:linear-gradient(90deg,rgba(35,27,22,.22),rgba(35,27,22,.02)),url("/banner/b2.png")}
+.home-promo-card span{font-size:10px;letter-spacing:.1em}
+.home-promo-card h2{font-size:clamp(22px,2.7vw,32px);margin:7px 0}
+.home-promo-card small{font-size:11px}
+.home-promo-card b{font-size:10px;margin-top:15px;border-bottom:1px solid #fff;padding-bottom:4px}
+.home-promo-three{max-width:1320px;margin:0 auto;padding:0 clamp(20px,5vw,64px) 28px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.home-promo-small{min-height:145px;padding:20px;display:flex;flex-direction:column;justify-content:flex-end;background-size:cover;background-position:center;color:#fff;text-shadow:0 2px 8px rgba(0,0,0,.55)}
+.home-promo-small h3{font-family:"Playfair Display",Georgia,serif;font-size:20px;margin:0 0 5px;color:#fff}
+.home-promo-small p{font-size:11px;margin:0;color:#fff}
+.home-promo-party{background-image:linear-gradient(0deg,rgba(30,22,18,.45),transparent),url("/banner/b3.png")}
+.home-promo-timeless{background-image:linear-gradient(0deg,rgba(30,22,18,.45),transparent),url("/banner/b4.png")}
+.home-promo-princess{background-image:linear-gradient(0deg,rgba(30,22,18,.45),transparent),url("/banner/banner.png")}
+.home-newsletter{background:#d9c2ad;min-height:112px;padding:22px clamp(22px,6vw,82px);display:flex;align-items:center;justify-content:space-between;gap:28px}
+.home-newsletter h2{font-family:"DM Sans",sans-serif;font-size:19px;font-weight:700;margin:0 0 6px;color:#382b24}
+.home-newsletter p{font-size:11px;line-height:1.6;margin:0;color:#5f4c40}
+.home-newsletter form{display:flex;width:min(470px,48%);min-width:260px}
+.home-newsletter input{flex:1;min-width:0;height:42px;border:1px solid #e5d9cd;background:#fff;padding:0 13px;font:inherit;font-size:11px}
+.home-newsletter button{height:42px;border:0;background:#503578;color:#fff;padding:0 22px;font-size:11px;font-weight:700;cursor:pointer}
+@media(max-width:900px){.home-benefits{grid-template-columns:repeat(3,minmax(0,1fr))}.home-product-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:620px){.home-hero{min-height:360px;background-position:58% center;padding:32px 22px}.home-hero-copy{max-width:65%}.home-hero-copy h1{font-size:30px}.home-hero-copy p{font-size:12px}.home-benefits{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:22px 16px}.home-benefit{min-height:112px}.home-benefit img{width:54px;height:54px}.home-product-section{padding:26px 15px 42px}.home-product-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:13px 11px}.home-page .product-card{padding:5px}.home-page .product-info h3{font-size:10px}.home-service-banner{min-height:190px}.home-promo-two{grid-template-columns:1fr;padding:8px 15px 16px;gap:13px}.home-promo-card{min-height:175px;padding:20px}.home-promo-three{grid-template-columns:1fr 1fr;padding:0 15px 20px;gap:12px}.home-promo-small{min-height:120px;padding:14px}.home-promo-small:last-child{grid-column:1/-1}.home-newsletter{align-items:stretch;flex-direction:column;gap:14px;padding:20px}.home-newsletter form{width:100%;min-width:0}}
