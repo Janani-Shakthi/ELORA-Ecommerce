@@ -104,12 +104,13 @@ Never commit real `.env` files, database passwords, JWT secrets or payment keys.
 - [ ] Implement authentication and authorization
 - [x] Implement public product listing and product-by-slug API
 - [x] Implement authenticated customer address management API
-- [ ] Implement coupon and order APIs
+- [ ] Implement coupon APIs
+- [x] Implement transactional customer order creation and order history APIs
 - [x] Implement authenticated database-backed customer cart API
 - [x] Connect React home and collection pages to the product API with preview fallback
 - [x] Connect signed-in customer shopping bags to the backend cart API
 - [x] Add guest-to-account cart merge
-- [ ] Add checkout and Razorpay test integration (checkout is intentionally disabled until secure order APIs exist)
+- [x] Add cash-on-delivery checkout using server-validated orders\n- [ ] Add Razorpay test integration and payment verification
 - [ ] Add tests, accessibility checks and deployment configuration
 
 
@@ -151,3 +152,14 @@ Authenticated customers can manage their own saved delivery addresses under `/ap
 - `DELETE /addresses/:id` — delete an address; if the default is deleted, the newest remaining address becomes default.
 
 Address ownership is always derived from the authenticated session, never from a client-supplied user ID. Default-address changes are performed in a transaction.
+
+
+### Orders and checkout
+
+The authenticated order API is available under `/api/v1/orders`:
+
+- `POST /orders` — creates a cash-on-delivery order from the signed-in customer's database cart and a saved address. The request accepts only `addressId`; product prices, quantities, stock and totals are recalculated from MySQL.
+- `GET /orders` — lists the signed-in customer's orders.
+- `GET /orders/:orderNumber` — returns one of the signed-in customer's orders and its item snapshot.
+
+Order creation runs in a MySQL transaction: it locks and validates the address, cart and products, records an immutable shipping-address snapshot and item prices, decrements stock, creates a COD payment record, and clears the cart. If any step fails, the transaction rolls back. Cash on delivery is the only checkout method enabled at this stage. Razorpay is not enabled until its order creation, signature verification and webhook flow are implemented.
