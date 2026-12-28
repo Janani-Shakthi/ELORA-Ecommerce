@@ -37,7 +37,7 @@ function Header({ count, user, onLogout }) {
   );
 }
 
-function ProductCard({ product, onAdd }) {
+function ProductCard({ product, onAdd, shopCard = false }) {
   const [adding, setAdding] = useState(false);
   async function handleAdd() {
     setAdding(true);
@@ -45,13 +45,18 @@ function ProductCard({ product, onAdd }) {
     finally { setAdding(false); }
   }
   return (
-    <article className="product-card">
+    <article className={shopCard ? "product-card shop-product-card" : "product-card"}>
       <Link className="product-image" to={`/shop#${product.id}`}>
         <img src={product.image} alt={product.name} loading="lazy" />
       </Link>
       <div className="product-info">
-        <div><h3>{product.name}</h3><p>{money(product.price)}</p></div>
-        <button className="text-button add-to-bag-button" onClick={handleAdd} disabled={adding}>{adding ? "Adding…" : <><svg className="product-bag-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1 13H6L5 8Z" /><path d="M9 9V6a3 3 0 0 1 6 0v3" /></svg><span>Add to bag</span></>}</button>
+        <div className="product-copy">
+          {shopCard && <span className="product-brand">ELORA</span>}
+          <h3>{product.name}</h3>
+          {shopCard && <div className="product-rating" aria-label="Rated 4 out of 5 stars">★★★★<span>★</span></div>}
+          <p>{money(product.price)}</p>
+        </div>
+        <button className="text-button add-to-bag-button" onClick={handleAdd} disabled={adding} aria-label={adding ? "Adding to bag" : `Add ${product.name} to bag`}>{adding ? "…" : <svg className="product-bag-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1 13H6L5 8Z" /><path d="M9 9V6a3 3 0 0 1 6 0v3" /></svg>}</button>
       </div>
     </article>
   );
@@ -115,12 +120,28 @@ function Home({ products, onAdd }) {
 }
 
 function Shop({ products, onAdd, catalogStatus }) {
+  const [page, setPage] = useState(1);
+  const pageSize = 12;
+  const pageCount = Math.max(1, Math.ceil(products.length / pageSize));
+  const visibleProducts = products.slice((page - 1) * pageSize, page * pageSize);
+  useEffect(() => { if (page > pageCount) setPage(pageCount); }, [page, pageCount]);
   return (
     <main className="content-page shop-page">
-      <section className="shop-banner" aria-label="ELORA collection banner"><h1>The ELORA Collection</h1></section>
-      <div className="page-heading"><span className="eyebrow">THE ELORA EDIT</span><h1>The Collection</h1><p>Find the gown that makes your moment unforgettable.</p></div>
-      <div className="catalog-note" role="status">{catalogStatus === "fallback" ? "Preview collection · Live catalogue will appear when the API is connected." : "Explore the ELORA collection."}</div>
-      <div className="product-grid">{products.map((product) => <ProductCard key={product.id} product={product} onAdd={onAdd} />)}</div>
+      <section className="shop-banner" aria-label="ELORA shop collection banner" />
+      <section className="shop-catalog" aria-label="Shop ELORA gowns">
+        <div className="product-grid shop-product-grid">
+          {visibleProducts.map((product) => <ProductCard key={product.id} product={product} onAdd={onAdd} shopCard />)}
+        </div>
+        {catalogStatus === "fallback" && <p className="catalog-note" role="status">Preview collection · Live catalogue will appear when the API is connected.</p>}
+        {pageCount > 1 && <nav className="shop-pagination" aria-label="Collection pages">
+          {Array.from({ length: pageCount }, (_, index) => index + 1).map((number) => <button key={number} type="button" className={page === number ? "active" : ""} aria-current={page === number ? "page" : undefined} onClick={() => { setPage(number); window.scrollTo({ top: 0, behavior: "smooth" }); }}>{number}</button>)}
+          {page < pageCount && <button type="button" aria-label="Next page" onClick={() => { setPage(page + 1); window.scrollTo({ top: 0, behavior: "smooth" }); }}>→</button>}
+        </nav>}
+      </section>
+      <section className="shop-newsletter">
+        <div><h2>Sign Up for Newsletter</h2><p>Get E-Mail updates about our latest shop and <strong>special offers.</strong></p></div>
+        <form onSubmit={(event) => event.preventDefault()}><input type="email" placeholder="Your email address" aria-label="Your email address" required /><button type="submit">Sign Up</button></form>
+      </section>
     </main>
   );
 }
