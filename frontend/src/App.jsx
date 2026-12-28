@@ -273,7 +273,7 @@ function CheckoutPage({ cart, onOrderPlaced }) {
         modal: { ondismiss: () => setBusy(false) }
       });
       checkout.on("payment.failed", (failure) => {
-        setMessage(failure.error?.description || "Payment was not completed. You can retry from checkout.");
+        setMessage((failure.error?.description || "Payment was not completed.") + " Your ELORA order is pending and stock is reserved. Please do not place a duplicate order; contact support for help.");
         setBusy(false);
       });
       checkout.open();
