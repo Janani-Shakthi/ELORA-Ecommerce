@@ -71,3 +71,18 @@ ON DUPLICATE KEY UPDATE
   description = VALUES(description), price = VALUES(price),
   image_url = VALUES(image_url), is_featured = VALUES(is_featured),
   is_active = VALUES(is_active);
+
+
+-- Restore the exact original Shop page product names, prices and image order.
+UPDATE products SET name='Lavender Lace Evening Gown', slug='lavender-lace-evening-gown', price=38999.00, image_url='/products/b1.png' WHERE sku='EL-HOME-001';
+UPDATE products SET name='Champagne Beaded Column Gown', slug='champagne-beaded-column-gown', price=44999.00, image_url='/products/b2.png' WHERE sku='EL-HOME-002';
+UPDATE products SET name='Ruby Red Lace Evening Gown', slug='ruby-red-lace-evening-gown', price=42999.00, image_url='/products/b3.png' WHERE sku='EL-HOME-003';
+UPDATE products SET name='Crimson Heritage Embroidered Gown', slug='crimson-heritage-embroidered-gown', price=49999.00, image_url='/products/b4.png' WHERE sku='EL-HOME-004';
+UPDATE products SET name='Midnight Navy Satin Gown', slug='midnight-navy-satin-gown', price=34999.00, image_url='/products/c1.png' WHERE sku='EL-HOME-005';
+UPDATE products SET name='Ivory Long-Sleeve Reception Gown', slug='ivory-long-sleeve-reception-gown', price=64999.00, image_url='/products/c2.png' WHERE sku='EL-HOME-006';
+UPDATE products SET name='Pearl Embellished Mermaid Gown', slug='pearl-embellished-mermaid-gown', price=74999.00, image_url='/products/c3.png' WHERE sku='EL-HOME-007';
+UPDATE products SET name='Ice Blue Embroidered Gown', slug='ice-blue-embroidered-gown', price=52999.00, image_url='/products/c4.png' WHERE sku='EL-HOME-008';
+UPDATE products SET name='Pearl White Bridal Mermaid Gown', slug='pearl-white-bridal-mermaid-gown', price=89999.00, image_url='/products/c5.png' WHERE sku='EL-HOME-009';
+UPDATE products SET name='Burgundy Tulle Evening Gown', slug='burgundy-tulle-evening-gown', price=54999.00, image_url='/products/c6.png' WHERE sku='EL-HOME-010';
+UPDATE products SET name='Blush Rose Princess Gown', slug='blush-rose-princess-gown-original', price=59999.00, image_url='/products/c7.png' WHERE sku='EL-HOME-011';
+UPDATE products SET name='Wine Red Long-Sleeve Ball Gown', slug='wine-red-long-sleeve-ball-gown', price=62999.00, image_url='/products/c8.png' WHERE sku='EL-HOME-012';
