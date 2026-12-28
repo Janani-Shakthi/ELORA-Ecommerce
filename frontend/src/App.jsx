@@ -38,6 +38,12 @@ function Header({ count, user, onLogout }) {
 }
 
 function ProductCard({ product, onAdd }) {
+  const [adding, setAdding] = useState(false);
+  async function handleAdd() {
+    setAdding(true);
+    try { await onAdd(product); }
+    finally { setAdding(false); }
+  }
   return (
     <article className="product-card">
       <Link className="product-image" to={`/shop#${product.id}`}>
@@ -45,7 +51,7 @@ function ProductCard({ product, onAdd }) {
       </Link>
       <div className="product-info">
         <div><h3>{product.name}</h3><p>{money(product.price)}</p></div>
-        <button className="text-button" onClick={() => onAdd(product)}>Add to bag</button>
+        <button className="text-button add-to-bag-button" onClick={handleAdd} disabled={adding}>{adding ? "Adding…" : "Add to bag"}</button>
       </div>
     </article>
   );
@@ -440,6 +446,7 @@ export default function App() {
   const [catalogStatus, setCatalogStatus] = useState("fallback");
   const [cart, setCart] = useState(readCart);
   const [user, setUser] = useState(null);
+  const [cartNotice, setCartNotice] = useState("");
 
   useEffect(() => {
     const controller = new AbortController();
@@ -512,13 +519,15 @@ export default function App() {
           id: item.slug, productId: item.productId, name: item.name,
           price: Number(item.price), image: item.image, quantity: item.quantity
         })));
-      } catch (error) { window.alert(error.message); }
+        setCartNotice(product.name + " added to your bag.");
+      } catch (error) { setCartNotice(error.message); throw error; }
       return;
     }
     setCart((current) => {
       const found = current.find((item) => item.id === product.id);
       return found ? current.map((item) => item.id === product.id ? { ...item, quantity: item.quantity + 1 } : item) : [...current, { ...product, quantity: 1 }];
     });
+    setCartNotice(product.name + " added to your bag.");
   }
   async function logout() {
     try {
@@ -568,6 +577,7 @@ export default function App() {
   }
   return <>
     <Header count={count} user={user} onLogout={logout} />
+    {cartNotice && <div className="cart-toast" role="status"><span>{cartNotice}</span><Link to="/cart">View bag</Link><button type="button" aria-label="Dismiss notification" onClick={() => setCartNotice("")}>×</button></div>}
     <Routes>
       <Route path="/" element={<Home products={catalogProducts} onAdd={addToCart} />} />
       <Route path="/shop" element={<Shop products={catalogProducts} onAdd={addToCart} catalogStatus={catalogStatus} />} />
