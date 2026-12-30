@@ -9,6 +9,7 @@ import cartRoutes from "./routes/cart.routes.js";
 import addressRoutes from "./routes/address.routes.js";
 import orderRoutes from "./routes/orders.routes.js";
 import paymentRoutes from "./routes/payments.routes.js";
+import newsletterRoutes from "./routes/newsletter.routes.js";
 import cookieParser from "cookie-parser";
 
 const app = express();
@@ -38,6 +39,7 @@ app.use("/api/v1/cart", cartRoutes);
 app.use("/api/v1/addresses", addressRoutes);
 app.use("/api/v1/orders", orderRoutes);
 app.use("/api/v1/payments", paymentRoutes);
+app.use("/api/v1/newsletter", newsletterRoutes);
 
 app.use((req, res) => {
   res.status(404).json({
