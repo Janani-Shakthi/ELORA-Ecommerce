@@ -589,6 +589,7 @@ function OrderDetailsPage() {
   const { orderNumber } = useParams();
   const [order, setOrder] = useState(null);
   const [message, setMessage] = useState("");
+  const [cancelling, setCancelling] = useState(false);
   useEffect(() => {
     const controller = new AbortController();
     fetch(API_BASE_URL + "/orders/" + encodeURIComponent(orderNumber), { credentials: "include", signal: controller.signal })
@@ -601,12 +602,31 @@ function OrderDetailsPage() {
       .catch((error) => { if (error.name !== "AbortError") setMessage(error.message); });
     return () => controller.abort();
   }, [orderNumber]);
+  async function cancelOrder() {
+    if (!window.confirm("Are you sure you want to cancel this order?")) return;
+    setCancelling(true);
+    setMessage("");
+    try {
+      const response = await fetch(API_BASE_URL + "/orders/" + encodeURIComponent(orderNumber) + "/cancel", {
+        method: "POST", credentials: "include"
+      });
+      const result = await response.json();
+      if (!response.ok || !result.success) throw new Error(result.message || "Unable to cancel this order.");
+      setOrder((current) => ({ ...current, ...result.data }));
+      setMessage(result.message || "Your order has been cancelled.");
+    } catch (error) {
+      setMessage(error.message);
+    } finally {
+      setCancelling(false);
+    }
+  }
   if (!order) return <main className="content-page"><div className="page-heading"><span className="eyebrow">ELORA ORDERS</span><h1>{message || "Loading your order…"}</h1><Link className="outline-button" to="/shop">Continue shopping</Link></div></main>;
   const address = order.shippingAddress || {};
+  const canCancel = order.status === "PENDING" && order.paymentStatus === "COD";
   return <main className="content-page order-confirmation">
-    <section className="confirmation-heading"><span className="confirmation-check">✓</span><span className="eyebrow">ORDER RECEIVED</span><h1>Thank you for choosing ELORA.</h1><p>Your order has been placed successfully.</p><strong>Order {order.orderNumber}</strong></section>
+    <section className="confirmation-heading"><span className="confirmation-check">✓</span><span className="eyebrow">ORDER RECEIVED</span><h1>{order.status === "CANCELLED" ? "Your order has been cancelled." : "Thank you for choosing ELORA."}</h1><p>{order.status === "CANCELLED" ? "This order is no longer active." : "Your order has been placed successfully."}</p><strong>Order {order.orderNumber}</strong></section>
     <div className="confirmation-layout">
-      <section className="confirmation-card"><h2>Order details</h2>{order.items.map((item) => <div className="confirmation-item" key={item.sku}><span>{item.productName} × {item.quantity}</span><strong>{money(Number(item.lineTotal))}</strong></div>)}<div className="confirmation-total"><span>Total</span><strong>{money(Number(order.grandTotal))}</strong></div><p className="order-status">Order status: {order.status} · Payment: Cash on delivery</p></section>
+      <section className="confirmation-card"><h2>Order details</h2>{order.items.map((item) => <div className="confirmation-item" key={item.sku}><span>{item.productName} × {item.quantity}</span><strong>{money(Number(item.lineTotal))}</strong></div>)}<div className="confirmation-total"><span>Total</span><strong>{money(Number(order.grandTotal))}</strong></div><p className="order-status">Order status: {order.status} · Payment: Cash on delivery</p>{canCancel && <button className="remove-button order-detail-cancel" type="button" disabled={cancelling} onClick={cancelOrder}>{cancelling ? "Cancelling…" : "Cancel this order"}</button>}{message && <p className="address-message" role="status">{message}</p>}</section>
       <section className="confirmation-card"><h2>Delivering to</h2><strong>{address.recipientName}</strong><p>{address.addressLine1}{address.addressLine2 ? ", " + address.addressLine2 : ""}<br />{address.city}, {address.state} {address.postalCode}<br />{address.country}</p><p>{address.phone}</p></section>
     </div>
     <div className="center-action"><Link className="primary-button" to="/shop">Continue shopping</Link></div>
