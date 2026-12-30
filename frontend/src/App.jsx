@@ -112,7 +112,7 @@ function Home({ products, onAdd }) {
         <Link className="home-promo-small home-promo-princess" to="/shop"><h3>Princess Gowns</h3><p>New Trendy Wear</p></Link>
       </section>
 
-      <section className="home-newsletter">
+      <section className="home-newsletter elora-newsletter">
         <div><h2>A Little ELORA in Your Inbox</h2><p>Be the first to discover new collections, styling inspiration and <strong>exclusive offers.</strong></p></div>
         <form onSubmit={(event) => event.preventDefault()}><input type="email" placeholder="Your email address" aria-label="Your email address" required /><button type="submit">Sign Up</button></form>
       </section>
@@ -145,7 +145,7 @@ function Shop({ products, onAdd, catalogStatus }) {
           {page < pageCount && <button type="button" aria-label="Next page" onClick={() => { setPage(page + 1); window.scrollTo({ top: 0, behavior: "smooth" }); }}>→</button>}
         </nav>}
       </section>
-      <section className="shop-newsletter">
+      <section className="shop-newsletter elora-newsletter">
         <div><h2>Sign Up for Newsletter</h2><p>Get E-Mail updates about our latest shop and <strong>special offers.</strong></p></div>
         <form onSubmit={(event) => event.preventDefault()}><input type="email" placeholder="Your email address" aria-label="Your email address" required /><button type="submit">Sign Up</button></form>
       </section>
@@ -223,7 +223,7 @@ function Journal() {
           </article>
         ))}
       </section>
-      <section className="shop-newsletter journal-newsletter">
+      <section className="shop-newsletter journal-newsletter elora-newsletter">
         <div><h2>Sign Up for Newsletter</h2><p>Get E-Mail updates about our latest shop and <strong>special offers.</strong></p></div>
         <form onSubmit={(event) => event.preventDefault()}>
           <input type="email" placeholder="Your email address" aria-label="Your email address" required />
