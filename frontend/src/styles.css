@@ -875,3 +875,76 @@ h1,h2{font-family:"Playfair Display",Georgia,serif;font-weight:500}
   .journal-newsletter p{font-size:13px}
   .journal-newsletter form{min-width:0}
 }
+
+
+/* Shared newsletter treatment across Home, Shop and Journal. */
+.elora-newsletter{
+  box-sizing:border-box;
+  width:100%;
+  min-height:148px;
+  margin:0 0 28px;
+  padding:30px clamp(28px,6vw,82px);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:34px;
+  background:#d9c2ad;
+}
+.elora-newsletter h2{
+  margin:0 0 9px;
+  color:#382b24;
+  font:700 23px "DM Sans",sans-serif;
+}
+.elora-newsletter p{
+  margin:0;
+  color:#5f4c40;
+  font-size:14px;
+  line-height:1.65;
+}
+.elora-newsletter p strong{color:#503578}
+.elora-newsletter form{
+  display:flex;
+  width:min(520px,50%);
+  min-width:260px;
+  margin:0;
+}
+.elora-newsletter input{
+  box-sizing:border-box;
+  flex:1;
+  min-width:0;
+  height:50px;
+  padding:0 16px;
+  border:1px solid #e5d9cd;
+  background:#fff;
+  font:inherit;
+  font-size:13px;
+}
+.elora-newsletter button{
+  flex:none;
+  height:50px;
+  padding:0 26px;
+  border:0;
+  background:#503578;
+  color:#fff;
+  font-size:13px;
+  font-weight:700;
+  cursor:pointer;
+}
+@media(max-width:900px){
+  .elora-newsletter{
+    align-items:flex-start;
+    flex-direction:column;
+    gap:18px;
+  }
+  .elora-newsletter form{width:100%;max-width:560px}
+}
+@media(max-width:600px){
+  .elora-newsletter{
+    min-height:0;
+    margin-bottom:20px;
+    padding:26px 18px;
+  }
+  .elora-newsletter h2{font-size:21px}
+  .elora-newsletter p{font-size:13px}
+  .elora-newsletter form{min-width:0}
+}
