@@ -1278,3 +1278,92 @@ h1,h2{font-family:"Playfair Display",Georgia,serif;font-weight:500}
 @media(max-width:620px){
   .newsletter-form-wrap{width:100%;max-width:560px;min-width:0}
 }
+
+
+/* Mobile homepage refinement: keep the bridal hero composed and benefit art prominent. */
+@media (max-width: 620px) {
+  .home-hero {
+    height: 370px;
+    min-height: 370px;
+    padding: 28px 18px;
+    background-size: cover;
+    background-position: 70% center;
+    position: relative;
+    isolation: isolate;
+  }
+  .home-hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(90deg, rgba(239, 228, 213, .94) 0%, rgba(239, 228, 213, .78) 48%, rgba(239, 228, 213, .08) 100%);
+  }
+  .home-hero-copy {
+    width: 68%;
+    max-width: 245px;
+  }
+  .home-hero-copy > span {
+    font-size: 11px;
+    line-height: 1.5;
+    margin-bottom: 12px;
+  }
+  .home-hero-copy h1 {
+    max-width: 235px;
+    font-size: clamp(27px, 7.5vw, 33px);
+    line-height: 1.12;
+    white-space: normal;
+    overflow-wrap: break-word;
+    margin-bottom: 12px;
+  }
+  .home-hero-copy p {
+    max-width: 205px;
+    font-size: 12px;
+    line-height: 1.55;
+    margin-bottom: 19px;
+  }
+  .home-hero-cta {
+    padding: 12px 16px;
+    font-size: 12px;
+  }
+  .home-benefits {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+    padding: 22px 15px 24px;
+  }
+  .home-benefit {
+    min-width: 0;
+    min-height: 168px;
+    padding: 15px 10px;
+    gap: 5px;
+  }
+  .home-benefit img {
+    display: block;
+    width: 112px;
+    height: 112px;
+    max-width: 100%;
+    object-fit: contain;
+    margin: 0 auto 3px;
+  }
+  .home-benefit strong {
+    max-width: 145px;
+    font-size: 12px;
+    line-height: 1.35;
+  }
+}
+@media (max-width: 380px) {
+  .home-hero {
+    height: 350px;
+    min-height: 350px;
+    background-position: 73% center;
+  }
+  .home-hero-copy {
+    width: 70%;
+  }
+  .home-benefit {
+    min-height: 158px;
+  }
+  .home-benefit img {
+    width: 104px;
+    height: 104px;
+  }
+}
