@@ -10,7 +10,9 @@ export const pool = mysql.createPool({
   connectionLimit: 10,
   queueLimit: 0,
   decimalNumbers: true,
-  enableKeepAlive: true
+  enableKeepAlive: true,
+  // Local development only: permits MySQL 8 RSA key retrieval without TLS.
+  allowPublicKeyRetrieval: true
 });
 
 export async function checkDatabaseConnection() {
