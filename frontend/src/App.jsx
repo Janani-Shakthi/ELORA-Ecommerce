@@ -306,21 +306,21 @@ function ContactPage() {
     {
       name: "Isabella Rose",
       role: "Bridal Styling Consultant",
-      phone: "Demo contact: +91 XXXXX XXXXX",
+      phone: "+1 (202) 555-0101",
       email: "isabella.rose@example.com",
       image: "https://raw.githubusercontent.com/Janani-Shakthi/ELORA-Ecommerce/feature/react-migration/img/people/1.png"
     },
     {
       name: "Daniel Hayes",
       role: "Order Support Executive",
-      phone: "Demo contact: +91 XXXXX XXXXX",
+      phone: "+1 (202) 555-0102",
       email: "daniel.hayes@example.com",
       image: "https://raw.githubusercontent.com/Janani-Shakthi/ELORA-Ecommerce/feature/react-migration/img/people/2.png"
     },
     {
       name: "Sophia Bennett",
       role: "Customer Care Specialist",
-      phone: "Demo contact: +91 XXXXX XXXXX",
+      phone: "+1 (202) 555-0103",
       email: "sophia.bennett@example.com",
       image: "https://raw.githubusercontent.com/Janani-Shakthi/ELORA-Ecommerce/feature/react-migration/img/people/3.png"
     }
