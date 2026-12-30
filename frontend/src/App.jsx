@@ -716,7 +716,30 @@ function AddressesPage() {
 }
 
 function AccountPage({ user, onLogout }) {
-  return <main className="content-page auth-page"><section className="auth-card account-card"><span className="eyebrow">YOUR ELORA ACCOUNT</span><h1>Welcome, {user.fullName}</h1><p>Your account details are shown below.</p><dl><div><dt>Name</dt><dd>{user.fullName}</dd></div><div><dt>Email</dt><dd>{user.email}</dd></div><div><dt>Phone</dt><dd>{user.phone || "Not provided"}</dd></div></dl><Link className="outline-button" to="/account/addresses">Manage delivery addresses</Link><Link className="outline-button" to="/orders">View order history</Link><button className="outline-button" onClick={onLogout}>Sign out</button></section></main>;
+  const initial = (user.fullName || "E").trim().charAt(0).toUpperCase();
+  return (
+    <main className="content-page account-page">
+      <section className="account-card">
+        <div className="account-card-heading">
+          <span className="eyebrow">YOUR ELORA ACCOUNT</span>
+          <span className="account-member-note">A little space for everything you love</span>
+        </div>
+        <div className="account-welcome">
+          <div className="account-avatar" aria-hidden="true">{initial}</div>
+          <div><h1>Welcome back, {user.fullName}</h1><p>Your personal details and shopping journey, all in one place.</p></div>
+        </div>
+        <section className="account-details" aria-label="Account details">
+          <h2>Personal details</h2>
+          <dl><div><dt>Full name</dt><dd>{user.fullName}</dd></div><div><dt>Email address</dt><dd>{user.email}</dd></div><div><dt>Phone number</dt><dd>{user.phone || "Not provided"}</dd></div></dl>
+        </section>
+        <section className="account-actions" aria-label="Account shortcuts">
+          <Link className="account-action" to="/account/addresses"><span className="account-action-icon" aria-hidden="true">⌂</span><span><strong>Delivery addresses</strong><small>Manage your saved destinations</small></span><b aria-hidden="true">→</b></Link>
+          <Link className="account-action" to="/orders"><span className="account-action-icon" aria-hidden="true">▤</span><span><strong>Order history</strong><small>See your past purchases</small></span><b aria-hidden="true">→</b></Link>
+        </section>
+        <div className="account-footer"><span>Thank you for choosing ELORA.</span><button className="account-signout" onClick={onLogout}>Sign out</button></div>
+      </section>
+    </main>
+  );
 }
 
 function Footer() {
