@@ -302,10 +302,28 @@ function ContactPage() {
     event.currentTarget.reset();
   }
 
-  const supportRoles = [
-    { title: "Bridal Styling Support", description: "Guidance with bridal silhouettes, gown details and collection enquiries." },
-    { title: "Order Support Executive", description: "Help with order questions and shopping assistance." },
-    { title: "Customer Care Specialist", description: "Assistance with general questions, delivery and returns." }
+  const supportTeam = [
+    {
+      name: "Harry Kates",
+      role: "Bridal Styling Consultant",
+      phone: "(+71)-123 000 77 88",
+      email: "Harryykates@gmail.com",
+      image: "https://raw.githubusercontent.com/Janani-Shakthi/ELORA-Ecommerce/feature/react-migration/img/people/1.png"
+    },
+    {
+      name: "Steve Haeson",
+      role: "Order Support Executive",
+      phone: "(+71)-793 010 71 48",
+      email: "Haesonsteve79@gmail.com",
+      image: "https://raw.githubusercontent.com/Janani-Shakthi/ELORA-Ecommerce/feature/react-migration/img/people/2.png"
+    },
+    {
+      name: "Ashley Doe",
+      role: "Customer Care Specialist",
+      phone: "(+71)-923 450 57 08",
+      email: "Ashley55@gmail.com",
+      image: "https://raw.githubusercontent.com/Janani-Shakthi/ELORA-Ecommerce/feature/react-migration/img/people/3.png"
+    }
   ];
 
   return (
@@ -315,49 +333,62 @@ function ContactPage() {
         <h1>Let's Connect</h1>
         <p>For collection enquiries and customer care, our team is here to help you find your perfect dress.</p>
       </section>
+
       <section className="contact-details-section" aria-labelledby="contact-help-heading">
         <div className="contact-details-copy">
           <span className="contact-eyebrow">GET IN TOUCH</span>
           <h2 id="contact-help-heading">How Can We Help?</h2>
           <h3>Customer Support</h3>
           <ul className="contact-detail-list">
-            <li><span className="contact-detail-icon" aria-hidden="true">✉</span><span><strong>Email</strong><small>Contact details coming soon</small></span></li>
-            <li><span className="contact-detail-icon" aria-hidden="true">☎</span><span><strong>Phone</strong><small>Phone support details coming soon</small></span></li>
-            <li><span className="contact-detail-icon" aria-hidden="true">⌖</span><span><strong>Visit ELORA</strong><small>Studio location details will be shared soon</small></span></li>
+            <li><span className="contact-detail-icon" aria-hidden="true">⌖</span><span>56 Glassford street, Glasgow G1 1UL Newyork</span></li>
+            <li><span className="contact-detail-icon" aria-hidden="true">✉</span><a href="mailto:contactExample.com">contactExample.com</a></li>
+            <li><span className="contact-detail-icon" aria-hidden="true">☎</span><a href="tel:+918228805114">(+91)8228805114</a></li>
+            <li><span className="contact-detail-icon" aria-hidden="true">●</span><span>1 Gwanak-ro, Gwanak-gu, Seoul, South Korea</span></li>
           </ul>
         </div>
-        <div className="contact-map-placeholder" role="img" aria-label="ELORA studio location details coming soon">
-          <span className="contact-map-mark" aria-hidden="true">⌖</span>
-          <strong>ELORA</strong>
-          <p>Our studio location will be announced soon.</p>
+        <div className="contact-map-frame">
+          <iframe
+            title="Map showing Seoul National University, Gwanak Campus"
+            src="https://www.google.com/maps?q=Seoul+National+University,+1+Gwanak-ro,+Gwanak-gu,+Seoul,+South+Korea&output=embed"
+            loading="lazy"
+            referrerPolicy="no-referrer-when-downgrade"
+            allowFullScreen
+          />
         </div>
       </section>
+
       <section className="contact-form-section" aria-labelledby="contact-form-heading">
         <div className="contact-form-column">
-          <span className="contact-eyebrow">SEND US A MESSAGE</span>
-          <h2 id="contact-form-heading">We Love to Hear from You!</h2>
+          <span className="contact-eyebrow">Send Us a Message</span>
+          <h2 id="contact-form-heading">We Love to hear from you!</h2>
           <form className="contact-form" onSubmit={submitContact}>
-            <label htmlFor="contact-name">Your Name</label>
-            <input id="contact-name" name="name" type="text" placeholder="Your name" autoComplete="name" required />
-            <label htmlFor="contact-email">Email Address</label>
-            <input id="contact-email" name="email" type="email" placeholder="Your email address" autoComplete="email" required />
-            <label htmlFor="contact-subject">Subject</label>
-            <input id="contact-subject" name="subject" type="text" placeholder="How can we help?" required />
-            <label htmlFor="contact-message">Your Message</label>
-            <textarea id="contact-message" name="message" rows="5" placeholder="Write your message here..." required />
+            <label className="contact-visually-hidden" htmlFor="contact-name">Your Name</label>
+            <input id="contact-name" name="name" type="text" placeholder="Your Name" autoComplete="name" required />
+            <label className="contact-visually-hidden" htmlFor="contact-email">E-mail</label>
+            <input id="contact-email" name="email" type="email" placeholder="E-mail" autoComplete="email" required />
+            <label className="contact-visually-hidden" htmlFor="contact-subject">Subject</label>
+            <input id="contact-subject" name="subject" type="text" placeholder="subject" required />
+            <label className="contact-visually-hidden" htmlFor="contact-message">Your Message</label>
+            <textarea id="contact-message" name="message" rows="3" placeholder="Your Message" required />
             <button className="contact-submit-button" type="submit">Send Message</button>
             {contactSent && <p className="contact-form-status" role="status">Thank you for reaching out. This demo form has validated your message, but it is not connected to a mail service yet.</p>}
           </form>
         </div>
-        <aside className="contact-support-column" aria-label="ELORA customer support roles">
-          {supportRoles.map((role) => (
-            <article className="contact-support-card" key={role.title}>
-              <span className="contact-support-avatar" aria-hidden="true">{role.title.charAt(0)}</span>
-              <div><h3>{role.title}</h3><p>{role.description}</p><small>Contact information coming soon</small></div>
+        <aside className="contact-support-column" aria-label="ELORA customer support team">
+          {supportTeam.map((member) => (
+            <article className="contact-support-card" key={member.name}>
+              <img className="contact-support-photo" src={member.image} alt={member.name} />
+              <div className="contact-support-copy">
+                <h3>{member.name}</h3>
+                <p>{member.role}</p>
+                <p>Phone: {member.phone}</p>
+                <p>Email: {member.email}</p>
+              </div>
             </article>
           ))}
         </aside>
       </section>
+
       <section className="elora-newsletter contact-newsletter">
         <div><h2>A Little ELORA in Your Inbox</h2><p>Be the first to discover new collections, styling inspiration and <strong>exclusive offers.</strong></p></div>
         <form onSubmit={submitNewsletter}>
