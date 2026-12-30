@@ -1145,7 +1145,7 @@ h1,h2{font-family:"Playfair Display",Georgia,serif;font-weight:500}
 }
 
 
-/* CONTACT PAGE — preserve the existing cart banner and complete the sections below it. */
+/* CONTACT PAGE — keep the current hero artwork unchanged; match the supplied content reference below it. */
 .contact-editorial-page .page-heading{
   min-height:clamp(360px,38vw,480px);margin:0;padding:36px 22px;display:flex;flex-direction:column;
   align-items:center;justify-content:center;text-align:center;
@@ -1156,50 +1156,59 @@ h1,h2{font-family:"Playfair Display",Georgia,serif;font-weight:500}
 .contact-editorial-page .page-heading h1{margin:12px 0}
 .contact-editorial-page .page-heading p{max-width:680px;font-size:clamp(14px,1.2vw,17px);line-height:1.7}
 .contact-details-section{
-  max-width:1380px;margin:0 auto;padding:58px clamp(28px,5.2vw,72px);
-  display:grid;grid-template-columns:minmax(280px,.85fr) minmax(0,1.15fr);align-items:center;gap:54px
+  max-width:1380px;margin:0 auto;padding:26px clamp(28px,5.2vw,72px) 42px;
+  display:grid;grid-template-columns:minmax(300px,.85fr) minmax(0,1.15fr);align-items:center;gap:42px
 }
-.contact-eyebrow{display:block;margin:0 0 12px;color:#75665b;font-size:11px;letter-spacing:1.2px}
-.contact-details-copy h2,.contact-form-column h2{margin:0 0 13px;color:#28221e;font:700 clamp(25px,2.2vw,31px) "DM Sans",sans-serif;line-height:1.25}
-.contact-details-copy h3{margin:0 0 20px;color:#352a24;font:600 20px "DM Sans",sans-serif}
-.contact-detail-list{display:grid;gap:18px;margin:0;padding:0;list-style:none}
-.contact-detail-list li{display:flex;align-items:center;gap:13px;color:#6f665f}
-.contact-detail-icon{display:grid;place-items:center;width:30px;height:30px;flex:none;border-radius:50%;background:#f3ece4;color:#503578;font-size:16px}
-.contact-detail-list strong,.contact-detail-list small{display:block}
-.contact-detail-list strong{margin-bottom:3px;color:#3a3029;font-size:13px}
-.contact-detail-list small{color:#81776e;font-size:13px;line-height:1.5}
-.contact-map-placeholder{min-height:300px;padding:30px;display:flex;flex-direction:column;align-items:center;justify-content:center;border:1px solid #e7ddd2;background:linear-gradient(135deg,#f4eee6,#e9dfd2);text-align:center;color:#5b4b40}
-.contact-map-mark{display:grid;place-items:center;width:54px;height:54px;margin-bottom:15px;border-radius:50%;background:#503578;color:#fff;font-size:27px}
-.contact-map-placeholder strong{font:700 20px Georgia,serif;letter-spacing:2px}
-.contact-map-placeholder p{margin:9px 0 0;font-size:13px;line-height:1.6}
-.contact-form-section{max-width:1380px;margin:0 auto 28px;padding:48px clamp(28px,5.2vw,72px);display:grid;grid-template-columns:minmax(0,1.7fr) minmax(250px,.8fr);gap:56px;border:1px solid #e8e2dc;background:#fff}
-.contact-form-column h2{margin-bottom:22px;font-size:clamp(24px,2vw,29px)}
-.contact-form{display:grid;gap:9px}
-.contact-form label{margin-top:4px;color:#65594f;font-size:12px}
-.contact-form input,.contact-form textarea{width:100%;box-sizing:border-box;padding:13px 14px;border:1px solid #e7e2dd;border-radius:3px;background:#fff;color:#302923;font:inherit;font-size:14px;outline:none}
+.contact-eyebrow{display:block;margin:0 0 12px;color:#75665b;font-size:11px;letter-spacing:.45px;text-transform:none}
+.contact-details-copy h2{margin:0 0 10px;color:#28221e;font:700 clamp(25px,2.2vw,31px) "DM Sans",sans-serif;line-height:1.25}
+.contact-details-copy h3{margin:0 0 15px;color:#201b18;font:700 20px "DM Sans",sans-serif}
+.contact-detail-list{display:grid;gap:12px;margin:0;padding:0;list-style:none}
+.contact-detail-list li{display:flex;align-items:center;gap:12px;color:#766f68;font-size:13px;line-height:1.5}
+.contact-detail-list a{color:inherit;text-decoration:none}
+.contact-detail-list a:hover{color:#503578}
+.contact-detail-icon{display:grid;place-items:center;width:13px;height:18px;flex:none;color:#201b18;font-size:12px}
+.contact-map-frame{height:266px;overflow:hidden;border:0;background:#eee9e2}
+.contact-map-frame iframe{display:block;width:100%;height:100%;border:0}
+.contact-form-section{
+  max-width:1380px;margin:0 auto 26px;padding:44px clamp(28px,5.2vw,72px);
+  display:grid;grid-template-columns:minmax(0,2.2fr) minmax(270px,.9fr);gap:62px;
+  border:1px solid #e8e2dc;background:#fff
+}
+.contact-form-column>.contact-eyebrow{margin-bottom:11px}
+.contact-form-column h2{margin:0 0 18px;color:#28221e;font:700 clamp(24px,2vw,29px) "DM Sans",sans-serif;line-height:1.25}
+.contact-form{display:grid;gap:12px}
+.contact-visually-hidden{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.contact-form input,.contact-form textarea{
+  width:100%;box-sizing:border-box;padding:9px 12px;border:1px solid #e7e2dd;border-radius:4px;
+  background:#fff;color:#302923;font:inherit;font-size:13px;outline:none
+}
+.contact-form input{height:42px}
 .contact-form input:focus,.contact-form textarea:focus{border-color:#8c76a7;box-shadow:0 0 0 2px rgba(80,53,120,.09)}
-.contact-form textarea{min-height:118px;resize:vertical}
-.contact-submit-button{justify-self:start;margin-top:7px;padding:13px 26px;border:0;border-radius:3px;background:#503578;color:#fff;font:600 13px "DM Sans",sans-serif;cursor:pointer}
+.contact-form textarea{min-height:64px;resize:vertical}
+.contact-submit-button{
+  justify-self:start;margin-top:1px;padding:12px 22px;border:0;border-radius:3px;background:#503578;
+  color:#fff;font:600 13px "DM Sans",sans-serif;cursor:pointer
+}
 .contact-submit-button:hover{background:#3f2b52}
-.contact-form-status,.contact-newsletter-status{margin:8px 0 0;color:#503578;font-size:12px;line-height:1.6}
-.contact-support-column{display:grid;align-content:start;gap:25px;padding-top:10px}
-.contact-support-card{display:flex;align-items:flex-start;gap:14px}
-.contact-support-avatar{display:grid;place-items:center;width:48px;height:48px;flex:none;border-radius:50%;background:#eee6dc;color:#503578;font:600 18px Georgia,serif}
-.contact-support-card h3{margin:1px 0 4px;color:#302923;font:600 14px "DM Sans",sans-serif}
-.contact-support-card p{margin:0 0 5px;color:#7b7067;font-size:12px;line-height:1.55}
-.contact-support-card small{color:#8b7d71;font-size:11px}
+.contact-form-status,.contact-newsletter-status{margin:4px 0 0;color:#503578;font-size:12px;line-height:1.6}
+.contact-support-column{display:grid;align-content:start;gap:22px;padding-top:8px}
+.contact-support-card{display:flex;align-items:flex-start;gap:13px;min-width:0}
+.contact-support-photo{display:block;width:52px;height:52px;flex:none;border-radius:50%;object-fit:cover;object-position:center}
+.contact-support-copy{min-width:0;padding-top:1px}
+.contact-support-card h3{margin:0 0 3px;color:#201b18;font:700 14px "DM Sans",sans-serif}
+.contact-support-card p{margin:0 0 3px;color:#81776e;font-size:12px;line-height:1.5;overflow-wrap:anywhere}
 .contact-newsletter{position:relative;flex-wrap:wrap}
 .contact-newsletter-status{flex-basis:100%;margin-top:-12px}
 @media(max-width:850px){
-  .contact-details-section{grid-template-columns:1fr;gap:30px;padding-top:42px;padding-bottom:42px}
-  .contact-map-placeholder{min-height:230px}
-  .contact-form-section{grid-template-columns:1fr;gap:36px;padding-top:36px;padding-bottom:38px}
+  .contact-details-section{grid-template-columns:1fr;gap:25px;padding-top:36px;padding-bottom:34px}
+  .contact-map-frame{height:260px}
+  .contact-form-section{grid-template-columns:1fr;gap:34px;padding-top:36px;padding-bottom:38px}
   .contact-support-column{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
 }
 @media(max-width:600px){
-  .contact-details-section{padding:34px 20px;gap:24px}
-  .contact-map-placeholder{min-height:190px}
-  .contact-form-section{margin:0 14px 22px;padding:28px 18px;gap:30px}
+  .contact-details-section{padding:30px 20px;gap:22px}
+  .contact-map-frame{height:220px}
+  .contact-form-section{margin:0 14px 22px;padding:27px 18px;gap:30px}
   .contact-support-column{grid-template-columns:1fr;gap:18px}
   .contact-form input,.contact-form textarea{font-size:13px}
   .contact-submit-button{width:100%}
