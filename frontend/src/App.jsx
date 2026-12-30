@@ -234,6 +234,57 @@ function Journal() {
   );
 }
 
+function OurStory() {
+  const benefits = [
+    { image: "/features/f2.png", label: "Complimentary Shipping" },
+    { image: "/features/f4.png", label: "Exclusive Offers" },
+    { image: "/features/f6.png", label: "Personal Assistance" },
+    { image: "/features/f1.png", label: "Easy Online Shopping" },
+    { image: "/features/f3.png", label: "Special Collection Offers" },
+    { image: "/features/f5.png", label: "Customer Happiness" }
+  ];
+
+  return (
+    <main className="our-story-page">
+      <section className="our-story-hero">
+        <div>
+          <h1>Our Story</h1>
+          <p>Thoughtfully crafted elegance for life's unforgettable moments.</p>
+        </div>
+      </section>
+
+      <section className="our-story-intro">
+        <img src="/about/a6.jpg" alt="ELORA bridal couture and gown craftsmanship" />
+        <div className="our-story-copy">
+          <span className="our-story-eyebrow">THE WORLD OF ELORA</span>
+          <h2>Elegance for Every Unforgettable Moment</h2>
+          <p>At ELORA, we believe a special dress is more than something you wear. It is part of a memory you carry with you.</p>
+          <p>Inspired by timeless romance and modern femininity, our world celebrates the beauty of bridal gowns, graceful princess silhouettes and sophisticated evening wear. From delicate lace and intricate embroidery to flowing tulle and considered finishing, every detail is chosen to make an impression that feels personal.</p>
+          <p>Whether you are preparing for your wedding, engagement, reception or a celebration close to your heart, ELORA is here to help you find a look that feels unmistakably yours.</p>
+          <blockquote>“Effortless elegance. Every special moment.”</blockquote>
+        </div>
+      </section>
+
+      <section className="our-story-benefits" aria-label="ELORA shopping benefits">
+        {benefits.map((benefit) => (
+          <div className="our-story-benefit" key={benefit.label}>
+            <img src={benefit.image} alt="" />
+            <h3>{benefit.label}</h3>
+          </div>
+        ))}
+      </section>
+
+      <section className="shop-newsletter elora-newsletter">
+        <div><h2>Sign Up for Newsletter</h2><p>Get E-Mail updates about our latest shop and <strong>special offers.</strong></p></div>
+        <form onSubmit={(event) => event.preventDefault()}>
+          <input type="email" placeholder="Your email address" aria-label="Your email address" required />
+          <button type="submit">Sign Up</button>
+        </form>
+      </section>
+    </main>
+  );
+}
+
 function EditorialPage({ title, eyebrow, children }) {
   return <main className="content-page editorial-page"><div className="page-heading"><span className="eyebrow">{eyebrow}</span><h1>{title}</h1>{children}</div></main>;
 }
@@ -707,7 +758,7 @@ export default function App() {
       <Route path="/" element={<Home products={catalogProducts} onAdd={addToCart} />} />
       <Route path="/shop" element={<Shop products={catalogProducts} onAdd={addToCart} catalogStatus={catalogStatus} />} />
       <Route path="/journal" element={<Journal />} />
-      <Route path="/our-story" element={<EditorialPage eyebrow="THE HOUSE OF ELORA" title="Our Story"><p>Created around the belief that every meaningful occasion deserves a beautiful expression.</p></EditorialPage>} />
+      <Route path="/our-story" element={<OurStory />} />
       <Route path="/contact" element={<EditorialPage eyebrow="WE ARE HERE TO HELP" title="Let's Connect"><p>For collection enquiries and customer care, our contact experience is coming soon.</p></EditorialPage>} />
       <Route path="/cart" element={<Cart cart={cart} onQuantity={changeQuantity} onRemove={removeFromCart} user={user} />} />
       <Route path="/checkout" element={user ? <CheckoutPage cart={cart} onOrderPlaced={() => setCart([])} /> : <AuthPage mode="login" onAuthenticated={setUser} />} />
