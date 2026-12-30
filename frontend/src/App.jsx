@@ -304,24 +304,24 @@ function ContactPage() {
 
   const supportTeam = [
     {
-      name: "Harry Kates",
+      name: "Isabella Rose",
       role: "Bridal Styling Consultant",
-      phone: "(+71)-123 000 77 88",
-      email: "Harryykates@gmail.com",
+      phone: "Demo contact: +91 XXXXX XXXXX",
+      email: "isabella.rose@example.com",
       image: "https://raw.githubusercontent.com/Janani-Shakthi/ELORA-Ecommerce/feature/react-migration/img/people/1.png"
     },
     {
-      name: "Steve Haeson",
+      name: "Daniel Hayes",
       role: "Order Support Executive",
-      phone: "(+71)-793 010 71 48",
-      email: "Haesonsteve79@gmail.com",
+      phone: "Demo contact: +91 XXXXX XXXXX",
+      email: "daniel.hayes@example.com",
       image: "https://raw.githubusercontent.com/Janani-Shakthi/ELORA-Ecommerce/feature/react-migration/img/people/2.png"
     },
     {
-      name: "Ashley Doe",
+      name: "Sophia Bennett",
       role: "Customer Care Specialist",
-      phone: "(+71)-923 450 57 08",
-      email: "Ashley55@gmail.com",
+      phone: "Demo contact: +91 XXXXX XXXXX",
+      email: "sophia.bennett@example.com",
       image: "https://raw.githubusercontent.com/Janani-Shakthi/ELORA-Ecommerce/feature/react-migration/img/people/3.png"
     }
   ];
