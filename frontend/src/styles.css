@@ -1108,3 +1108,38 @@ h1,h2{font-family:"Playfair Display",Georgia,serif;font-weight:500}
   .our-story-benefit{padding:10px 7px 13px}
   .our-story-benefit h3{font-size:11px}
 }
+
+
+/* Contact page uses the existing ELORA cart banner asset. */
+.contact-editorial-page{
+  min-height:0;
+  padding:0;
+}
+.contact-editorial-page .page-heading{
+  min-height:clamp(360px,38vw,480px);
+  margin:0;
+  padding:36px 22px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  background-image:linear-gradient(rgba(35,25,20,.24),rgba(35,25,20,.24)),url("../../img/banner/cart.png");
+  background-position:center center;
+  background-size:cover;
+  background-repeat:no-repeat;
+}
+.contact-editorial-page .page-heading .eyebrow,
+.contact-editorial-page .page-heading h1,
+.contact-editorial-page .page-heading p{
+  color:#fff;
+  text-shadow:0 2px 8px rgba(0,0,0,.45);
+}
+.contact-editorial-page .page-heading h1{
+  margin:12px 0;
+}
+.contact-editorial-page .page-heading p{
+  max-width:680px;
+  font-size:clamp(14px,1.2vw,17px);
+  line-height:1.7;
+}
