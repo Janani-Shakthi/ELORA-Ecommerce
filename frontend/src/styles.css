@@ -948,3 +948,30 @@ h1,h2{font-family:"Playfair Display",Georgia,serif;font-weight:500}
   .elora-newsletter p{font-size:13px}
   .elora-newsletter form{min-width:0}
 }
+
+
+/* Footer typography: improve readability consistently on every React page. */
+.elora-original-footer .footer-brand p,
+.elora-original-footer .footer-social p{
+  font-size:13px;
+  line-height:1.9;
+}
+.elora-original-footer .footer-col h3{
+  font-size:14px;
+  margin-bottom:16px;
+}
+.elora-original-footer .footer-col a{
+  font-size:13px;
+  line-height:2;
+}
+.elora-original-footer>small{
+  font-size:12px;
+  line-height:1.7;
+}
+@media(max-width:650px){
+  .elora-original-footer .footer-brand p,
+  .elora-original-footer .footer-social p,
+  .elora-original-footer .footer-col a{font-size:13px}
+  .elora-original-footer .footer-col h3{font-size:13px}
+  .elora-original-footer>small{font-size:12px}
+}
