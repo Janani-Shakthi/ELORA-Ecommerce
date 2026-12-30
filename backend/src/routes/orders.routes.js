@@ -155,6 +155,52 @@ router.get("/", async (req, res, next) => {
   } catch (error) { next(error); }
 });
 
+router.post("/:orderNumber/cancel", async (req, res, next) => {
+  const connection = await pool.getConnection();
+  try {
+    await connection.beginTransaction();
+    const [rows] = await connection.execute(
+      "SELECT id, status, payment_status AS paymentStatus FROM orders WHERE user_id = ? AND order_number = ? LIMIT 1 FOR UPDATE",
+      [req.user.id, req.params.orderNumber]
+    );
+    if (!rows.length) {
+      await connection.rollback();
+      return res.status(404).json({ success: false, message: "Order not found." });
+    }
+    const order = rows[0];
+    if (order.status !== "PENDING" || order.paymentStatus !== "COD") {
+      await connection.rollback();
+      return res.status(409).json({ success: false, message: "This order can no longer be cancelled online. Please contact ELORA customer care." });
+    }
+    const [items] = await connection.execute(
+      "SELECT product_id AS productId, quantity FROM order_items WHERE order_id = ?",
+      [order.id]
+    );
+    for (const item of items) {
+      await connection.execute(
+        "UPDATE products SET stock_quantity = stock_quantity + ? WHERE id = ?",
+        [item.quantity, item.productId]
+      );
+    }
+    await connection.execute("UPDATE orders SET status = 'CANCELLED' WHERE id = ?", [order.id]);
+    await connection.execute(
+      "UPDATE payments SET status = 'FAILED' WHERE order_id = ? AND status = 'CREATED'",
+      [order.id]
+    );
+    const [updated] = await connection.execute(
+      "SELECT order_number AS orderNumber, status, payment_status AS paymentStatus, grand_total AS grandTotal, currency, created_at AS createdAt FROM orders WHERE id = ?",
+      [order.id]
+    );
+    await connection.commit();
+    return res.json({ success: true, data: updated[0], message: "Your order has been cancelled." });
+  } catch (error) {
+    await connection.rollback();
+    next(error);
+  } finally {
+    connection.release();
+  }
+});
+
 router.get("/:orderNumber", async (req, res, next) => {
   try {
     const order = await getOrderSummary(pool, req.user.id, req.params.orderNumber);
