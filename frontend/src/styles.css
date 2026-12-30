@@ -1245,3 +1245,23 @@ h1,h2{font-family:"Playfair Display",Georgia,serif;font-weight:500}
 .order-detail-cancel{display:inline-flex;align-items:center;justify-content:center;margin-top:16px;padding:11px 20px;border:1px solid #b4232f;background:#b4232f;color:#fff;font-size:12px;font-weight:700;letter-spacing:.02em;cursor:pointer;transition:background .2s,border-color .2s,transform .2s}
 .order-detail-cancel:hover:not(:disabled){background:#921b25;border-color:#921b25;transform:translateY(-1px)}
 .order-detail-cancel:disabled{opacity:.65;cursor:wait}
+
+
+/* Mobile navigation and layout refinements */
+@media(max-width:650px){
+  .site-header{position:sticky;top:0;z-index:50;display:flex;flex-direction:column;align-items:center;gap:8px;min-height:0;padding:9px 12px 11px}
+  .site-header .brand{display:flex;justify-content:center;width:100%;margin:0}
+  .site-header .brand img{width:112px;max-width:42vw;height:auto}
+  .site-header nav{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;width:100%;gap:7px 13px}
+  .site-header nav a{font-size:12px;line-height:1.3;padding:5px 0;white-space:nowrap}
+  .site-header nav .cart-link{min-height:32px;padding:5px 9px;gap:5px;font-size:12px}
+  .nav-bag-icon{width:17px;height:17px}.cart-count{min-width:19px;height:19px;font-size:10px}
+  .home-hero{min-height:340px;height:clamp(340px,92vw,430px);padding:30px 18px;background-position:61% center;background-size:cover}
+  .home-hero-copy{width:min(68%,270px);max-width:270px}
+  .home-hero-copy h1{font-size:clamp(25px,7vw,34px);line-height:1.12;overflow-wrap:normal}
+  .home-hero-copy p{font-size:12px;line-height:1.55;max-width:220px}
+  .home-hero-copy .primary-button,.home-hero-copy a{max-width:100%;white-space:normal}
+  .home-product-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .confirmation-layout,.checkout-layout,.cart-layout,.address-layout{grid-template-columns:minmax(0,1fr)}
+  .confirmation-card,.checkout-card,.cart-panel{min-width:0}
+}
