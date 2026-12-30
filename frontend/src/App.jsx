@@ -887,6 +887,7 @@ export default function App() {
   const [catalogStatus, setCatalogStatus] = useState("fallback");
   const [cart, setCart] = useState(readCart);
   const [user, setUser] = useState(null);
+  const [cartReady, setCartReady] = useState(false);
   const [cartNotice, setCartNotice] = useState("");
 
   useEffect(() => {
@@ -923,7 +924,7 @@ export default function App() {
         const result = await response.json();
         return result.success ? result.data.user : null;
       })
-      .then((currentUser) => { if (!controller.signal.aborted) setUser(currentUser); })
+      .then((currentUser) => { if (!controller.signal.aborted) { setUser(currentUser); if (!currentUser) setCartReady(true); } })
       .catch(() => {});
     return () => controller.abort();
   }, []);
@@ -942,7 +943,8 @@ export default function App() {
           price: Number(item.price), image: item.image, quantity: item.quantity
         })));
       })
-      .catch((error) => { if (active) console.error(error); });
+      .catch((error) => { if (active) console.error(error); })
+      .finally(() => { if (active) setCartReady(true); });
     return () => { active = false; };
   }, [user]);
   const count = useMemo(() => cart.reduce((sum, item) => sum + item.quantity, 0), [cart]);
@@ -1018,7 +1020,7 @@ export default function App() {
   }
   return <>
     <ScrollToTop />
-    <Header count={count} user={user} onLogout={logout} />
+    <Header count={cartReady ? count : "…"} user={user} onLogout={logout} />
     {cartNotice && <div className="cart-toast" role="status"><span>{cartNotice}</span><Link to="/cart">View bag</Link><button type="button" aria-label="Dismiss notification" onClick={() => setCartNotice("")}>×</button></div>}
     <Routes>
       <Route path="/" element={<Home products={catalogProducts} onAdd={addToCart} />} />
