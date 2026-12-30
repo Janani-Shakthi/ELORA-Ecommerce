@@ -112,3 +112,25 @@ ON DUPLICATE KEY UPDATE
   description = VALUES(description), price = VALUES(price),
   image_url = VALUES(image_url), is_featured = VALUES(is_featured),
   is_active = VALUES(is_active);
+
+-- Original shop2.html catalogue: the 12 gowns shown on Shop page 2.
+INSERT INTO products
+  (category_id, name, slug, description, price, sku, stock_quantity, image_url, is_featured, is_active)
+VALUES
+  (@elora_category_id, 'Champagne Gold Embellished Gown', 'champagne-gold-embellished-gown', 'Champagne gold embellished gown for special celebrations.', 46999.00, 'EL-SHOP2-001', 8, '/products/c9.png', FALSE, TRUE),
+  (@elora_category_id, 'Lavender Ombre Tulle Ball Gown', 'lavender-ombre-tulle-ball-gown', 'Lavender ombre tulle ball gown with a flowing silhouette.', 58999.00, 'EL-SHOP2-002', 8, '/products/m5.png', FALSE, TRUE),
+  (@elora_category_id, 'Lilac Lace Princess Gown', 'lilac-lace-princess-gown', 'Lilac lace princess gown with delicate detailing.', 49999.00, 'EL-SHOP2-003', 8, '/products/f1.png', FALSE, TRUE),
+  (@elora_category_id, 'Burgundy Regal Embroidered Gown', 'burgundy-regal-embroidered-gown', 'Burgundy regal gown with ornate embroidery.', 69999.00, 'EL-SHOP2-004', 8, '/products/f2.png', FALSE, TRUE),
+  (@elora_category_id, 'Mauve Floral Mermaid Gown', 'mauve-floral-mermaid-gown', 'Mauve floral mermaid gown with elegant embellishment.', 54999.00, 'EL-SHOP2-005', 8, '/products/f3.png', FALSE, TRUE),
+  (@elora_category_id, 'Sage Green Pleated Evening Gown', 'sage-green-pleated-evening-gown', 'Sage green pleated evening gown with a graceful finish.', 39999.00, 'EL-SHOP2-006', 8, '/products/f4.png', FALSE, TRUE),
+  (@elora_category_id, 'Royal Blue Embellished Ball Gown', 'royal-blue-embellished-ball-gown', 'Royal blue embellished ball gown for grand occasions.', 64999.00, 'EL-SHOP2-007', 8, '/products/fa1.png', FALSE, TRUE),
+  (@elora_category_id, 'Blush Pink Tulle Princess Gown', 'blush-pink-tulle-princess-gown', 'Blush pink tulle princess gown with soft volume.', 52999.00, 'EL-SHOP2-008', 8, '/products/fa2.png', FALSE, TRUE),
+  (@elora_category_id, 'Blush Off-Shoulder Celebration Gown', 'blush-off-shoulder-celebration-gown', 'Blush off-shoulder gown for elegant celebrations.', 57999.00, 'EL-SHOP2-009', 8, '/products/fa3.png', FALSE, TRUE),
+  (@elora_category_id, 'Emerald Green Long-Sleeve Gown', 'emerald-green-long-sleeve-gown', 'Emerald green long-sleeve gown with intricate details.', 72999.00, 'EL-SHOP2-010', 8, '/products/fa4.png', FALSE, TRUE),
+  (@elora_category_id, 'Black Lace Evening Ball Gown', 'black-lace-evening-ball-gown', 'Black lace evening ball gown with a refined silhouette.', 59999.00, 'EL-SHOP2-011', 8, '/products/m17.png', FALSE, TRUE),
+  (@elora_category_id, 'Midnight Black Classic Ball Gown', 'midnight-black-classic-ball-gown', 'Midnight black classic ball gown for formal occasions.', 48999.00, 'EL-SHOP2-012', 8, '/products/m18.png', FALSE, TRUE)
+ON DUPLICATE KEY UPDATE
+  category_id = VALUES(category_id), name = VALUES(name),
+  description = VALUES(description), price = VALUES(price),
+  image_url = VALUES(image_url), is_featured = VALUES(is_featured),
+  is_active = VALUES(is_active);
