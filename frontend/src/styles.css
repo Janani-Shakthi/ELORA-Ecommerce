@@ -1265,3 +1265,16 @@ h1,h2{font-family:"Playfair Display",Georgia,serif;font-weight:500}
   .confirmation-layout,.checkout-layout,.cart-layout,.address-layout{grid-template-columns:minmax(0,1fr)}
   .confirmation-card,.checkout-card,.cart-panel{min-width:0}
 }
+
+
+/* Newsletter subscription feedback */
+.newsletter-form-wrap{width:min(470px,48%);min-width:260px}
+.newsletter-form-wrap form{display:flex;width:100%}
+.newsletter-form-wrap input{flex:1;min-width:0}
+.newsletter-form-wrap button:disabled{opacity:.65;cursor:wait}
+.newsletter-feedback{margin:8px 0 0;font-size:12px;line-height:1.5}
+.newsletter-feedback.success{color:#285d3b}
+.newsletter-feedback.error{color:#a12d36}
+@media(max-width:620px){
+  .newsletter-form-wrap{width:100%;max-width:560px;min-width:0}
+}
