@@ -1239,3 +1239,9 @@ h1,h2{font-family:"Playfair Display",Georgia,serif;font-weight:500}
 .account-footer{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:20px;border-top:1px solid #eee6dd;color:#9a8878;font-family:Georgia,serif;font-style:italic;font-size:13px}
 .account-signout{border:1px solid #d9cabb;background:transparent;padding:10px 20px;color:#503578;font:600 11px inherit;cursor:pointer;transition:background .2s,color .2s}.account-signout:hover{background:#503578;color:#fff}
 @media(max-width:620px){.account-page{padding:38px 15px 54px}.account-page .account-card{padding:27px 20px 22px}.account-member-note{display:none}.account-welcome{align-items:flex-start;gap:14px;padding:24px 0}.account-avatar{width:52px;height:52px;flex-basis:52px;font-size:24px}.account-welcome h1{font-size:29px}.account-details{padding:18px 15px 8px}.account-actions{grid-template-columns:1fr;gap:10px}.account-footer{align-items:flex-start;flex-direction:column}}
+
+
+/* Clear destructive action styling on the individual order page */
+.order-detail-cancel{display:inline-flex;align-items:center;justify-content:center;margin-top:16px;padding:11px 20px;border:1px solid #b4232f;background:#b4232f;color:#fff;font-size:12px;font-weight:700;letter-spacing:.02em;cursor:pointer;transition:background .2s,border-color .2s,transform .2s}
+.order-detail-cancel:hover:not(:disabled){background:#921b25;border-color:#921b25;transform:translateY(-1px)}
+.order-detail-cancel:disabled{opacity:.65;cursor:wait}
