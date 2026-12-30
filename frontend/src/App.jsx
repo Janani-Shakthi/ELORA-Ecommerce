@@ -140,6 +140,7 @@ function Shop({ products, onAdd, catalogStatus }) {
         </div>
         {catalogStatus === "fallback" && <p className="catalog-note" role="status">Preview collection · Live catalogue will appear when the API is connected.</p>}
         {pageCount > 1 && <nav className="shop-pagination" aria-label="Collection pages">
+          {page > 1 && <button type="button" aria-label="Previous page" onClick={() => { setPage(page - 1); window.scrollTo({ top: 0, behavior: "smooth" }); }}>←</button>}
           {Array.from({ length: pageCount }, (_, index) => index + 1).map((number) => <button key={number} type="button" className={page === number ? "active" : ""} aria-current={page === number ? "page" : undefined} onClick={() => { setPage(number); window.scrollTo({ top: 0, behavior: "smooth" }); }}>{number}</button>)}
           {page < pageCount && <button type="button" aria-label="Next page" onClick={() => { setPage(page + 1); window.scrollTo({ top: 0, behavior: "smooth" }); }}>→</button>}
         </nav>}
