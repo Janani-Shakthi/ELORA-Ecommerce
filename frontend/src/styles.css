@@ -975,3 +975,136 @@ h1,h2{font-family:"Playfair Display",Georgia,serif;font-weight:500}
   .elora-original-footer .footer-col h3{font-size:13px}
   .elora-original-footer>small{font-size:12px}
 }
+
+
+/* OUR STORY — recreate the original ELORA about page in React. */
+.our-story-page{
+  width:100%;
+  padding:0;
+  background:#fff;
+}
+.our-story-hero{
+  width:100%;
+  min-height:480px;
+  height:clamp(380px,40vw,520px);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:30px 22px;
+  text-align:center;
+  background-image:linear-gradient(rgba(35,25,20,.12),rgba(35,25,20,.12)),url("/banner/a1.png");
+  background-position:center center;
+  background-size:cover;
+  background-repeat:no-repeat;
+}
+.our-story-hero h1{
+  margin:0 0 12px;
+  color:#fff;
+  font-family:"DM Sans",sans-serif;
+  font-size:clamp(38px,4vw,54px);
+  line-height:1.15;
+  font-weight:700;
+  text-shadow:0 2px 8px rgba(0,0,0,.5);
+}
+.our-story-hero p{
+  margin:0;
+  color:#fff;
+  font-size:clamp(14px,1.2vw,17px);
+  line-height:1.6;
+  text-shadow:0 2px 8px rgba(0,0,0,.5);
+}
+.our-story-intro{
+  max-width:1280px;
+  margin:0 auto;
+  padding:90px clamp(28px,5vw,64px);
+  display:flex;
+  align-items:center;
+  gap:48px;
+}
+.our-story-intro>img{
+  display:block;
+  width:50%;
+  height:auto;
+  max-height:560px;
+  object-fit:cover;
+  border-radius:4px;
+}
+.our-story-copy{
+  flex:1;
+  min-width:0;
+}
+.our-story-eyebrow{
+  display:inline-block;
+  margin-bottom:14px;
+  color:#70577d;
+  font-size:11px;
+  font-weight:700;
+  letter-spacing:2px;
+}
+.our-story-copy h2{
+  margin:0 0 22px;
+  color:#3d2c25;
+  font-family:"DM Sans",sans-serif;
+  font-size:clamp(28px,3vw,36px);
+  line-height:1.2;
+}
+.our-story-copy p{
+  margin:0 0 16px;
+  color:#6f5a49;
+  font-size:14px;
+  line-height:1.9;
+}
+.our-story-copy blockquote{
+  margin:24px 0 0;
+  padding-left:18px;
+  border-left:3px solid #503578;
+  color:#503578;
+  font-family:Georgia,serif;
+  font-size:19px;
+  font-style:italic;
+}
+.our-story-benefits{
+  max-width:1380px;
+  margin:0 auto;
+  padding:0 clamp(22px,5.2vw,70px) 46px;
+  display:grid;
+  grid-template-columns:repeat(6,minmax(0,1fr));
+  gap:24px;
+}
+.our-story-benefit{
+  min-width:0;
+  padding:15px 10px 17px;
+  border:1px solid #dce6dc;
+  border-radius:5px;
+  background:#fff;
+  box-shadow:14px 14px 28px rgba(0,0,0,.16);
+  text-align:center;
+}
+.our-story-benefit img{
+  display:block;
+  width:100%;
+  aspect-ratio:1/1;
+  margin:0 auto 10px;
+  object-fit:contain;
+}
+.our-story-benefit h3{
+  margin:0;
+  color:#503578;
+  font-size:12px;
+  font-weight:700;
+  line-height:1.35;
+}
+@media(max-width:1000px){
+  .our-story-benefits{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+}
+@media(max-width:760px){
+  .our-story-hero{height:360px;min-height:360px}
+  .our-story-intro{flex-direction:column;align-items:stretch;gap:28px;padding:48px 22px}
+  .our-story-intro>img{width:100%;max-height:520px}
+  .our-story-copy h2{font-size:29px}
+  .our-story-benefits{grid-template-columns:repeat(2,minmax(0,1fr));padding:0 18px 34px;gap:14px}
+}
+@media(max-width:420px){
+  .our-story-benefit{padding:10px 7px 13px}
+  .our-story-benefit h3{font-size:11px}
+}
