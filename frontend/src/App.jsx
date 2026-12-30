@@ -196,7 +196,7 @@ function Shop({ products, onAdd, catalogStatus }) {
       </section>
       <section className="shop-newsletter elora-newsletter">
         <div><h2>Sign Up for Newsletter</h2><p>Get E-Mail updates about our latest shop and <strong>special offers.</strong></p></div>
-        <form onSubmit={(event) => event.preventDefault()}><input type="email" placeholder="Your email address" aria-label="Your email address" required /><button type="submit">Sign Up</button></form>
+        <NewsletterForm />
       </section>
     </main>
   );
@@ -322,10 +322,7 @@ function OurStory() {
 
       <section className="shop-newsletter elora-newsletter">
         <div><h2>Sign Up for Newsletter</h2><p>Get E-Mail updates about our latest shop and <strong>special offers.</strong></p></div>
-        <form onSubmit={(event) => event.preventDefault()}>
-          <input type="email" placeholder="Your email address" aria-label="Your email address" required />
-          <button type="submit">Sign Up</button>
-        </form>
+        <NewsletterForm />
       </section>
     </main>
   );
