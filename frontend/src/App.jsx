@@ -341,7 +341,7 @@ function ContactPage() {
           <h3>Customer Support</h3>
           <ul className="contact-detail-list">
             <li><span className="contact-detail-icon" aria-hidden="true">⌖</span><span>56 Glassford street, Glasgow G1 1UL Newyork</span></li>
-            <li><span className="contact-detail-icon" aria-hidden="true">✉</span><a href="mailto:contactExample.com">contactExample.com</a></li>
+            <li><span className="contact-detail-icon" aria-hidden="true">✉</span><span>contactExample.com</span></li>
             <li><span className="contact-detail-icon" aria-hidden="true">☎</span><a href="tel:+918228805114">(+91)8228805114</a></li>
             <li><span className="contact-detail-icon" aria-hidden="true">●</span><span>1 Gwanak-ro, Gwanak-gu, Seoul, South Korea</span></li>
           </ul>
