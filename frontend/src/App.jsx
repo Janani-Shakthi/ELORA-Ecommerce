@@ -285,6 +285,91 @@ function OurStory() {
   );
 }
 
+
+function ContactPage() {
+  const [contactSent, setContactSent] = useState(false);
+  const [newsletterSent, setNewsletterSent] = useState(false);
+
+  function submitContact(event) {
+    event.preventDefault();
+    setContactSent(true);
+    event.currentTarget.reset();
+  }
+
+  function submitNewsletter(event) {
+    event.preventDefault();
+    setNewsletterSent(true);
+    event.currentTarget.reset();
+  }
+
+  const supportRoles = [
+    { title: "Bridal Styling Support", description: "Guidance with bridal silhouettes, gown details and collection enquiries." },
+    { title: "Order Support Executive", description: "Help with order questions and shopping assistance." },
+    { title: "Customer Care Specialist", description: "Assistance with general questions, delivery and returns." }
+  ];
+
+  return (
+    <main className="content-page contact-editorial-page">
+      <section className="page-heading">
+        <span className="eyebrow">WE ARE HERE TO HELP</span>
+        <h1>Let's Connect</h1>
+        <p>For collection enquiries and customer care, our team is here to help you find your perfect dress.</p>
+      </section>
+      <section className="contact-details-section" aria-labelledby="contact-help-heading">
+        <div className="contact-details-copy">
+          <span className="contact-eyebrow">GET IN TOUCH</span>
+          <h2 id="contact-help-heading">How Can We Help?</h2>
+          <h3>Customer Support</h3>
+          <ul className="contact-detail-list">
+            <li><span className="contact-detail-icon" aria-hidden="true">✉</span><span><strong>Email</strong><small>Contact details coming soon</small></span></li>
+            <li><span className="contact-detail-icon" aria-hidden="true">☎</span><span><strong>Phone</strong><small>Phone support details coming soon</small></span></li>
+            <li><span className="contact-detail-icon" aria-hidden="true">⌖</span><span><strong>Visit ELORA</strong><small>Studio location details will be shared soon</small></span></li>
+          </ul>
+        </div>
+        <div className="contact-map-placeholder" role="img" aria-label="ELORA studio location details coming soon">
+          <span className="contact-map-mark" aria-hidden="true">⌖</span>
+          <strong>ELORA</strong>
+          <p>Our studio location will be announced soon.</p>
+        </div>
+      </section>
+      <section className="contact-form-section" aria-labelledby="contact-form-heading">
+        <div className="contact-form-column">
+          <span className="contact-eyebrow">SEND US A MESSAGE</span>
+          <h2 id="contact-form-heading">We Love to Hear from You!</h2>
+          <form className="contact-form" onSubmit={submitContact}>
+            <label htmlFor="contact-name">Your Name</label>
+            <input id="contact-name" name="name" type="text" placeholder="Your name" autoComplete="name" required />
+            <label htmlFor="contact-email">Email Address</label>
+            <input id="contact-email" name="email" type="email" placeholder="Your email address" autoComplete="email" required />
+            <label htmlFor="contact-subject">Subject</label>
+            <input id="contact-subject" name="subject" type="text" placeholder="How can we help?" required />
+            <label htmlFor="contact-message">Your Message</label>
+            <textarea id="contact-message" name="message" rows="5" placeholder="Write your message here..." required />
+            <button className="contact-submit-button" type="submit">Send Message</button>
+            {contactSent && <p className="contact-form-status" role="status">Thank you for reaching out. This demo form has validated your message, but it is not connected to a mail service yet.</p>}
+          </form>
+        </div>
+        <aside className="contact-support-column" aria-label="ELORA customer support roles">
+          {supportRoles.map((role) => (
+            <article className="contact-support-card" key={role.title}>
+              <span className="contact-support-avatar" aria-hidden="true">{role.title.charAt(0)}</span>
+              <div><h3>{role.title}</h3><p>{role.description}</p><small>Contact information coming soon</small></div>
+            </article>
+          ))}
+        </aside>
+      </section>
+      <section className="elora-newsletter contact-newsletter">
+        <div><h2>A Little ELORA in Your Inbox</h2><p>Be the first to discover new collections, styling inspiration and <strong>exclusive offers.</strong></p></div>
+        <form onSubmit={submitNewsletter}>
+          <input type="email" placeholder="Your email address" aria-label="Your email address" required />
+          <button type="submit">Sign Up</button>
+        </form>
+        {newsletterSent && <p className="contact-newsletter-status" role="status">Thank you for your interest. Newsletter registration is a preview and is not connected to a mailing service yet.</p>}
+      </section>
+    </main>
+  );
+}
+
 function EditorialPage({ title, eyebrow, children, className = "" }) {
   return <main className={`content-page editorial-page ${className}`}><div className="page-heading"><span className="eyebrow">{eyebrow}</span><h1>{title}</h1>{children}</div></main>;
 }
@@ -759,7 +844,7 @@ export default function App() {
       <Route path="/shop" element={<Shop products={catalogProducts} onAdd={addToCart} catalogStatus={catalogStatus} />} />
       <Route path="/journal" element={<Journal />} />
       <Route path="/our-story" element={<OurStory />} />
-      <Route path="/contact" element={<EditorialPage className="contact-editorial-page" eyebrow="WE ARE HERE TO HELP" title="Let's Connect"><p>For collection enquiries and customer care, our contact experience is coming soon.</p></EditorialPage>} />
+      <Route path="/contact" element={<ContactPage />} />
       <Route path="/cart" element={<Cart cart={cart} onQuantity={changeQuantity} onRemove={removeFromCart} user={user} />} />
       <Route path="/checkout" element={user ? <CheckoutPage cart={cart} onOrderPlaced={() => setCart([])} /> : <AuthPage mode="login" onAuthenticated={setUser} />} />
       <Route path="/orders" element={user ? <OrdersPage /> : <AuthPage mode="login" onAuthenticated={setUser} />} />
