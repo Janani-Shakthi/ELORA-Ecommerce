@@ -65,7 +65,7 @@ function ProductCard({ product, onAdd, shopCard = false }) {
 function Home({ products, onAdd }) {
   const byOriginalCatalogueOrder = (left, right) => String(left.sku || "").localeCompare(String(right.sku || ""), undefined, { numeric: true });
   // Keep the homepage Signature Collection separate from the Shop catalogue.
-  const signature = products.filter((product) => /^EL-SIG-\\d{3}$/.test(product.sku || "")).sort(byOriginalCatalogueOrder);
+  const signature = products.filter((product) => /^EL-SIG-\d{3}$/.test(product.sku || "")).sort(byOriginalCatalogueOrder);
   const arrivals = products.filter((product) => /^EL-HOME-0(1[3-9]|20)$/.test(product.sku || "")).sort(byOriginalCatalogueOrder);
   return (
     <main className="home-page">
