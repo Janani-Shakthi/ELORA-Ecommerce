@@ -45,6 +45,47 @@ function Header({ count, user, onLogout }) {
   );
 }
 
+function NewsletterForm({ className = "" }) {
+  const [email, setEmail] = useState("");
+  const [status, setStatus] = useState("");
+  const [message, setMessage] = useState("");
+  const [busy, setBusy] = useState(false);
+
+  async function handleSubmit(event) {
+    event.preventDefault();
+    setBusy(true);
+    setStatus("");
+    setMessage("");
+    try {
+      const response = await fetch(`${API_BASE_URL}/newsletter/subscribe`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email })
+      });
+      const result = await response.json();
+      if (!response.ok || !result.success) throw new Error(result.message || "Unable to subscribe right now. Please try again.");
+      setStatus("success");
+      setMessage(result.message);
+      setEmail("");
+    } catch (error) {
+      setStatus("error");
+      setMessage(error.message || "Unable to subscribe right now. Please try again.");
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  return (
+    <div className={`newsletter-form-wrap ${className}`}>
+      <form onSubmit={handleSubmit}>
+        <input type="email" value={email} onChange={(event) => setEmail(event.target.value)} placeholder="Your email address" aria-label="Your email address" autoComplete="email" required disabled={busy} />
+        <button type="submit" disabled={busy}>{busy ? "Please wait…" : "Sign Up"}</button>
+      </form>
+      {message && <p className={`newsletter-feedback ${status}`} role="status">{message}</p>}
+    </div>
+  );
+}
+
 function ProductCard({ product, onAdd, shopCard = false }) {
   const [adding, setAdding] = useState(false);
   async function handleAdd() {
@@ -122,7 +163,7 @@ function Home({ products, onAdd }) {
 
       <section className="home-newsletter elora-newsletter">
         <div><h2>A Little ELORA in Your Inbox</h2><p>Be the first to discover new collections, styling inspiration and <strong>exclusive offers.</strong></p></div>
-        <form onSubmit={(event) => event.preventDefault()}><input type="email" placeholder="Your email address" aria-label="Your email address" required /><button type="submit">Sign Up</button></form>
+        <NewsletterForm />
       </section>
     </main>
   );
@@ -233,10 +274,7 @@ function Journal() {
       </section>
       <section className="shop-newsletter journal-newsletter elora-newsletter">
         <div><h2>Sign Up for Newsletter</h2><p>Get E-Mail updates about our latest shop and <strong>special offers.</strong></p></div>
-        <form onSubmit={(event) => event.preventDefault()}>
-          <input type="email" placeholder="Your email address" aria-label="Your email address" required />
-          <button type="submit">Sign Up</button>
-        </form>
+        <NewsletterForm />
       </section>
     </main>
   );
@@ -296,17 +334,10 @@ function OurStory() {
 
 function ContactPage() {
   const [contactSent, setContactSent] = useState(false);
-  const [newsletterSent, setNewsletterSent] = useState(false);
 
   function submitContact(event) {
     event.preventDefault();
     setContactSent(true);
-    event.currentTarget.reset();
-  }
-
-  function submitNewsletter(event) {
-    event.preventDefault();
-    setNewsletterSent(true);
     event.currentTarget.reset();
   }
 
@@ -399,11 +430,7 @@ function ContactPage() {
 
       <section className="elora-newsletter contact-newsletter">
         <div><h2>A Little ELORA in Your Inbox</h2><p>Be the first to discover new collections, styling inspiration and <strong>exclusive offers.</strong></p></div>
-        <form onSubmit={submitNewsletter}>
-          <input type="email" placeholder="Your email address" aria-label="Your email address" required />
-          <button type="submit">Sign Up</button>
-        </form>
-        {newsletterSent && <p className="contact-newsletter-status" role="status">Thank you for your interest. Newsletter registration is a preview and is not connected to a mailing service yet.</p>}
+        <NewsletterForm />
       </section>
     </main>
   );
