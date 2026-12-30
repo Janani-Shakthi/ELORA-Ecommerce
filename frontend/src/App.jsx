@@ -636,7 +636,6 @@ function OrderDetailsPage() {
 function OrdersPage() {
   const [orders, setOrders] = useState([]);
   const [message, setMessage] = useState("");
-  const [cancelling, setCancelling] = useState("");
   useEffect(() => {
     fetch(API_BASE_URL + "/orders", { credentials: "include" })
       .then(async (response) => {
@@ -647,26 +646,8 @@ function OrdersPage() {
       .then(setOrders)
       .catch((error) => setMessage(error.message));
   }, []);
-  async function cancelOrder(order) {
-    if (!window.confirm("Are you sure you want to cancel this order?")) return;
-    setCancelling(order.orderNumber);
-    setMessage("");
-    try {
-      const response = await fetch(API_BASE_URL + "/orders/" + encodeURIComponent(order.orderNumber) + "/cancel", {
-        method: "POST", credentials: "include"
-      });
-      const result = await response.json();
-      if (!response.ok || !result.success) throw new Error(result.message || "Unable to cancel this order.");
-      setOrders((current) => current.map((item) => item.orderNumber === order.orderNumber ? { ...item, ...result.data } : item));
-      setMessage(result.message || "Your order has been cancelled.");
-    } catch (error) {
-      setMessage(error.message);
-    } finally {
-      setCancelling("");
-    }
-  }
   return <main className="content-page orders-page"><div className="page-heading"><span className="eyebrow">YOUR ELORA ACCOUNT</span><h1>Order history</h1><p>Every special piece, all in one place.</p></div>
-    <section className="orders-list">{message && <p className="address-message">{message}</p>}{orders.length === 0 && !message ? <p className="address-empty">You haven't placed an order yet.</p> : orders.map((order) => <article className="order-history-card" key={order.orderNumber}><div><strong>{order.orderNumber}</strong><span>{new Date(order.createdAt).toLocaleDateString("en-IN")}</span></div><div><strong>{money(Number(order.grandTotal))}</strong><span>{order.status} · {order.paymentStatus}</span></div><div className="order-history-actions"><Link className="text-button" to={"/orders/" + encodeURIComponent(order.orderNumber)}>View order</Link>{order.status === "PENDING" && order.paymentStatus === "COD" && <button className="remove-button" disabled={cancelling === order.orderNumber} onClick={() => cancelOrder(order)}>{cancelling === order.orderNumber ? "Cancelling…" : "Cancel order"}</button>}</div></article>)}</section>
+    <section className="orders-list">{message && <p className="address-message">{message}</p>}{orders.length === 0 && !message ? <p className="address-empty">You haven't placed an order yet.</p> : orders.map((order) => <article className="order-history-card" key={order.orderNumber}><div><strong>{order.orderNumber}</strong><span>{new Date(order.createdAt).toLocaleDateString("en-IN")}</span></div><div><strong>{money(Number(order.grandTotal))}</strong><span>{order.status} · {order.paymentStatus}</span></div><Link className="text-button" to={"/orders/" + encodeURIComponent(order.orderNumber)}>View order</Link></article>)}</section>
   </main>;
 }
 
