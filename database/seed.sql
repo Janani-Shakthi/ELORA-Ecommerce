@@ -58,14 +58,14 @@ VALUES
   (@elora_category_id, 'Classic Black Evening Gown', 'classic-black-evening-gown', 'Classic black evening gown with a refined silhouette.', 26999.00, 'EL-HOME-010', 8, '/products/m6.png', TRUE, TRUE),
   (@elora_category_id, 'Dusty Pink Floral Gown', 'dusty-pink-floral-gown', 'Dusty pink floral gown with delicate details.', 29999.00, 'EL-HOME-011', 8, '/products/m7.png', TRUE, TRUE),
   (@elora_category_id, 'Golden Shimmer Party Gown', 'golden-shimmer-party-gown', 'Golden shimmer party gown for a statement entrance.', 39999.00, 'EL-HOME-012', 8, '/products/m8.png', TRUE, TRUE),
-  (@elora_category_id, 'Blush Pink Lace Reception Gown', 'blush-pink-lace-reception-gown', 'A blush-pink lace reception gown with delicate embroidery.', 69999.00, 'EL-HOME-013', 8, '/products/m9.png', FALSE, TRUE),
+  (@elora_category_id, 'Blush Pink Lace Hanbok', 'blush-pink-lace-hanbok', 'A blush-pink hanbok featuring delicate lace detailing.', 69999.00, 'EL-HOME-013', 8, '/products/m9.png', FALSE, TRUE),
   (@elora_category_id, 'Ivory Gold Embroidered A-Line Gown', 'ivory-gold-embroidered-a-line-gown', 'An ivory A-line gown with intricate champagne-gold embroidery.', 27999.00, 'EL-HOME-014', 8, '/products/m10.png', FALSE, TRUE),
-  (@elora_category_id, 'Midnight Navy Satin Gown', 'midnight-navy-satin-gown', 'A sleek midnight-navy satin gown with a sculpted silhouette.', 49999.00, 'EL-HOME-015', 8, '/products/m11.png', FALSE, TRUE),
+  (@elora_category_id, 'Midnight Bodycon Bow Dress', 'midnight-bodycon-bow-dress', 'A midnight-blue bodycon dress finished with a statement bow.', 49999.00, 'EL-HOME-015', 8, '/products/m11.png', FALSE, TRUE),
   (@elora_category_id, 'Champagne Gold Embellished Ball Gown', 'champagne-gold-embellished-ball-gown', 'A champagne-gold ball gown with intricate embellishment.', 54999.00, 'EL-HOME-016', 8, '/products/m12.png', FALSE, TRUE),
   (@elora_category_id, 'Golden Embroidered Bridal Lehenga', 'golden-embroidered-bridal-lehenga', 'A golden bridal lehenga with rich traditional embroidery.', 42999.00, 'EL-HOME-017', 8, '/products/m13.png', FALSE, TRUE),
-  (@elora_category_id, 'Ruby Red Embroidered Anarkali', 'ruby-red-embroidered-anarkali', 'A ruby-red traditional Anarkali with ornate embroidery.', 28999.00, 'EL-HOME-018', 8, '/products/m14.png', FALSE, TRUE),
-  (@elora_category_id, 'Ice Blue Embroidered Evening Gown', 'ice-blue-embroidered-evening-gown', 'An ice-blue flowing gown with delicate embroidered detailing.', 36999.00, 'EL-HOME-019', 8, '/products/m15.png', FALSE, TRUE),
-  (@elora_category_id, 'Crimson Red Embroidered Bridal Lehenga', 'crimson-red-embroidered-bridal-lehenga', 'A crimson-red bridal lehenga with ornate gold embroidery.', 32999.00, 'EL-HOME-020', 8, '/products/m16.png', FALSE, TRUE)
+  (@elora_category_id, 'Chinese Traditional Bridal Gown', 'chinese-traditional-bridal-gown', 'A traditional Chinese-inspired bridal gown in a rich celebratory style.', 28999.00, 'EL-HOME-018', 8, '/products/m14.png', FALSE, TRUE),
+  (@elora_category_id, 'Ice Blue Princess Hanfu', 'ice-blue-princess-hanfu', 'An ice-blue princess-style hanfu with flowing sleeves and a graceful silhouette.', 36999.00, 'EL-HOME-019', 8, '/products/m15.png', FALSE, TRUE),
+  (@elora_category_id, 'Crimson Red Bridal Wear', 'crimson-red-bridal-wear', 'A richly detailed crimson-red bridal ensemble for traditional celebrations.', 32999.00, 'EL-HOME-020', 8, '/products/m16.png', FALSE, TRUE)
 ON DUPLICATE KEY UPDATE
   category_id = VALUES(category_id), name = VALUES(name),
   description = VALUES(description), price = VALUES(price),
@@ -95,18 +95,18 @@ WHERE sku BETWEEN 'EL-HOME-001' AND 'EL-HOME-012';
 INSERT INTO products
   (category_id, name, slug, description, price, sku, stock_quantity, image_url, is_featured, is_active)
 VALUES
-  (@elora_category_id, 'Ivory Embroidered Ball Gown', 'ivory-embroidered-ball-gown', 'An intricately embroidered ivory ball gown designed for elegant bridal celebrations.', 64999.00, 'EL-SIG-001', 8, '/products/a1.png', TRUE, TRUE),
-  (@elora_category_id, 'Blush Rose Princess Gown', 'blush-rose-princess-gown-signature', 'A romantic blush princess gown with a graceful silhouette and delicate detailing.', 42999.00, 'EL-SIG-002', 8, '/products/a2.png', TRUE, TRUE),
-  (@elora_category_id, 'Champagne Sequin Evening Gown', 'champagne-sequin-evening-gown', 'A champagne evening gown finished with shimmering sequin embellishments.', 34999.00, 'EL-SIG-003', 8, '/products/a3.png', TRUE, TRUE),
+  (@elora_category_id, 'White Sequined Lehenga', 'white-sequined-lehenga', 'A white lehenga finished with delicate all-over sequin detailing.', 64999.00, 'EL-SIG-001', 8, '/products/a1.png', TRUE, TRUE),
+  (@elora_category_id, 'Chinese Long-Sleeved Hanfu', 'chinese-long-sleeved-hanfu', 'A traditional Chinese-inspired hanfu with flowing long sleeves.', 42999.00, 'EL-SIG-002', 8, '/products/a2.png', TRUE, TRUE),
+  (@elora_category_id, 'Layered Princess Gown', 'layered-princess-gown', 'A dreamy princess gown with graceful layered volume.', 34999.00, 'EL-SIG-003', 8, '/products/a3.png', TRUE, TRUE),
   (@elora_category_id, 'Pearl White Bridal Gown', 'pearl-white-bridal-gown-signature', 'A luminous pearl-white bridal gown with timeless detailing.', 109999.00, 'EL-SIG-004', 8, '/products/a4.png', TRUE, TRUE),
   (@elora_category_id, 'Ice Blue Party Gown', 'ice-blue-party-gown', 'A soft ice-blue ball gown with delicate embellishment and a graceful silhouette.', 29999.00, 'EL-SIG-005', 8, '/products/m1.png', TRUE, TRUE),
   (@elora_category_id, 'Ivory Lace Evening Gown', 'ivory-lace-evening-gown', 'An ivory lace evening gown with long sleeves and delicate detailing.', 27999.00, 'EL-SIG-006', 8, '/products/m2.png', TRUE, TRUE),
   (@elora_category_id, 'Ruby Red Embroidered Saree', 'ruby-red-embroidered-saree', 'A statement ruby-red saree with ornate gold embroidery.', 39999.00, 'EL-SIG-007', 8, '/products/m3.png', TRUE, TRUE),
   (@elora_category_id, 'Crimson Embroidered Lehenga', 'crimson-embroidered-lehenga', 'A richly embroidered crimson lehenga for grand celebrations.', 34999.00, 'EL-SIG-008', 8, '/products/m4.png', TRUE, TRUE),
   (@elora_category_id, 'Lavender Ombre Embellished Gown', 'lavender-ombre-embellished-gown', 'A flowing lavender ombre gown with delicate embellishment.', 44999.00, 'EL-SIG-009', 8, '/products/m5.png', TRUE, TRUE),
-  (@elora_category_id, 'Blush Pink Lace Evening Gown', 'blush-pink-lace-evening-gown', 'A soft blush-pink lace gown with an elegant long-sleeve silhouette.', 26999.00, 'EL-SIG-010', 8, '/products/m6.png', TRUE, TRUE),
+  (@elora_category_id, 'Blush Pink Hanbok', 'blush-pink-hanbok', 'A blush-pink Korean-inspired hanbok with soft traditional lines.', 26999.00, 'EL-SIG-010', 8, '/products/m6.png', TRUE, TRUE),
   (@elora_category_id, 'Sage Green Embroidered Ensemble', 'sage-green-embroidered-ensemble', 'A sage-green traditional ensemble with delicate embroidery.', 29999.00, 'EL-SIG-011', 8, '/products/m7.png', TRUE, TRUE),
-  (@elora_category_id, 'Champagne Draped Evening Gown', 'champagne-draped-evening-gown', 'A champagne-toned draped gown with a soft, elegant finish.', 39999.00, 'EL-SIG-012', 8, '/products/m8.png', TRUE, TRUE)
+  (@elora_category_id, 'Champagne Draped Saree', 'champagne-draped-saree', 'A champagne saree with elegant draping and a refined finish.', 39999.00, 'EL-SIG-012', 8, '/products/m8.png', TRUE, TRUE)
 ON DUPLICATE KEY UPDATE
   category_id = VALUES(category_id), name = VALUES(name),
   description = VALUES(description), price = VALUES(price),
@@ -134,3 +134,16 @@ ON DUPLICATE KEY UPDATE
   description = VALUES(description), price = VALUES(price),
   image_url = VALUES(image_url), is_featured = VALUES(is_featured),
   is_active = VALUES(is_active);
+
+
+-- Keep existing local databases in sync with the corrected homepage image names.
+UPDATE products SET name='White Sequined Lehenga', slug='white-sequined-lehenga', description='A white lehenga finished with delicate all-over sequin detailing.' WHERE sku='EL-SIG-001';
+UPDATE products SET name='Chinese Long-Sleeved Hanfu', slug='chinese-long-sleeved-hanfu', description='A traditional Chinese-inspired hanfu with flowing long sleeves.' WHERE sku='EL-SIG-002';
+UPDATE products SET name='Layered Princess Gown', slug='layered-princess-gown', description='A dreamy princess gown with graceful layered volume.' WHERE sku='EL-SIG-003';
+UPDATE products SET name='Blush Pink Hanbok', slug='blush-pink-hanbok', description='A blush-pink Korean-inspired hanbok with soft traditional lines.' WHERE sku='EL-SIG-010';
+UPDATE products SET name='Champagne Draped Saree', slug='champagne-draped-saree', description='A champagne saree with elegant draping and a refined finish.' WHERE sku='EL-SIG-012';
+UPDATE products SET name='Blush Pink Lace Hanbok', slug='blush-pink-lace-hanbok', description='A blush-pink hanbok featuring delicate lace detailing.' WHERE sku='EL-HOME-013';
+UPDATE products SET name='Midnight Bodycon Bow Dress', slug='midnight-bodycon-bow-dress', description='A midnight-blue bodycon dress finished with a statement bow.' WHERE sku='EL-HOME-015';
+UPDATE products SET name='Crimson Red Bridal Wear', slug='crimson-red-bridal-wear', description='A richly detailed crimson-red bridal ensemble for traditional celebrations.' WHERE sku='EL-HOME-020';
+UPDATE products SET name='Ice Blue Princess Hanfu', slug='ice-blue-princess-hanfu', description='An ice-blue princess-style hanfu with flowing sleeves and a graceful silhouette.' WHERE sku='EL-HOME-019';
+UPDATE products SET name='Chinese Traditional Bridal Gown', slug='chinese-traditional-bridal-gown', description='A traditional Chinese-inspired bridal gown in a rich celebratory style.' WHERE sku='EL-HOME-018';
