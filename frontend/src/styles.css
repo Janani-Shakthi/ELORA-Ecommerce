@@ -1124,7 +1124,7 @@ h1,h2{font-family:"Playfair Display",Georgia,serif;font-weight:500}
   align-items:center;
   justify-content:center;
   text-align:center;
-  background-image:linear-gradient(rgba(35,25,20,.24),rgba(35,25,20,.24)),url("../../img/banner/cart.png");
+  background-image:linear-gradient(rgba(35,25,20,.24),rgba(35,25,20,.24)),url("/banner/cart.png");
   background-position:center center;
   background-size:cover;
   background-repeat:no-repeat;
