@@ -203,7 +203,6 @@ const journalStories = [
 ];
 
 function Journal() {
-  const [page, setPage] = useState(1);
   return (
     <main className="journal-page">
       <section className="journal-banner">
@@ -224,11 +223,6 @@ function Journal() {
           </article>
         ))}
       </section>
-      <nav className="journal-pagination" aria-label="Journal pages">
-        <button type="button" className={page === 1 ? "active" : ""} aria-current={page === 1 ? "page" : undefined} onClick={() => { setPage(1); window.scrollTo({ top: 0, behavior: "smooth" }); }}>1</button>
-        <button type="button" className={page === 2 ? "active" : ""} aria-current={page === 2 ? "page" : undefined} onClick={() => { setPage(2); window.scrollTo({ top: 0, behavior: "smooth" }); }}>2</button>
-        <button type="button" aria-label="Next journal page" onClick={() => { setPage(2); window.scrollTo({ top: 0, behavior: "smooth" }); }}>→</button>
-      </nav>
     </main>
   );
 }
