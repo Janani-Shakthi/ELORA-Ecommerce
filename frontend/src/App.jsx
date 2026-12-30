@@ -79,10 +79,10 @@ function Home({ products, onAdd }) {
       </section>
 
       <section className="home-benefits" aria-label="ELORA shopping benefits">
-        <div className="home-benefit"><img src="/features/f2.png" alt="" /><strong>Complimentary Shipping</strong></div>
-        <div className="home-benefit"><img src="/features/f4.png" alt="" /><strong>Personal Assistance</strong></div>
+        <div className="home-benefit"><img src="/features/f1.png" alt="" /><strong>Complimentary Shipping</strong></div>
+        <div className="home-benefit"><img src="/features/f2.png" alt="" /><strong>Personal Assistance</strong></div>
         <div className="home-benefit"><img src="/features/f6.png" alt="" /><strong>Exclusive Offers</strong></div>
-        <div className="home-benefit"><img src="/features/f1.png" alt="" /><strong>Special Collection Offers</strong></div>
+        <div className="home-benefit"><img src="/features/f4.png" alt="" /><strong>Special Collection Offers</strong></div>
         <div className="home-benefit"><img src="/features/f3.png" alt="" /><strong>Easy Online Shopping</strong></div>
         <div className="home-benefit"><img src="/features/f5.png" alt="" /><strong>Customer Happiness</strong></div>
       </section>
@@ -193,7 +193,7 @@ const journalStories = [
   {
     image: "/blog/b4.jpg",
     title: "The Magic of Evening Wear",
-    description: "From intimate celebrations to grand evening occasions, find inspiration for choosing an elegant gown. Explore flattering silhouettes, refined colours and styling details that make every special moment memorable."
+    description: "From special celebrations to grand evening occasions, find inspiration for choosing an elegant gown. Explore flattering silhouettes, refined colours and styling details that make every special moment memorable."
   },
   {
     image: "/blog/b5.jpg",
