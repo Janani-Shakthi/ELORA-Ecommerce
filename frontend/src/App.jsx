@@ -285,8 +285,8 @@ function OurStory() {
   );
 }
 
-function EditorialPage({ title, eyebrow, children }) {
-  return <main className="content-page editorial-page"><div className="page-heading"><span className="eyebrow">{eyebrow}</span><h1>{title}</h1>{children}</div></main>;
+function EditorialPage({ title, eyebrow, children, className = "" }) {
+  return <main className={`content-page editorial-page ${className}`}><div className="page-heading"><span className="eyebrow">{eyebrow}</span><h1>{title}</h1>{children}</div></main>;
 }
 
 function AuthPage({ mode, onAuthenticated }) {
@@ -759,7 +759,7 @@ export default function App() {
       <Route path="/shop" element={<Shop products={catalogProducts} onAdd={addToCart} catalogStatus={catalogStatus} />} />
       <Route path="/journal" element={<Journal />} />
       <Route path="/our-story" element={<OurStory />} />
-      <Route path="/contact" element={<EditorialPage eyebrow="WE ARE HERE TO HELP" title="Let's Connect"><p>For collection enquiries and customer care, our contact experience is coming soon.</p></EditorialPage>} />
+      <Route path="/contact" element={<EditorialPage className="contact-editorial-page" eyebrow="WE ARE HERE TO HELP" title="Let's Connect"><p>For collection enquiries and customer care, our contact experience is coming soon.</p></EditorialPage>} />
       <Route path="/cart" element={<Cart cart={cart} onQuantity={changeQuantity} onRemove={removeFromCart} user={user} />} />
       <Route path="/checkout" element={user ? <CheckoutPage cart={cart} onOrderPlaced={() => setCart([])} /> : <AuthPage mode="login" onAuthenticated={setUser} />} />
       <Route path="/orders" element={user ? <OrdersPage /> : <AuthPage mode="login" onAuthenticated={setUser} />} />
