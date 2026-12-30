@@ -95,7 +95,7 @@ function ProductCard({ product, onAdd, shopCard = false }) {
   }
   return (
     <article className={shopCard ? "product-card shop-product-card" : "product-card"}>
-      <Link className="product-image" to={`/shop#${product.id}`}>
+      <Link className="product-image" to={product.sku === "EL-SIG-001" ? `/product/${product.id}` : `/shop#${product.id}`} aria-label={`View details for ${product.name}`}>
         <img src={product.image} alt={product.name} loading="lazy" />
       </Link>
       <div className="product-info">
@@ -165,6 +165,80 @@ function Home({ products, onAdd }) {
         <div><h2>A Little ELORA in Your Inbox</h2><p>Be the first to discover new collections, styling inspiration and <strong>exclusive offers.</strong></p></div>
         <NewsletterForm />
       </section>
+    </main>
+  );
+}
+
+function ProductDetails({ products, onAdd }) {
+  const { slug } = useParams();
+  const product = products.find((item) => item.id === slug || item.slug === slug);
+  const [selectedSize, setSelectedSize] = useState("");
+  const [quantity, setQuantity] = useState(1);
+  const [adding, setAdding] = useState(false);
+  const [notice, setNotice] = useState("");
+
+  if (!product || product.sku !== "EL-SIG-001") {
+    return <main className="content-page product-detail-page"><div className="empty-cart"><h1>Product details unavailable</h1><p>This demo product page is currently available for our first Signature Collection gown.</p><Link className="primary-button" to="/">Return to ELORA</Link></div></main>;
+  }
+
+  async function handleAdd() {
+    if (!selectedSize) {
+      setNotice("Please choose your size before adding this gown to your bag.");
+      return;
+    }
+    setAdding(true);
+    setNotice("");
+    try {
+      for (let index = 0; index < quantity; index += 1) await onAdd(product);
+      setNotice(`Added to your bag. Selected size: ${selectedSize}. Please note: size selection is a product-page demo and is not yet saved as a cart variant.`);
+    } catch (error) {
+      setNotice(error.message || "Unable to add this gown right now.");
+    } finally {
+      setAdding(false);
+    }
+  }
+
+  return (
+    <main className="content-page product-detail-page">
+      <div className="product-detail-breadcrumb"><Link to="/">Home</Link><span>/</span><Link to="/shop">Shop</Link><span>/</span><span>{product.name}</span></div>
+      <section className="product-detail-layout">
+        <div className="product-detail-gallery">
+          <div className="product-detail-main-image"><img src={product.image} alt={product.name} /></div>
+          <p className="product-image-caption">ELORA · Signature Collection</p>
+        </div>
+        <div className="product-detail-copy">
+          <span className="eyebrow">ELORA SIGNATURE COLLECTION</span>
+          <h1>{product.name}</h1>
+          <p className="product-detail-price">{money(product.price)}</p>
+          <p className="product-detail-description">{product.description || product.detail || "A beautifully considered statement piece from the ELORA Signature Collection."}</p>
+          <div className="product-detail-rule" />
+          <div className="product-detail-field">
+            <div className="product-detail-label"><strong>Select size</strong><span>{selectedSize ? `Selected: ${selectedSize}` : "Choose your fit"}</span></div>
+            <div className="product-size-options" role="group" aria-label="Available sizes">
+              {["XS", "S", "M", "L", "XL", "XXL"].map((size) => <button type="button" key={size} className={selectedSize === size ? "selected" : ""} aria-pressed={selectedSize === size} onClick={() => { setSelectedSize(size); setNotice(""); }}>{size}</button>)}
+            </div>
+          </div>
+          <div className="product-detail-field">
+            <div className="product-detail-label"><strong>Quantity</strong><span>Maximum 5 for this demo</span></div>
+            <div className="product-detail-quantity"><button type="button" aria-label="Decrease quantity" onClick={() => setQuantity((value) => Math.max(1, value - 1))}>−</button><span>{quantity}</span><button type="button" aria-label="Increase quantity" onClick={() => setQuantity((value) => Math.min(5, value + 1))}>+</button></div>
+          </div>
+          <button type="button" className="primary-button product-detail-add" onClick={handleAdd} disabled={adding}>{adding ? "Adding…" : "Add to Bag"}</button>
+          {notice && <p className="product-detail-notice" role="status">{notice}</p>}
+          <div className="product-detail-rule" />
+          <div className="product-specifications">
+            <h2>Product details</h2>
+            <dl>
+              <div><dt>Colour</dt><dd>Ivory white</dd></div>
+              <div><dt>Fabric</dt><dd>Premium net with satin lining (demo specification)</dd></div>
+              <div><dt>Embellishment</dt><dd>Sequin and thread embroidery (demo specification)</dd></div>
+              <div><dt>Silhouette</dt><dd>Full-length flared lehenga</dd></div>
+              <div><dt>Care</dt><dd>Professional dry clean recommended</dd></div>
+            </dl>
+            <p className="product-detail-disclaimer">Fabric and care information is illustrative demo content and should be confirmed before presenting this as a real product specification.</p>
+          </div>
+        </div>
+      </section>
+      <div className="product-detail-back"><Link to="/shop">Continue exploring the collection</Link></div>
     </main>
   );
 }
@@ -949,6 +1023,7 @@ export default function App() {
     <Routes>
       <Route path="/" element={<Home products={catalogProducts} onAdd={addToCart} />} />
       <Route path="/shop" element={<Shop products={catalogProducts} onAdd={addToCart} catalogStatus={catalogStatus} />} />
+      <Route path="/product/:slug" element={<ProductDetails products={catalogProducts} onAdd={addToCart} />} />
       <Route path="/journal" element={<Journal />} />
       <Route path="/our-story" element={<OurStory />} />
       <Route path="/contact" element={<ContactPage />} />
