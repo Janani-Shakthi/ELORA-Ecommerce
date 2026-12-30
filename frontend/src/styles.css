@@ -851,3 +851,27 @@ h1,h2{font-family:"Playfair Display",Georgia,serif;font-weight:500}
  .journal-story-copy p{font-size:14px}
  .journal-story-copy a{font-size:13px}
 }
+
+
+/* Journal newsletter: slightly more generous sizing and breathing room before footer. */
+.journal-newsletter{
+  min-height:148px;
+  padding:30px clamp(28px,6vw,82px);
+  margin-bottom:28px;
+  gap:34px;
+}
+.journal-newsletter h2{font-size:23px;margin-bottom:9px}
+.journal-newsletter p{font-size:14px;line-height:1.65}
+.journal-newsletter form{width:min(520px,50%)}
+.journal-newsletter input{height:50px;font-size:13px;padding:0 16px}
+.journal-newsletter button{height:50px;font-size:13px;padding:0 26px}
+@media(max-width:900px){
+  .journal-newsletter{align-items:flex-start;flex-direction:column;gap:18px}
+  .journal-newsletter form{width:100%;max-width:560px}
+}
+@media(max-width:600px){
+  .journal-newsletter{padding:26px 18px;margin-bottom:20px}
+  .journal-newsletter h2{font-size:21px}
+  .journal-newsletter p{font-size:13px}
+  .journal-newsletter form{min-width:0}
+}
