@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
-import { Link, NavLink, Route, Routes, useNavigate, useParams } from "react-router-dom";
+import { Link, NavLink, Route, Routes, useLocation, useNavigate, useParams } from "react-router-dom";
 
 const fallbackProducts = [
   { id: "sky-blue-embroidered-gown", name: "Sky Blue Embroidered Evening Gown", price: 36999, image: "/products/f1.jpg", detail: "Delicate embroidery with a graceful evening silhouette." },
@@ -18,6 +18,14 @@ function readCart() {
   } catch {
     return [];
   }
+}
+
+function ScrollToTop() {
+  const { pathname } = useLocation();
+  useEffect(() => {
+    window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+  }, [pathname]);
+  return null;
 }
 
 function Header({ count, user, onLogout }) {
@@ -911,6 +919,7 @@ export default function App() {
     setCart((current) => current.filter((item) => item.id !== id));
   }
   return <>
+    <ScrollToTop />
     <Header count={count} user={user} onLogout={logout} />
     {cartNotice && <div className="cart-toast" role="status"><span>{cartNotice}</span><Link to="/cart">View bag</Link><button type="button" aria-label="Dismiss notification" onClick={() => setCartNotice("")}>×</button></div>}
     <Routes>
