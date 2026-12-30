@@ -174,6 +174,65 @@ function Cart({ cart, onQuantity, onRemove, user }) {
   );
 }
 
+const journalStories = [
+  {
+    image: "/blog/b1.jpg",
+    title: "The Art of Bridal Elegance",
+    description: "Explore timeless bridal silhouettes, delicate lace and thoughtful details that make a wedding look feel uniquely yours. From the first fitting to the final finishing touch, discover inspiration for a celebration that stays beautiful in every photograph."
+  },
+  {
+    image: "/blog/b2.jpg",
+    title: "Finding Your Perfect Princess Gown",
+    description: "Dreaming of a fairytale entrance? Learn how to choose a princess gown that balances a statement silhouette with comfort, movement and the details that reflect your personal style."
+  },
+  {
+    image: "/blog/b3.jpg",
+    title: "Inside the World of Couture",
+    description: "Step inside the world of couture, where skilled hands transform fine fabrics into extraordinary pieces. Discover the artistry behind embroidery, beadwork, draping and the finishing details of a beautifully crafted gown."
+  },
+  {
+    image: "/blog/b4.jpg",
+    title: "The Magic of Evening Wear",
+    description: "From intimate celebrations to grand evening occasions, find inspiration for choosing an elegant gown. Explore flattering silhouettes, refined colours and styling details that make every special moment memorable."
+  },
+  {
+    image: "/blog/b5.jpg",
+    title: "The Beauty Behind Every Detail",
+    description: "True luxury lives in the details. Take a closer look at delicate embellishments, intricate stitching, fine lace and careful finishing that bring character and lasting beauty to every gown."
+  }
+];
+
+function Journal() {
+  const [page, setPage] = useState(1);
+  return (
+    <main className="journal-page">
+      <section className="journal-banner">
+        <div>
+          <h1>#ELORAJOURNAL</h1>
+          <p>Inspiration, styling tips and stories from the world of couture.</p>
+        </div>
+      </section>
+      <section className="journal-stories" aria-label="ELORA journal stories">
+        {journalStories.map((story) => (
+          <article className="journal-story" key={story.title}>
+            <div className="journal-story-image"><img src={story.image} alt={story.title} /></div>
+            <div className="journal-story-copy">
+              <h2>{story.title}</h2>
+              <p>{story.description}</p>
+              <a href="#journal-story">Read Story</a>
+            </div>
+          </article>
+        ))}
+      </section>
+      <nav className="journal-pagination" aria-label="Journal pages">
+        <button type="button" className={page === 1 ? "active" : ""} aria-current={page === 1 ? "page" : undefined} onClick={() => { setPage(1); window.scrollTo({ top: 0, behavior: "smooth" }); }}>1</button>
+        <button type="button" className={page === 2 ? "active" : ""} aria-current={page === 2 ? "page" : undefined} onClick={() => { setPage(2); window.scrollTo({ top: 0, behavior: "smooth" }); }}>2</button>
+        <button type="button" aria-label="Next journal page" onClick={() => { setPage(2); window.scrollTo({ top: 0, behavior: "smooth" }); }}>→</button>
+      </nav>
+    </main>
+  );
+}
+
 function EditorialPage({ title, eyebrow, children }) {
   return <main className="content-page editorial-page"><div className="page-heading"><span className="eyebrow">{eyebrow}</span><h1>{title}</h1>{children}</div></main>;
 }
@@ -646,7 +705,7 @@ export default function App() {
     <Routes>
       <Route path="/" element={<Home products={catalogProducts} onAdd={addToCart} />} />
       <Route path="/shop" element={<Shop products={catalogProducts} onAdd={addToCart} catalogStatus={catalogStatus} />} />
-      <Route path="/journal" element={<EditorialPage eyebrow="NOTES FROM ELORA" title="The Journal"><p>Style notes, celebration inspiration and stories behind the details.</p></EditorialPage>} />
+      <Route path="/journal" element={<Journal />} />
       <Route path="/our-story" element={<EditorialPage eyebrow="THE HOUSE OF ELORA" title="Our Story"><p>Created around the belief that every meaningful occasion deserves a beautiful expression.</p></EditorialPage>} />
       <Route path="/contact" element={<EditorialPage eyebrow="WE ARE HERE TO HELP" title="Let's Connect"><p>For collection enquiries and customer care, our contact experience is coming soon.</p></EditorialPage>} />
       <Route path="/cart" element={<Cart cart={cart} onQuantity={changeQuantity} onRemove={removeFromCart} user={user} />} />
